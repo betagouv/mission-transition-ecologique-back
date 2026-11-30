@@ -68,22 +68,15 @@ describe('AgirListeExporter', () => {
       remplaceProgram,
     ])
 
-    it('exclut les non-publiés, transmet valide/indisponible/archivé/remplacé', () => {
+    it('exclut les non-publiés, les archivés et les hors périmètre ; transmet valide/indisponible/remplacé', () => {
       const slugs = liste.map((entry) => entry.idFonctionnel)
-      // draft (statut_edition en_creation) exclu ; archivé et remplacé transmis.
-      expect(slugs).toEqual([
-        'aide-decarbonation-industrie',
-        'diagnostic-energie-pme',
-        'aide-temporairement-indisponible',
-        'aide-archivee',
-        'aide-remplacee',
-      ])
+      // draft (en_creation), archivé et dispositif Bpifrance (fullProgram) exclus ; remplacé transmis.
+      expect(slugs).toEqual(['aide-decarbonation-industrie', 'aide-temporairement-indisponible', 'aide-remplacee'])
     })
 
     it('mappe etatDispositif pour chaque statut transmis', () => {
       const etat = (slug: string) => liste.find((entry) => entry.idFonctionnel === slug)?.etatDispositif
       expect(etat('aide-temporairement-indisponible')).toBe('temporairement_indisponible')
-      expect(etat('aide-archivee')).toBe('en_prod')
       expect(etat('aide-remplacee')).toBe('remplace')
     })
   })

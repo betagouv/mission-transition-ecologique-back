@@ -20,15 +20,17 @@ export class AgirVocabulary {
   /**
    * AGIR lifecycle status — shared by the index (`etatDispositif`), the detail
    * (`etatDispositif`) and the pivot (`statut`). Keyed by the exportable
-   * `statut_dispositif`. Archived aids keep being transmitted (carried by
-   * `date_cloture`, not a distinct status) so they collapse to `en_prod`.
+   * `statut_dispositif`: archived aids are out of the AGIR scope (ADR 0016),
+   * replaced ones stay as the only signal of a slug change.
    */
   static readonly ETAT = {
     valide: 'en_prod',
     temporairement_indisponible: 'temporairement_indisponible',
     remplace: 'remplace',
-    archive: 'en_prod',
   } as const
+
+  /** Normalized name of the contact operator whose aids AGIR receives (ADR 0016). */
+  static readonly OPERATEUR_PERIMETRE = 'ademe'
 
   /**
    * AGIR lifecycle status of a project, shared by the index (`etatProjet`) and

@@ -102,10 +102,8 @@ describe('AdemePivotExporter', () => {
     expect(exporter.export(indisponibleProgram).statut).toBe('temporairement_indisponible')
   })
 
-  it('transmet un dispositif archivé en en_prod (date de fin, pas de statut dédié)', () => {
-    const out = exporter.export(archivedProgram)
-    expect(out.statut).toBe('en_prod')
-    expect(out.date_cloture).toBe('2026-05-31')
+  it('refuse un dispositif archivé, hors du périmètre AGIR', () => {
+    expect(() => exporter.export(archivedProgram)).toThrow(/archive/)
   })
 
   describe('dispositif remplacé', () => {

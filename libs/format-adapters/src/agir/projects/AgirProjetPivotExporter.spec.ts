@@ -18,10 +18,16 @@ const draftProgram = new CanonicalProgramValidator().parse({
   statut_edition: 'en_creation',
 })
 
+// The full program, operated by ADEME so that it stays in the AGIR scope.
+const ademeFullProgram = new CanonicalProgramValidator().parse({
+  ...fullProgram.toJSON(),
+  operateurs: { contact: { nom: 'ADEME' } },
+})
+
 describe('AgirProjetPivotExporter', () => {
   const references = new AgirProjetReferences({
     projects: [minimalProject, fullProject, replacedProject],
-    programs: [minimalProgram, fullProgram, draftProgram],
+    programs: [minimalProgram, ademeFullProgram, draftProgram],
   })
   const exporter = new AgirProjetPivotExporter(references, { baseUrl: BASE_URL })
 
@@ -127,6 +133,14 @@ describe('AgirProjetPivotExporter', () => {
         }),
       )
       expect(out.dispositifs).toEqual(['diagnostic-energie-pme'])
+    })
+
+    it('écarte un dispositif hors du périmètre AGIR (opérateur autre que l’ADEME)', () => {
+      const bpifrance = new AgirProjetPivotExporter(
+        new AgirProjetReferences({ projects: [fullProject], programs: [minimalProgram, fullProgram] }),
+        { baseUrl: BASE_URL },
+      )
+      expect(bpifrance.export(fullProject).dispositifs).toEqual(['aide-decarbonation-industrie'])
     })
 
     it('écarte un projet lié remplacé ou inconnu', () => {
