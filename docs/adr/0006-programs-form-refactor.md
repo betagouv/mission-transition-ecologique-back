@@ -63,7 +63,7 @@ Chaque valeur active des champs de montant/durée spécifiques :
 | `pret` | `loanAmount`, `loanDuration` (ajouté le 2026-11-24) |
 | `avantage-fiscal` | `taxBenefitAmount` |
 | `formation` | `formationRemainingCost`, `formationDuration` |
-| `diagnostic-etude` | `studyRemainingCost`, `studyDuration` |
+| `diagnostic-etude` | `studyRemainingCost`, `studyDuration`, `fundingAmount` (financement-étude, ADR 0016) |
 
 **Justification :** Le terme `étude` seul est ambigu (audit, diagnostic, étude technique). `diagnostic-etude` correspond à l'intitulé produit. Les champs `accompanyingCost` / `accompanyingDuration` / `loanDuration` de l'ancien schéma sont supprimés au profit de paires explicites par type d'aide.
 

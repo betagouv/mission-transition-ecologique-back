@@ -43,7 +43,7 @@ le manque est journalisé (champs manquants / erreurs de motif), jamais en silen
 
 Publié (`statut_edition === 'pret_prod'`, `ExportPolicy.isPublished`) **et**
 statut exportable (`valide` / `temporairement_indisponible`,
-`AgirEtatMapper.isExportable`). Les `archive`/`remplace`/`abandonne`/`inconnu`
+`StatutMapper.isExportable`). Les `archive`/`remplace`/`abandonne`/`inconnu`
 ne sont **pas** publiés en open data. Aucune donnée AGIR ne fuite dans l'export
 data.gouv : `source` est le tag statique `tee` (`SchemaVocabulary.SOURCE`, cet
 export est produit par la TEE) et `statut` passe par le mapper partagé

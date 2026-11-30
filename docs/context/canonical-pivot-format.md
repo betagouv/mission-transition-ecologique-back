@@ -48,7 +48,7 @@ Référence consolidée du format **pivot interne** implémenté dans `libs/cano
 
 `date_ouverture` (date ISO), `date_cloture` (date/date-heure ISO), `remplace_par` (`Cuid2`, **requis si `statut_dispositif = remplace`**).
 
-**Nature** : `types_aides` (✔, array ≥ 1 d'enum — les 8 types du schéma de données interministériel : `assistance`, `avantage_fiscal`, `conseil`, `etude`, `financement`, `formation`, `information`, `pret`), `montant` (objet `{ type, valeur }`), `duree` (objet `{ type, valeur }`, **requise si `types_aides` contient `etude`/`formation`**).
+**Nature** : `types_aides` (✔, array ≥ 1 d'enum : les 8 types du schéma de données interministériel : `assistance`, `avantage_fiscal`, `conseil`, `etude`, `financement`, `formation`, `information`, `pret`), `montant` (objet `{ type, valeur }`), `duree` (objet `{ type, valeur }`, **requise si `types_aides` contient `etude`/`formation`**). Un « Financement-étude » de Baserow (étude portant un montant de financement) s'écrit `types_aides: ['financement', 'etude']` avec un montant `montant du financement` (ADR 0016).
 
 `montant` et `duree` sont **auto-décrits** : `type` porte le libellé d'affichage (qui dépend de la nature de l'aide — « montant du financement », « coût de l'accompagnement », « montant du prêt », « durée du prêt »…) et `valeur` la chaîne affichée. Le libellé voyage avec la donnée : aucun mapping type d'aide → libellé à reconstruire côté front, ce qui évite les conflits quand les 8 types sont repliés sur les catégories de filtrage du front.
 

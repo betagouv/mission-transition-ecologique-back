@@ -24,15 +24,24 @@
 Règles communes aux routes des dispositifs (celles des projets sont dans la section « Projets ») :
 
 - N'exposer que les dispositifs **publiés** (`statut_edition === 'pret_prod'`,
-  `ExportPolicy.isPublished`) **et** dont `statut_dispositif ∈ { valide,
-  temporairement_indisponible, remplace, archive }` (`AgirEtatMapper.isExportable`).
-  Seul `inconnu` (et l'`abandonne` éditorial) est **absent** de l'index et renvoie
-  `404` en détail/pivot. Un dispositif **archivé continue d'être transmis** (porté
-  par `date_cloture` = date de fin, pas de statut dédié) ; un dispositif
-  **remplacé** est transmis avec `statut = remplace` + `remplace_par`. Le filtre
-  combiné = `AgirExportPolicy.isExportable`. ⚠️ L'export open data (Grist) reste,
-  lui, restreint à `valide`/`temporairement_indisponible` (`SchemaExportPolicy`,
-  indépendant d'AGIR).
+  `ExportPolicy.isPublished`), dont `statut_dispositif ∈ { valide,
+  temporairement_indisponible, remplace }` (`AgirEtatMapper.isExportable`) **et**
+  qui sont dans le **périmètre AGIR** (`AgirPerimetrePolicy`, ADR 0016) : aides
+  de l'**ADEME** (opérateur de contact `operateurs.contact.nom`, comparé sans
+  casse, accents ni espaces autour à `ademe` ; co-financeurs ignorés) dont
+  `types_aides` contient **`financement`** (« Financement » et
+  « Financement-étude », celui-ci porté par `['financement', 'etude']`). Un
+  dispositif **archivé** (`archive`, depuis le 2026-11-30), `inconnu`, d'un
+  autre opérateur ou d'un autre type est **absent** de l'index et renvoie `404`
+  en détail/pivot ; il reste dans le store. Un dispositif **remplacé** est
+  transmis avec `statut = remplace` + `remplace_par` (seul signal d'un
+  changement de slug). Le filtre combiné = `AgirExportPolicy.isExportable`.
+  ⚠️ L'export open data (Grist) reste, lui, restreint à
+  `valide`/`temporairement_indisponible`, tous opérateurs et types confondus
+  (`SchemaExportPolicy`, indépendant d'AGIR).
+- Un dispositif qui sort du périmètre disparaît de l'index sans autre signal :
+  AGIR doit lire l'absence d'un identifiant comme un retrait (point à confirmer
+  avec l'ADEME).
 - `404` si slug inconnu ou non exportable, `200` + corps JSON sinon.
 - Le slug est encodé dans `urlDetail`/`urlPivot` (`encodeURIComponent`) : un tombstone `remplace` peut garder un ancien slug avec apostrophe ou majuscule. Payload décode le paramètre de route avant la recherche.
 - Pas de pagination au MVP (volume faible).
@@ -98,8 +107,7 @@ Centralisé dans `AgirVocabulary` (un seul fichier pour ajuster). Valeurs
 - `statut` / `etatDispositif` (index + détail + pivot, **vocabulaire unique**
   français snake_case, `AgirEtatMapper`) : `valide → en_prod`,
   `temporairement_indisponible → temporairement_indisponible`,
-  `remplace → remplace`, `archive → en_prod` (l'archivage est porté par
-  `date_cloture`, pas par un statut).
+  `remplace → remplace` ; `archive` n'est plus transmis (ADR 0016).
 - `themes` (pivot des dispositifs) : **codes du référentiel des thématiques
   ADEME** (`thematiques_ademe` du canonical, par exemple `["19", "19_03"]`),
   repris tels que l'amont les publie (`ademeThemes` de `programs.json`), sans
@@ -179,8 +187,8 @@ Deltas vs canonical :
    `autres_donnees` n'est **pas** émis.
 3. `source` ← `AgirSourceMapper` (minuscules).
 4. `statut` ← `AgirEtatMapper` (`en_prod`/`temporairement_indisponible`/
-   `remplace`) ; `statut_edition`/`statut_dispositif` **supprimés**. `archive` est
-   remonté en `en_prod` (date de fin dans `date_cloture`).
+   `remplace`) ; `statut_edition`/`statut_dispositif` **supprimés**. Un
+   dispositif `archive` est hors périmètre (ADR 0016).
 5. `remplace_par` : **conservé** quand `statut === 'remplace'`, résolu du cuid2
    canonical vers le **slug** du remplaçant (`RemplaceParResolver`, construit sur
    `repository.findAll()`) ; omis si le pointeur est introuvable. Les dispositifs

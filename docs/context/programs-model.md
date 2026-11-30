@@ -89,7 +89,7 @@ versions: { drafts: true }
 | `pret` | `loanAmount`, `loanDuration` |
 | `avantage-fiscal` | `taxBenefitAmount` |
 | `formation` | `formationRemainingCost`, `formationDuration` |
-| `diagnostic-etude` | `studyRemainingCost`, `studyDuration` |
+| `diagnostic-etude` | `studyRemainingCost`, `studyDuration`, `fundingAmount` (financement-étude, ADR 0016) |
 
 ### Pitch
 
