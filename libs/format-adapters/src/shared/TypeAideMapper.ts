@@ -52,10 +52,20 @@ export class TypeAideMapper {
     Object.entries(TypeAideMapper.FR_LABEL).map(([type, label]) => [label, type as TypeAide]),
   )
 
-  /** programs.json: a single FR label (most salient type). */
+  /**
+   * programs.json: a single FR label (most salient type). A financed study
+   * (`financement` + `etude`, Baserow « Financement-étude ») is written as
+   * `étude`, the label the upstream front gives it.
+   */
   static toNatureAideLabel(types: readonly TypeAide[]): string {
+    if (TypeAideMapper.isFinancedStudy(types)) return TypeAideMapper.FR_LABEL.etude
     const primary = TypeAideMapper.PRIORITY.find((type) => types.includes(type)) ?? types[0]
     return primary ? TypeAideMapper.FR_LABEL[primary] : ''
+  }
+
+  /** Financed study: a study carrying a funding amount (Baserow « Financement-étude »). */
+  static isFinancedStudy(types: readonly TypeAide[]): boolean {
+    return types.includes('financement') && types.includes('etude')
   }
 
   /** `nature de l'aide` (historical label) → pivot type, or `undefined` if unknown. */

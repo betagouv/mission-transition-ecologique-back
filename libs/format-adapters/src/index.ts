@@ -25,6 +25,7 @@ export * from './shared/TerritoryNameResolver';
 export * from './shared/ExportLogger';
 export * from './shared/ConsoleExportLogger';
 export * from './shared/StatutMapper';
+export * from './shared/TypeAideMapper';
 
 // AGIR triple export (index + détail R2DA + pivot ADEME)
 export * from './agir/agir-liste.types';

@@ -74,6 +74,45 @@ describe('TeeImporter', () => {
     )
   })
 
+  describe('aide archivée', () => {
+    it('mappe la sentinelle « aide archivée » en archive', () => {
+      expect(importer.import({ ...base, 'aide archivée': 'oui' }).statut_dispositif).toBe('archive')
+    })
+
+    it('fait primer l’archivage sur l’indisponibilité temporaire', () => {
+      const input = importer.import({ ...base, 'aide archivée': 'oui', 'aide temporairement indisponible': 'oui' })
+      expect(input.statut_dispositif).toBe('archive')
+    })
+
+    it('ignore une autre valeur que « oui »', () => {
+      expect(importer.import({ ...base, 'aide archivée': 'non' }).statut_dispositif).toBe('valide')
+    })
+  })
+
+  describe('financement-étude', () => {
+    const etude: TeeRecord = { ...base, "nature de l'aide": 'étude' }
+
+    it('lit une étude portant un montant du financement comme financement + étude', () => {
+      const input = importer.import({ ...etude, 'montant du financement': 'Jusqu’à 70 %' })
+      expect(input.types_aides).toEqual(['financement', 'etude'])
+      expect(input.montant).toEqual({ type: 'montant du financement', valeur: 'Jusqu’à 70 %' })
+    })
+
+    it('laisse une étude classique (coût de l’accompagnement) en étude seule', () => {
+      const input = importer.import({ ...etude, "coût de l'accompagnement": '1 500 €' })
+      expect(input.types_aides).toEqual(['etude'])
+    })
+
+    it('laisse une étude sans montant en étude seule', () => {
+      expect(importer.import(etude).types_aides).toEqual(['etude'])
+    })
+
+    it('ne touche pas un financement portant le même libellé', () => {
+      const input = importer.import({ ...base, 'montant du financement': '50 %' })
+      expect(input.types_aides).toEqual(['financement'])
+    })
+  })
+
   it('classe les clés dynamiques montant vs durée par leur libellé', () => {
     const input = importer.import({
       ...base,

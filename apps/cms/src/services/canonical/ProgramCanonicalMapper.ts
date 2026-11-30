@@ -126,7 +126,7 @@ export class ProgramCanonicalMapper {
       date_ouverture: toIsoDate(program.validityStart),
       date_cloture: toIsoDate(program.validityEnd),
       remplace_par: this.mapRemplacePar(program),
-      types_aides: [AID_TYPE_TO_CANONICAL[program.aidType]],
+      types_aides: this.mapTypesAides(program),
       montant: this.mapMontant(program),
       duree: this.mapDuree(program),
       operateurs: this.mapOperateurs(program),
@@ -153,7 +153,18 @@ export class ProgramCanonicalMapper {
     return undefined
   }
 
+  /** A study with a funding amount is a financed study (Baserow « Financement-étude »), ADR 0016. */
+  private financedStudyAmount(program: Program): string | undefined {
+    return program.aidType === 'diagnostic-etude' ? clean(program.fundingAmount) : undefined
+  }
+
+  private mapTypesAides(program: Program): CanonicalProgramInput['types_aides'] {
+    return this.financedStudyAmount(program) ? ['financement', 'etude'] : [AID_TYPE_TO_CANONICAL[program.aidType]]
+  }
+
   private mapMontant(program: Program): Montant | undefined {
+    const funding = this.financedStudyAmount(program)
+    if (funding) return { type: MONTANT_BY_AID_TYPE.financement.label, valeur: funding }
     const config = MONTANT_BY_AID_TYPE[program.aidType]
     const valeur = clean(program[config.field] as string | null | undefined)
     return valeur ? { type: config.label, valeur } : undefined

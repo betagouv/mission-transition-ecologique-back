@@ -155,6 +155,34 @@ describe('TeeExporter', () => {
     })
   })
 
+  describe('aller-retour programs.json', () => {
+    const importer = new TeeImporter()
+    const validator = new CanonicalProgramValidator()
+    const roundTrip = (record: Record<string, unknown>) =>
+      exporter.export(validator.parse({ ...importer.import(record), id: minimalProgram.id }))
+    const base = {
+      id: 'aide-test',
+      type: 'tee',
+      titre: 'Aide test',
+      description: 'Description',
+      'opérateur de contact': 'ADEME',
+    }
+
+    it('réécrit un financement-étude en étude avec son montant du financement', () => {
+      const record = { ...base, "nature de l'aide": 'étude', 'montant du financement': 'Jusqu’à 70 %' }
+      expect(roundTrip(record)).toEqual(record)
+    })
+
+    it('réécrit le marqueur « aide archivée »', () => {
+      const record = { ...base, "nature de l'aide": 'financement', 'aide archivée': 'oui' }
+      expect(roundTrip(record)).toEqual(record)
+    })
+
+    it('n’émet pas le marqueur pour un dispositif valide', () => {
+      expect(exporter.export(minimalProgram)['aide archivée']).toBeUndefined()
+    })
+  })
+
   describe('territoires', () => {
     const importer = new TeeImporter()
     const validator = new CanonicalProgramValidator()

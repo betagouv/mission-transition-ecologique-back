@@ -95,6 +95,28 @@ describe('ProgramCanonicalMapper', () => {
       )
       expect(data.duree).toEqual({ type: 'Durée du prêt', valeur: 'De 3 à 7 ans' })
     })
+
+    it('maps a study with a funding amount to a financed study', () => {
+      const data = mapAndValidate(
+        buildProgram({ aidType: 'diagnostic-etude', fundingAmount: '50 %', studyDuration: '3 jours' }),
+      )
+      expect(data.types_aides).toEqual(['financement', 'etude'])
+      expect(data.montant).toEqual({ type: 'Montant du financement', valeur: '50 %' })
+      expect(data.duree).toEqual({ type: "Durée du diagnostic ou de l'étude", valeur: '3 jours' })
+    })
+
+    it('keeps a study without funding amount a plain study', () => {
+      const data = mapAndValidate(
+        buildProgram({ aidType: 'diagnostic-etude', fundingAmount: '  ', studyRemainingCost: '500 €' }),
+      )
+      expect(data.types_aides).toEqual(['etude'])
+      expect(data.montant).toEqual({ type: 'Coût restant à charge', valeur: '500 €' })
+    })
+
+    it('ignores a leftover funding amount on another aid type', () => {
+      const data = mapAndValidate(buildProgram({ aidType: 'pret', fundingAmount: '50 %', loanAmount: '10 000 €' }))
+      expect(data.types_aides).toEqual(['pret'])
+    })
   })
 
   describe('contact question', () => {

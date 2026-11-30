@@ -1,7 +1,8 @@
-import type { CanonicalProgramInput } from '@tee-backoffice/canonical'
+import type { CanonicalProgramInput, TypeAide } from '@tee-backoffice/canonical'
 import { TerritoryNameResolver } from '../shared/TerritoryNameResolver'
 import { ThemeMapper } from '../shared/ThemeMapper'
 import { TypeAideMapper } from '../shared/TypeAideMapper'
+import { UpstreamAmountLabels } from './UpstreamAmountLabels'
 
 type EligibiliteInput = NonNullable<CanonicalProgramInput['eligibilite']>
 type ContactQuestionInput = NonNullable<CanonicalProgramInput['contact_question']>
@@ -64,6 +65,7 @@ export class TeeImporter {
     'début de validité',
     'fin de validité',
     'aide temporairement indisponible',
+    'aide archivée',
     'objectifs',
     "conditions d'éligibilité",
     'eligibilityData',
@@ -75,6 +77,7 @@ export class TeeImporter {
   import(record: TeeRecord): CanonicalProgramInput {
     const natureLabel = this.str(record["nature de l'aide"]) ?? ''
     const typeAide = TypeAideMapper.fromNatureAideLabel(natureLabel)
+    const { montant, duree } = this.montantDuree(record)
 
     const input: CanonicalProgramInput = {
       id: TeeImporter.PLACEHOLDER_ID,
@@ -84,11 +87,8 @@ export class TeeImporter {
       titre: this.str(record['titre']) ?? '',
       description: this.str(record['description']) ?? '',
       statut_edition: 'pret_prod',
-      statut_dispositif:
-        this.str(record['aide temporairement indisponible']) === 'oui'
-          ? 'temporairement_indisponible'
-          : 'valide',
-      types_aides: typeAide ? [typeAide] : [],
+      statut_dispositif: this.statutDispositif(record),
+      types_aides: this.typesAides(typeAide, montant),
       operateurs: this.operateurs(record),
     }
 
@@ -114,7 +114,6 @@ export class TeeImporter {
     const dateCloture = this.isoDate(record['fin de validité'])
     if (dateCloture) input.date_cloture = dateCloture
 
-    const { montant, duree } = this.montantDuree(record)
     if (montant) input.montant = montant
     if (duree) input.duree = duree
 
@@ -237,6 +236,25 @@ export class TeeImporter {
     if (value.startsWith('mailto:')) return { type: 'email', valeur: value.slice('mailto:'.length) }
     if (value === 'formulaire') return { type: 'conseiller_entreprise' }
     return { type: 'url', valeur: this.url(value) ?? value }
+  }
+
+  private statutDispositif(record: TeeRecord): CanonicalProgramInput['statut_dispositif'] {
+    if (this.str(record['aide archivée']) === 'oui') return 'archive'
+    if (this.str(record['aide temporairement indisponible']) === 'oui') return 'temporairement_indisponible'
+    return 'valide'
+  }
+
+  /**
+   * The front writes a Baserow « Financement-étude » as an `étude` carrying a
+   * funding amount (front commit 65d83ee1, PR #928): it is read back as both types.
+   */
+  private typesAides(typeAide: TypeAide | undefined, montant: CanonicalProgramInput['montant']): TypeAide[] {
+    if (!typeAide) return []
+    const financed =
+      typeAide === 'etude' &&
+      montant !== undefined &&
+      UpstreamAmountLabels.montantLabels('financement').includes(montant.type.trim().toLowerCase())
+    return financed ? ['financement', 'etude'] : [typeAide]
   }
 
   /** A single montant/duree pair: the dynamic key carries the label (a "durée …" key → duree). */

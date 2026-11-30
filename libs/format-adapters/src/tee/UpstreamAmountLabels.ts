@@ -4,8 +4,8 @@ import type { TypeAide } from '@tee-backoffice/canonical'
  * Amount and duration labels written by upstream `programs.json` (its dynamic
  * keys, kept as `montant.type` / `duree.type` by `TeeImporter`), per aid type.
  * A consumer holding one amount field per aid type (the CMS) matches them here
- * instead of knowing the upstream wording. A label listed for no aid type (e.g.
- * a financing amount on a study) has no such field.
+ * instead of knowing the upstream wording. A study carrying a financing amount
+ * is a financed study (`financement` + `etude`, see `TeeImporter`).
  */
 export class UpstreamAmountLabels {
   private static readonly MONTANT: Partial<Record<TypeAide, readonly string[]>> = {

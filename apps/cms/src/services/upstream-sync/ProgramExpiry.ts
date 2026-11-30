@@ -1,8 +1,9 @@
 /**
  * Whether an upstream program is over: its end date (`date_cloture`) is before
- * today. Upstream carries no "archived" status, only that date, so the sync
- * archives an expired program to show it as such in the back office; AGIR keeps
- * reading the end date. The end date itself is the last valid day. Days are
+ * today. Besides its explicit `aide archivée` marker, upstream archives a
+ * program through that date only, so the sync archives an expired program to
+ * show it as such in the back office; an archived program is out of the AGIR
+ * scope (ADR 0016). The end date itself is the last valid day. Days are
  * Paris calendar days, the team's and the upstream data's time zone.
  */
 export class ProgramExpiry {
