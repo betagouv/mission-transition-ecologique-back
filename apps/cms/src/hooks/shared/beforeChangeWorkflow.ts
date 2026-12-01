@@ -1,6 +1,7 @@
 import type { CollectionBeforeChangeHook } from 'payload'
 import { APIError } from 'payload'
 import {
+  WORKFLOW_STATUS_LABELS,
   WorkflowTransitionPolicy,
   type WorkflowCollection,
   type WorkflowStatus,
@@ -12,16 +13,22 @@ import type { UserRoleValue } from '@/utils/user/UserRole'
 /**
  * Workflow of a collection (`Programs`, `Projects`): `workflowStatus` is the
  * single status of a document and drives Payload's `_status`. Checks the
- * transition against the collection's table, requires a replacement on
- * `remplace` and appends each transition to `workflowHistory`.
+ * transition against the collection's table, refuses `archive` and `remplace`
+ * to a document never published (super-admin included), requires a replacement
+ * on `remplace` and appends each transition to `workflowHistory`.
  */
-export const beforeChangeWorkflow = (collection: WorkflowCollection): CollectionBeforeChangeHook => ({
+export const beforeChangeWorkflow = (collection: WorkflowCollection): CollectionBeforeChangeHook => async ({
   data,
   req,
   operation,
   originalDoc,
 }) => {
+  const isSystemWrite = SystemWorkflowContext.isActive(req.context)
+
   if (operation === 'create') {
+    if (!isSystemWrite && WorkflowTransitionPolicy.requiresPublishedVersion(data.workflowStatus)) {
+      throw neverPublishedError(data.workflowStatus)
+    }
     data.workflowStatus = data.workflowStatus ?? 'en-creation'
     data._status = data.workflowStatus === 'publie' ? 'published' : 'draft'
     return data
@@ -45,7 +52,7 @@ export const beforeChangeWorkflow = (collection: WorkflowCollection): Collection
 
   // The upstream sync mirrors the source status as is (e.g. archive, or back to
   // publie when a program reappears), outside the editorial transition rules.
-  if (!SystemWorkflowContext.isActive(req.context)) {
+  if (!isSystemWrite) {
     const role = req.user?.role as UserRoleValue | undefined
     if (!role) throw new APIError('Utilisateur non authentifié', 401)
 
@@ -54,6 +61,20 @@ export const beforeChangeWorkflow = (collection: WorkflowCollection): Collection
         `Transition non autorisée : ${previousStatus} → ${nextStatusInput} pour le rôle ${role}`,
         403,
       )
+    }
+
+    if (WorkflowTransitionPolicy.requiresPublishedVersion(nextStatusInput)) {
+      // Read the version history, not the main row: a later non-draft write can
+      // leave the main row unpublished although the document was published once.
+      const publishedVersions = await req.payload.findVersions({
+        collection,
+        where: { parent: { equals: originalDoc?.id }, 'version._status': { equals: 'published' } },
+        limit: 1,
+        depth: 0,
+        overrideAccess: true,
+        req,
+      })
+      if (publishedVersions.totalDocs === 0) throw neverPublishedError(nextStatusInput)
     }
   }
 
@@ -95,3 +116,9 @@ export const beforeChangeWorkflow = (collection: WorkflowCollection): Collection
 
   return data
 }
+
+const neverPublishedError = (status: WorkflowStatus): APIError =>
+  new APIError(
+    `Seul un document déjà publié peut passer à l’état "${WORKFLOW_STATUS_LABELS[status]}".`,
+    400,
+  )

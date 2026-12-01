@@ -46,6 +46,13 @@ export const FINAL_STATUSES: ReadonlySet<WorkflowStatus> = new Set([
   'remplace',
 ])
 
+/**
+ * Statuses only a document that has been published can reach, whatever the
+ * role: AGIR receives archived and replaced documents, a never-published draft
+ * must not get there.
+ */
+export const PUBLISHED_ONLY_STATUSES: ReadonlySet<WorkflowStatus> = new Set(['archive', 'remplace'])
+
 /** Collections whose documents follow a workflow. */
 export type WorkflowCollection = 'programs' | 'projects'
 
@@ -135,6 +142,10 @@ export class WorkflowTransitionPolicy {
 
   static isFinal(status: WorkflowStatus): boolean {
     return FINAL_STATUSES.has(status)
+  }
+
+  static requiresPublishedVersion(status: WorkflowStatus): boolean {
+    return PUBLISHED_ONLY_STATUSES.has(status)
   }
 
   static requiresReplacement(status: WorkflowStatus): boolean {

@@ -177,6 +177,12 @@ Conserver la trace de l'ADR 0004 est utile pour comprendre l'historique des choi
 
 **Justification :** l'amont n'a pas de statut « archivé », seulement la date de fin. Le back-office affichait donc « Publié » des dispositifs terminés, que la base Baserow de TEE montre comme archivés. Un archivage manuel ne tenait pas : il efface l'empreinte amont, et la sync suivante, en tant que système, remettait le dispositif en `publie`. AGIR ne change pas : un dispositif archivé y était déjà transmis en `en_prod` avec sa `date_cloture`, et un dispositif indisponible garde `temporairement_indisponible`. L'export Grist, qui exclut les archivés, perd les dispositifs expirés. Passer par une version publiée garde deux comportements : un dispositif refusé par Payload n'entre ni dans le store ni chez AGIR, et un dispositif expiré puis redirigé par l'amont passe en `remplace` au lieu d'être annulé. Baserow n'archive pas selon la date : sur les 283 dispositifs de `programs.json` au 2026-11-24, 53 dispositifs expirés y restent « En prod » et sont archivés ici.
 
+### 10. `archive` et `remplace` réservés à un document déjà publié (révision du 2026-12-01)
+
+**Décision :** `beforeChangeWorkflow` refuse le passage en `archive` ou en `remplace` d'un dispositif ou d'un projet qui n'a jamais été publié, **pour tous les rôles, super-admin compris** (« Seul un document déjà publié peut passer à l'état… », code 400). Il refuse aussi la création directe dans l'un de ces états. « Déjà publié » se lit dans l'historique des versions (au moins une version `published`), pas sur la ligne principale, qu'une écriture hors brouillon peut dépublier. Les statuts concernés sont listés par `PUBLISHED_ONLY_STATUSES` (`WorkflowTransitionPolicy.requiresPublishedVersion`). Les écritures de la sync amont (`SystemWorkflowContext`) ne passent pas par ce contrôle : elles publient déjà un dispositif avant de l'archiver (§9).
+
+**Justification :** le super-admin peut effectuer toute transition. Un brouillon passé en `archive` ou en `remplace` était donc écrit dans le store canonical (`CanonicalSyncPolicy` : `save`) et transmis à AGIR comme une aide active ou remplacée, sans avoir jamais été validé ni publié. Pour l'admin, la matrice (§3) ne permettait déjà ces transitions que depuis `publie`.
+
 ---
 
 ## Conséquences
