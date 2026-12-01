@@ -41,7 +41,7 @@ export * from './agir/AgirThemeMapper';
 export * from './agir/AgirTypeDispositifMapper';
 export * from './agir/RemplaceParResolver';
 export * from './agir/AgirExportPolicy';
-export * from './agir/AgirPerimetrePolicy';
+export * from './agir/AgirExclusionPolicy';
 export * from './agir/AgirListeExporter';
 export * from './agir/AgirDetailExporter';
 export * from './agir/AdemePivotExporter';

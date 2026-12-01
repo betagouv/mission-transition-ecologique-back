@@ -7,8 +7,8 @@ import { StatutMapper } from '../shared/StatutMapper'
  * published AND have an exportable status (`valide` /
  * `temporairement_indisponible`, {@link StatutMapper.isExportable}).
  * Archived/replaced/abandoned aids never reach the public dataset. This filter
- * is kept independent from AGIR (which transmits replaced aids and restricts
- * itself to ADEME financing aids) so the open-data output stays unchanged.
+ * is kept independent from AGIR (which now also transmits archived/replaced
+ * aids) so the open-data output stays unchanged.
  */
 export class SchemaExportPolicy {
   static isExportable(program: CanonicalProgram): boolean {

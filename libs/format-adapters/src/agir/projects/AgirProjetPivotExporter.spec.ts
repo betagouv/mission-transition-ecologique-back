@@ -18,16 +18,16 @@ const draftProgram = new CanonicalProgramValidator().parse({
   statut_edition: 'en_creation',
 })
 
-// The full program, operated by ADEME so that it stays in the AGIR scope.
-const ademeFullProgram = new CanonicalProgramValidator().parse({
-  ...fullProgram.toJSON(),
-  operateurs: { contact: { nom: 'ADEME' } },
+// The minimal program run by another operator: an ADEME financing aid never reaches AGIR.
+const otherOperatorProgram = new CanonicalProgramValidator().parse({
+  ...minimalProgram.toJSON(),
+  operateurs: { contact: { nom: 'Région Bretagne' } },
 })
 
 describe('AgirProjetPivotExporter', () => {
   const references = new AgirProjetReferences({
     projects: [minimalProject, fullProject, replacedProject],
-    programs: [minimalProgram, ademeFullProgram, draftProgram],
+    programs: [otherOperatorProgram, fullProgram, draftProgram],
   })
   const exporter = new AgirProjetPivotExporter(references, { baseUrl: BASE_URL })
 
@@ -135,14 +135,6 @@ describe('AgirProjetPivotExporter', () => {
       expect(out.dispositifs).toEqual(['diagnostic-energie-pme'])
     })
 
-    it('écarte un dispositif hors du périmètre AGIR (opérateur autre que l’ADEME)', () => {
-      const bpifrance = new AgirProjetPivotExporter(
-        new AgirProjetReferences({ projects: [fullProject], programs: [minimalProgram, fullProgram] }),
-        { baseUrl: BASE_URL },
-      )
-      expect(bpifrance.export(fullProject).dispositifs).toEqual(['aide-decarbonation-industrie'])
-    })
-
     it('écarte un projet lié remplacé ou inconnu', () => {
       const out = exporter.export(
         projectWith({
@@ -153,6 +145,14 @@ describe('AgirProjetPivotExporter', () => {
         }),
       )
       expect(out.projets_lies).toEqual({ titre: 'Projets complémentaires', projets: ['isolation-thermique'] })
+    })
+
+    it('écarte un financement ADEME', () => {
+      const ademe = new AgirProjetPivotExporter(
+        new AgirProjetReferences({ projects: [fullProject], programs: [minimalProgram, fullProgram] }),
+        { baseUrl: BASE_URL },
+      )
+      expect(ademe.export(fullProject).dispositifs).toEqual(['diagnostic-energie-pme'])
     })
 
     it('garde une liste vide quand plus aucune référence n’est servie', () => {

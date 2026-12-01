@@ -10,8 +10,9 @@ export type AgirEtat = (typeof AgirVocabulary.ETAT)[ExportableStatut]
 /**
  * Maps `statut_dispositif` to the AGIR lifecycle value (index/detail
  * `etatDispositif`, pivot `statut`) and decides exportability. `valide`,
- * `temporairement_indisponible` and `remplace` reach AGIR; `archive` and
- * `inconnu` are absent from the index and return 404 (ADR 0016).
+ * `temporairement_indisponible`, `remplace` and `archive` all reach AGIR; only
+ * `inconnu` is absent from the index and returns 404. Archived aids stay
+ * transmitted (carried by `date_cloture`).
  */
 export class AgirEtatMapper {
   /** Whether the program ships to AGIR based on its `statut_dispositif`. */

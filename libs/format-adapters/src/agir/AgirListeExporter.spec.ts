@@ -1,4 +1,5 @@
 import { CanonicalProgramValidator } from '@tee-backoffice/canonical'
+import type { CanonicalProgram } from '@tee-backoffice/canonical'
 import { AgirListeExporter } from './AgirListeExporter'
 import {
   archivedProgram,
@@ -59,24 +60,38 @@ describe('AgirListeExporter', () => {
   })
 
   describe('filtrage', () => {
+    // ADEME financing aids never reach AGIR (ADR 0016): the status cases use another operator.
+    const otherOperator = (program: CanonicalProgram) =>
+      new CanonicalProgramValidator().parse({ ...program.toJSON(), operateurs: { contact: { nom: 'Région Bretagne' } } })
     const liste = exporter.exportMany([
-      minimalProgram,
+      otherOperator(minimalProgram),
       fullProgram,
-      draftProgram,
-      indisponibleProgram,
-      archivedProgram,
-      remplaceProgram,
+      otherOperator(draftProgram),
+      otherOperator(indisponibleProgram),
+      otherOperator(archivedProgram),
+      otherOperator(remplaceProgram),
+      minimalProgram,
     ])
 
-    it('exclut les non-publiés, les archivés et les hors périmètre ; transmet valide/indisponible/remplacé', () => {
+    it('exclut les non-publiés et les financements ADEME, transmet valide/indisponible/archivé/remplacé', () => {
       const slugs = liste.map((entry) => entry.idFonctionnel)
-      // draft (en_creation), archivé et dispositif Bpifrance (fullProgram) exclus ; remplacé transmis.
-      expect(slugs).toEqual(['aide-decarbonation-industrie', 'aide-temporairement-indisponible', 'aide-remplacee'])
+      expect(slugs).toEqual([
+        'aide-decarbonation-industrie',
+        'diagnostic-energie-pme',
+        'aide-temporairement-indisponible',
+        'aide-archivee',
+        'aide-remplacee',
+      ])
+    })
+
+    it('n’envoie pas un financement ADEME', () => {
+      expect(exporter.exportMany([minimalProgram, archivedProgram])).toEqual([])
     })
 
     it('mappe etatDispositif pour chaque statut transmis', () => {
       const etat = (slug: string) => liste.find((entry) => entry.idFonctionnel === slug)?.etatDispositif
       expect(etat('aide-temporairement-indisponible')).toBe('temporairement_indisponible')
+      expect(etat('aide-archivee')).toBe('en_prod')
       expect(etat('aide-remplacee')).toBe('remplace')
     })
   })
