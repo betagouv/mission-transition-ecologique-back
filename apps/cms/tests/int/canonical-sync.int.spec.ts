@@ -7,7 +7,7 @@ import { createId } from '@paralleldrive/cuid2'
 import { resolve } from 'path'
 import { fileURLToPath } from 'url'
 import type { CanonicalProgramRepository } from '@tee-backoffice/canonical'
-import { AgirExportPolicy, SchemaExportPolicy } from '@tee-backoffice/format-adapters'
+import { AgirExclusionPolicy, AgirExportPolicy, SchemaExportPolicy } from '@tee-backoffice/format-adapters'
 import type { Program } from '../../payload-types'
 import { ProgramsSync } from '@/scripts/sync/programs/ProgramsSync'
 import { getCanonicalProgramRepository } from '@/services/canonical/canonicalRepository'
@@ -61,8 +61,8 @@ describe('canonical sync hooks', () => {
     const archived = await canonical.findBySlug(program.slug!)
     expect(archived?.statutEdition).toBe('pret_prod')
     expect(archived?.statutDispositif).toBe('archive')
-    // Still served by our AGIR API, left out of the Grist open data export.
-    expect(AgirExportPolicy.isExportable(archived!)).toBe(true)
+    // Kept in the store and sent to AGIR unless it is an ADEME financing aid (ADR 0016), out of the Grist open data export.
+    expect(AgirExportPolicy.isExportable(archived!)).toBe(!AgirExclusionPolicy.isExcluded(archived!))
     expect(SchemaExportPolicy.isExportable(archived!)).toBe(false)
 
     await systemUpdate(program.id, { workflowStatus: 'publie' })
@@ -79,7 +79,8 @@ describe('canonical sync hooks', () => {
     const stored = await canonical.findBySlug(program.slug!)
     expect(stored?.statutDispositif).toBe('remplace')
     expect(stored?.toJSON().remplace_par).toBe(replacement.canonicalId)
-    expect(AgirExportPolicy.isExportable(stored!)).toBe(true)
+    // The replaced status keeps a program in the AGIR export, unless it is an ADEME financing aid.
+    expect(AgirExportPolicy.isExportable(stored!)).toBe(!AgirExclusionPolicy.isExcluded(stored!))
   })
 
   it('keeps the published version live while a draft is being rewritten', async () => {

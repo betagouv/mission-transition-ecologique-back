@@ -55,4 +55,13 @@ describe('WorkflowTransitionPolicy', () => {
       expect(can('annule', 'publie', UserRole.SUPER_ADMIN)).toBe(true)
     })
   })
+
+  describe('requiresPublishedVersion', () => {
+    it('reserves archive and remplace to a document already published', () => {
+      expect(WorkflowTransitionPolicy.requiresPublishedVersion('archive')).toBe(true)
+      expect(WorkflowTransitionPolicy.requiresPublishedVersion('remplace')).toBe(true)
+      expect(WorkflowTransitionPolicy.requiresPublishedVersion('publie')).toBe(false)
+      expect(WorkflowTransitionPolicy.requiresPublishedVersion('annule')).toBe(false)
+    })
+  })
 })

@@ -171,7 +171,8 @@ export const Programs: CollectionConfig = {
       type: 'text',
       label: 'Montant du financement',
       admin: {
-        condition: (data) => data?.aidType === 'financement',
+        // A financed study (Baserow « Financement-étude ») is a diagnostic-etude carrying a funding amount.
+        condition: (data) => data?.aidType === 'financement' || data?.aidType === 'diagnostic-etude',
         description:
           "Exemple : Jusqu'à 35% des dépenses, dans un maximum de 50 000 €.",
       },

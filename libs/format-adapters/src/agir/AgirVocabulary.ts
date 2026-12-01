@@ -30,6 +30,9 @@ export class AgirVocabulary {
     archive: 'en_prod',
   } as const
 
+  /** Normalized name of the contact operator whose financing aids AGIR never receives (ADR 0016). */
+  static readonly OPERATEUR_EXCLU = 'ademe'
+
   /**
    * AGIR lifecycle status of a project, shared by the index (`etatProjet`) and
    * the pivot (`statut`). Every stored project is published, hence no

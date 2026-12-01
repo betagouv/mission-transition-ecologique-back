@@ -1,6 +1,6 @@
 import type { RequiredDataFromCollectionSlug } from 'payload'
 import { COG_FRANCE, type CanonicalProgramInput, type TypeAide } from '@tee-backoffice/canonical'
-import { UpstreamAmountLabels } from '@tee-backoffice/format-adapters'
+import { TypeAideMapper, UpstreamAmountLabels } from '@tee-backoffice/format-adapters'
 import type { Program } from '../../../../payload-types'
 import type { NafSection } from '@/constants/nafSectionsOptions'
 import { NAF_SECTIONS_OPTIONS } from '@/constants/nafSectionsOptions'
@@ -48,9 +48,9 @@ const AMOUNT_FIELDS = [...Object.values(MONTANT_BY_AID_TYPE), ...Object.values(D
  * A program is published only when its url, contact page url and every step
  * link are valid; otherwise it stays `en-creation` so editors can spot and fix it.
  * A program upstream redirects (`remplace`) keeps that status and points at its
- * replacement, which must already be in the CMS. A publishable program whose
- * end date is past is archived (upstream has no such status), unless it is
- * temporarily unavailable: AGIR keeps receiving that status.
+ * replacement, which must already be in the CMS. A publishable program is
+ * archived when upstream marks it so (`aide archivée`) or when its end date is
+ * past, unless it is temporarily unavailable: that status stays published.
  *
  * Every field upstream can carry is written, an absent one as `null` or `[]`: a
  * Payload `update` starts from the latest version, a pending editor draft
@@ -70,7 +70,8 @@ export class CanonicalToPayloadMapper {
   map(input: CanonicalProgramInput): CanonicalToPayloadResult {
     const warnings: string[] = []
 
-    const typeAide = input.types_aides[0]
+    // A financed study (`financement` + `etude`) is a diagnostic-etude carrying a funding amount.
+    const typeAide = TypeAideMapper.isFinancedStudy(input.types_aides) ? 'etude' : input.types_aides[0]
     const aidType = typeAide ? CANONICAL_TO_AID_TYPE[typeAide] : undefined
     if (!typeAide || !aidType) throw new Error(`type d'aide non géré : ${input.types_aides.join(', ') || 'aucun'}`)
 
@@ -91,7 +92,8 @@ export class CanonicalToPayloadMapper {
       ? 'remplace'
       : !canPublish
         ? 'en-creation'
-        : this.expiry.isExpired(input.date_cloture) && input.statut_dispositif !== 'temporairement_indisponible'
+        : input.statut_dispositif === 'archive' ||
+            (this.expiry.isExpired(input.date_cloture) && input.statut_dispositif !== 'temporairement_indisponible')
           ? 'archive'
           : 'publie'
 
@@ -171,9 +173,10 @@ export class CanonicalToPayloadMapper {
 
   /**
    * Payload has one amount (and at most one duration) field per aid type. It
-   * takes the label `ProgramCanonicalMapper` emits or an upstream one; any other
-   * label (e.g. a financing amount on a study) has no field and is reported.
-   * The fields of the other aid types are emptied.
+   * takes the label `ProgramCanonicalMapper` emits or an upstream one; a study
+   * also takes a financing amount (financed study, ADR 0016) in `fundingAmount`.
+   * Any other label has no field and is reported. The fields of the other aid
+   * types are emptied.
    */
   private mapAmounts(
     input: CanonicalProgramInput,
@@ -184,9 +187,15 @@ export class CanonicalToPayloadMapper {
     const amounts: Partial<PayloadProgramData> = Object.fromEntries(AMOUNT_FIELDS.map((field) => [field, null]))
 
     const montant = MONTANT_BY_AID_TYPE[aidType]
+    const funding = MONTANT_BY_AID_TYPE.financement
     if (input.montant) {
       if (this.labelMatches(input.montant.type, [...UpstreamAmountLabels.montantLabels(typeAide), montant.label])) {
         Object.assign(amounts, { [montant.field]: input.montant.valeur })
+      } else if (
+        aidType === 'diagnostic-etude' &&
+        this.labelMatches(input.montant.type, [...UpstreamAmountLabels.montantLabels('financement'), funding.label])
+      ) {
+        Object.assign(amounts, { [funding.field]: input.montant.valeur })
       } else {
         warnings.push(`montant « ${input.montant.type} » sans champ pour le type ${aidType}`)
       }

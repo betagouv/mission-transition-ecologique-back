@@ -129,6 +129,7 @@ export class TeeExporter {
     if (d.statut_dispositif === 'temporairement_indisponible') {
       out['aide temporairement indisponible'] = 'oui'
     }
+    if (d.statut_dispositif === 'archive') out['aide archivée'] = 'oui'
 
     // Montant / durée: the key IS the pivot label, mapped back to the
     // historical programs.json label (CMS canonical labels differ).

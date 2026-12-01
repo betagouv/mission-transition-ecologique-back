@@ -25,6 +25,7 @@ export * from './shared/TerritoryNameResolver';
 export * from './shared/ExportLogger';
 export * from './shared/ConsoleExportLogger';
 export * from './shared/StatutMapper';
+export * from './shared/TypeAideMapper';
 
 // AGIR triple export (index + détail R2DA + pivot ADEME)
 export * from './agir/agir-liste.types';
@@ -40,6 +41,7 @@ export * from './agir/AgirThemeMapper';
 export * from './agir/AgirTypeDispositifMapper';
 export * from './agir/RemplaceParResolver';
 export * from './agir/AgirExportPolicy';
+export * from './agir/AgirExclusionPolicy';
 export * from './agir/AgirListeExporter';
 export * from './agir/AgirDetailExporter';
 export * from './agir/AdemePivotExporter';

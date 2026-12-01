@@ -24,15 +24,27 @@
 Règles communes aux routes des dispositifs (celles des projets sont dans la section « Projets ») :
 
 - N'exposer que les dispositifs **publiés** (`statut_edition === 'pret_prod'`,
-  `ExportPolicy.isPublished`) **et** dont `statut_dispositif ∈ { valide,
-  temporairement_indisponible, remplace, archive }` (`AgirEtatMapper.isExportable`).
-  Seul `inconnu` (et l'`abandonne` éditorial) est **absent** de l'index et renvoie
-  `404` en détail/pivot. Un dispositif **archivé continue d'être transmis** (porté
-  par `date_cloture` = date de fin, pas de statut dédié) ; un dispositif
-  **remplacé** est transmis avec `statut = remplace` + `remplace_par`. Le filtre
-  combiné = `AgirExportPolicy.isExportable`. ⚠️ L'export open data (Grist) reste,
-  lui, restreint à `valide`/`temporairement_indisponible` (`SchemaExportPolicy`,
-  indépendant d'AGIR).
+  `ExportPolicy.isPublished`), dont `statut_dispositif ∈ { valide,
+  temporairement_indisponible, remplace, archive }` (`AgirEtatMapper.isExportable`)
+  **et** qui ne sont pas **exclus** (`AgirExclusionPolicy`, ADR 0016).
+- **Exclusion** : les aides de l'**ADEME** (opérateur de contact
+  `operateurs.contact.nom`, comparé sans casse, accents ni espaces autour à
+  `ademe` ; co-financeurs ignorés) dont `types_aides` contient **`financement`**
+  (« Financement » et « Financement-étude », celui-ci porté par
+  `['financement', 'etude']`) ne sont **jamais** transmises, actives ou
+  archivées : absentes de l'index, `404` en détail/pivot, absentes des
+  dispositifs d'un projet. Elles restent dans le store. Les autres aides de
+  l'ADEME (étude classique, formation...) et celles des autres opérateurs sont
+  transmises.
+- Seul `inconnu` (et l'`abandonne` éditorial) est par ailleurs **absent** de
+  l'index. Un dispositif **archivé continue d'être transmis** (porté par
+  `date_cloture` = date de fin, pas de statut dédié ; archivé à la sync quand sa
+  date est passée ou quand l'amont le marque `aide archivée: oui`) ; un
+  dispositif **remplacé** est transmis avec `statut = remplace` +
+  `remplace_par`. Le filtre combiné = `AgirExportPolicy.isExportable`.
+  ⚠️ L'export open data (Grist) reste, lui, restreint à
+  `valide`/`temporairement_indisponible`, tous opérateurs et types confondus
+  (`SchemaExportPolicy`, indépendant d'AGIR).
 - `404` si slug inconnu ou non exportable, `200` + corps JSON sinon.
 - Le slug est encodé dans `urlDetail`/`urlPivot` (`encodeURIComponent`) : un tombstone `remplace` peut garder un ancien slug avec apostrophe ou majuscule. Payload décode le paramètre de route avant la recherche.
 - Pas de pagination au MVP (volume faible).

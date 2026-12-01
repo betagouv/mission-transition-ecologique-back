@@ -1,4 +1,5 @@
 import { CanonicalProgramValidator } from '@tee-backoffice/canonical'
+import type { CanonicalProgram } from '@tee-backoffice/canonical'
 import { AgirListeExporter } from './AgirListeExporter'
 import {
   archivedProgram,
@@ -59,18 +60,21 @@ describe('AgirListeExporter', () => {
   })
 
   describe('filtrage', () => {
+    // ADEME financing aids never reach AGIR (ADR 0016): the status cases use another operator.
+    const otherOperator = (program: CanonicalProgram) =>
+      new CanonicalProgramValidator().parse({ ...program.toJSON(), operateurs: { contact: { nom: 'Région Bretagne' } } })
     const liste = exporter.exportMany([
-      minimalProgram,
+      otherOperator(minimalProgram),
       fullProgram,
-      draftProgram,
-      indisponibleProgram,
-      archivedProgram,
-      remplaceProgram,
+      otherOperator(draftProgram),
+      otherOperator(indisponibleProgram),
+      otherOperator(archivedProgram),
+      otherOperator(remplaceProgram),
+      minimalProgram,
     ])
 
-    it('exclut les non-publiés, transmet valide/indisponible/archivé/remplacé', () => {
+    it('exclut les non-publiés et les financements ADEME, transmet valide/indisponible/archivé/remplacé', () => {
       const slugs = liste.map((entry) => entry.idFonctionnel)
-      // draft (statut_edition en_creation) exclu ; archivé et remplacé transmis.
       expect(slugs).toEqual([
         'aide-decarbonation-industrie',
         'diagnostic-energie-pme',
@@ -78,6 +82,10 @@ describe('AgirListeExporter', () => {
         'aide-archivee',
         'aide-remplacee',
       ])
+    })
+
+    it('n’envoie pas un financement ADEME', () => {
+      expect(exporter.exportMany([minimalProgram, archivedProgram])).toEqual([])
     })
 
     it('mappe etatDispositif pour chaque statut transmis', () => {

@@ -272,11 +272,28 @@ describe('CanonicalToPayloadMapper', () => {
 
     it('reports an amount the aid type has no field for', () => {
       const { data, warnings } = map({
-        types_aides: ['etude'],
+        types_aides: ['pret'],
         montant: { type: 'montant du financement', valeur: '50 %' },
       })
-      expect(data.studyRemainingCost).toBeNull()
-      expect(warnings).toEqual(['montant « montant du financement » sans champ pour le type diagnostic-etude'])
+      expect(data.loanAmount).toBeNull()
+      expect(warnings).toEqual(['montant « montant du financement » sans champ pour le type pret'])
+    })
+
+    it('stores a financed study as a study carrying a funding amount', () => {
+      const { data, warnings } = map({
+        types_aides: ['financement', 'etude'],
+        montant: { type: 'montant du financement', valeur: '50 %' },
+      })
+      expect(data).toMatchObject({ aidType: 'diagnostic-etude', fundingAmount: '50 %', studyRemainingCost: null })
+      expect(warnings).toEqual([])
+    })
+
+    it('accepts the CMS label of a financed study amount', () => {
+      const { data } = map({
+        types_aides: ['financement', 'etude'],
+        montant: { type: 'Montant du financement', valeur: '50 %' },
+      })
+      expect(data.fundingAmount).toBe('50 %')
     })
 
     it('accepts the upstream and the CMS labels of a study, amount and duration', () => {
@@ -382,6 +399,17 @@ describe('CanonicalToPayloadMapper', () => {
     it('keeps an expired program published when it is temporarily unavailable', () => {
       const { data } = mapOn('2026-11-24', { date_cloture: '2024-12-31', statut_dispositif: 'temporairement_indisponible' })
       expect(data).toMatchObject({ workflowStatus: 'publie', _status: 'published', temporarilyUnavailable: true })
+    })
+
+    it('archives a program upstream marks as archived, whatever its end date', () => {
+      const { data } = mapOn('2026-11-24', { statut_dispositif: 'archive', date_cloture: '2027-01-01' })
+      expect(data).toMatchObject({ workflowStatus: 'archive', _status: 'draft' })
+    })
+
+    it('leaves an upstream archived program with invalid links in creation', () => {
+      expect(mapOn('2026-11-24', { statut_dispositif: 'archive', url_source: undefined }).data.workflowStatus).toBe(
+        'en-creation',
+      )
     })
 
     it('keeps a redirected program replaced, whatever its end date', () => {
