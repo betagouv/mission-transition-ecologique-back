@@ -156,7 +156,7 @@ describe('TeeProjectImporter', () => {
   describe('priorité', () => {
     it('sépare la priorité par défaut, la mise en avant et les secteurs triés', () => {
       const input = importOne(
-        makeProject({ priority: { I: 2, default: 40, '56': 3, '55.3': 1, C: 2 }, highlightPriority: '5' }),
+        makeProject({ priority: { I: 2, default: 40, '56': 3, '55.3': 1, C: 2, Q: 4 }, highlightPriority: '5' }),
       )
       expect(input.priorite).toEqual({
         defaut: 40,
@@ -166,8 +166,32 @@ describe('TeeProjectImporter', () => {
           { code_naf: '56', priorite: 3 },
           { code_naf: 'C', priorite: 2 },
           { code_naf: 'I', priorite: 2 },
+          { code_naf: 'R', priorite: 4 },
         ],
       })
+    })
+
+    it('donne la priorité d’un code NAF rév. 2 éclaté à chacune de ses cibles NAF 2025, en le signalant', () => {
+      const input = importOne(makeProject({ priority: { '45.20A': 2 } }))
+      expect(input.priorite?.par_secteur).toEqual([
+        { code_naf: '95.31G', priorite: 2 },
+        { code_naf: '95.40Y', priorite: 2 },
+      ])
+      expect(importer.warnings).toEqual(['projet-test : priorité « 45.20A » : code NAF rév. 2 éclaté en 95.31G, 95.40Y (NAF 2025)'])
+    })
+
+    it('garde la plus haute priorité quand deux codes NAF rév. 2 tombent sur le même code NAF 2025', () => {
+      const input = importOne(makeProject({ priority: { '45.20A': 2, '45.20B': 5 } }))
+      expect(input.priorite?.par_secteur).toContainEqual({ code_naf: '95.40Y', priorite: 5 })
+      expect(importer.warnings).toContain(
+        'projet-test : priorité « 95.40Y » (NAF 2025) reçue de plusieurs codes NAF rév. 2, la plus haute est gardée',
+      )
+    })
+
+    it('garde un code inconnu de la NAF rév. 2 en le signalant', () => {
+      const input = importOne(makeProject({ priority: { '04': 1 } }))
+      expect(input.priorite?.par_secteur).toEqual([{ code_naf: '04', priorite: 1 }])
+      expect(importer.warnings).toEqual(['projet-test : priorité « 04 » : code absent de la NAF rév. 2, gardé tel quel'])
     })
 
     it("n'écrit que ce qui existe", () => {
@@ -180,6 +204,10 @@ describe('TeeProjectImporter', () => {
       expect(input).not.toHaveProperty('priorite')
       expect(importer.warnings).toEqual(['projet-test : priorité de mise en avant non numérique « haute », ignorée'])
     })
+  })
+
+  it('convertit les secteurs NAF rév. 2 amont en NAF 2025 selon la règle majoritaire', () => {
+    expect(importOne(makeProject({ sectors: ['A', 'J', 'Q', 'U'] })).secteurs).toEqual(['A', 'J', 'K', 'R', 'V'])
   })
 
   it('dérive les identifiants des dispositifs de leur slug, dans l’ordre amont', () => {

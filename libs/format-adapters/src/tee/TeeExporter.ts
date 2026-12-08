@@ -64,7 +64,8 @@ export class TeeExporter {
   constructor(options: TeeExporterOptions = {}) {
     this.logger = options.logger ?? new ConsoleExportLogger()
     this.selfCheck = options.selfCheck ?? true
-    this.importer = options.importer ?? new TeeImporter()
+    // The export writes NAF 2025 sections (no NAF rév. 2 reconversion, ADR 0017).
+    this.importer = options.importer ?? new TeeImporter({ convertNafRev2: false })
     this.validator = options.validator ?? new CanonicalProgramValidator()
   }
 

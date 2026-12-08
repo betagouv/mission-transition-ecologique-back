@@ -22,6 +22,24 @@ describe('TeeImporter', () => {
     expect(input.operateurs).toEqual({ contact: { nom: 'ADEME' } })
   })
 
+  describe('secteur d’activité (NAF rév. 2 amont → NAF 2025)', () => {
+    const sections = (allowedNafSections: string[], importerUsed = importer) =>
+      importerUsed.import({ ...base, eligibilityData: { company: { allowedNafSections } } }).eligibilite?.secteur_activite
+        ?.structure?.inclusions
+
+    it('convertit les sections selon la règle majoritaire', () => {
+      expect(sections(['A', 'J', 'K', 'U'])).toEqual(['A', 'J', 'K', 'L', 'V'])
+    })
+
+    it('garde une lettre inconnue pour que la validation la refuse', () => {
+      expect(sections(['C', 'Z'])).toEqual(['C', 'Z'])
+    })
+
+    it('ne convertit pas un fichier déjà en NAF 2025 (relecture de l’export)', () => {
+      expect(sections(['K', 'V'], new TeeImporter({ convertNafRev2: false }))).toEqual(['K', 'V'])
+    })
+  })
+
   describe('thématiques ADEME', () => {
     it('reprend les codes ademeThemes tels que publiés, sans doublon', () => {
       const input = importer.import({ ...base, ademeThemes: ['19', '19_03', '08', '19'] })

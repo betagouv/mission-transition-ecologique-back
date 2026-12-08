@@ -4,7 +4,8 @@
 // carry (`publicodes`, `activable en autonomie`, `illustration`), import it into
 // the canonical format then re-export it, and check the output (1) matches the
 // TEE schema and (2) is identical to the input (modulo trim — the pivot
-// normalizes stray whitespace).
+// normalizes stray whitespace), except for the NAF sections: read as NAF rév. 2,
+// they come out in NAF 2025 (ADR 0017, no reconversion on export).
 //
 // ⚠️ EPHEMERAL: this folder depends on the frozen copy
 // `static/input/programs-tests.json` (the curated round-trip fixture, distinct
@@ -14,6 +15,7 @@
 // coverage lives in TeeImporter.spec.ts / TeeExporter.spec.ts.
 import { CanonicalProgramValidator } from '@tee-backoffice/canonical'
 import programs from '../../../static/input/programs-tests.json'
+import { NafRev2ToNaf2025Converter } from '../../naf/NafRev2ToNaf2025Converter'
 import { TeeImporter } from '../TeeImporter'
 import { TeeExporter } from '../TeeExporter'
 import { teeProgramSchema } from '../tee-program.schema'
@@ -44,6 +46,20 @@ const roundTrip = (source: Record<string, unknown>): Record<string, unknown> | n
   return result.success ? (exporter.export(result.program) as Record<string, unknown>) : null
 }
 
+/** The source record as the export writes it: NAF sections in NAF 2025. */
+const withNaf2025Sections = (record: Record<string, unknown>): Record<string, unknown> => {
+  const eligibilityData = record['eligibilityData'] as { company?: { allowedNafSections?: string[] } } | undefined
+  const sections = eligibilityData?.company?.allowedNafSections
+  if (!eligibilityData?.company || !sections) return record
+  return {
+    ...record,
+    eligibilityData: {
+      ...eligibilityData,
+      company: { ...eligibilityData.company, allowedNafSections: NafRev2ToNaf2025Converter.convertSections(sections) },
+    },
+  }
+}
+
 const allPrograms = programs as Record<string, unknown>[]
 
 /**
@@ -72,7 +88,7 @@ describe('TEE round-trip (programs.json)', () => {
     (_id, source) => {
       const actual = roundTrip(source)
       expect(teeProgramSchema.safeParse(actual).success).toBe(true)
-      expect(deepTrim(actual)).toEqual(deepTrim(omitExcluded(source)))
+      expect(deepTrim(actual)).toEqual(deepTrim(withNaf2025Sections(omitExcluded(source))))
     },
   )
 })

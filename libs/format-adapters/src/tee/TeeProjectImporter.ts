@@ -3,6 +3,7 @@ import { ThemeMapper } from '../shared/ThemeMapper'
 import { SlugCanonicalId } from './SlugCanonicalId'
 import type { TeeProject } from './tee-project.schema'
 import { UpstreamAssetSource } from './UpstreamAssetSource'
+import { NafRev2ToNaf2025Converter, type NafConversion } from '../naf/NafRev2ToNaf2025Converter'
 
 type ImageInput = NonNullable<CanonicalProjectInput['image']>
 type DescriptionInput = CanonicalProjectInput['description_longue']
@@ -22,7 +23,8 @@ export interface TeeProjectImporterOptions {
  * one place.
  *
  * Pure transformation, no validation (that is the role of
- * `CanonicalProjectValidator`). An optional block with nothing in it is left
+ * `CanonicalProjectValidator`). Upstream NAF codes (sectors, priority keys) are
+ * NAF rév. 2 and converted to NAF 2025 here (ADR 0017). An optional block with nothing in it is left
  * out, since the canonical schema would accept it empty. What cannot be carried
  * over is reported through {@link warnings}, never dropped silently.
  */
@@ -87,7 +89,7 @@ export class TeeProjectImporter {
 
     const themes = this.themes(project)
     if (themes.length > 0) input.themes = themes
-    if (project.sectors && project.sectors.length > 0) input.secteurs = [...project.sectors]
+    if (project.sectors && project.sectors.length > 0) input.secteurs = this.sectors(project.sectors)
 
     const priorite = this.priorite(project)
     if (priorite) input.priorite = priorite
@@ -139,13 +141,48 @@ export class TeeProjectImporter {
     if (defaut !== undefined) priorite.defaut = defaut
     const miseEnAvant = this.highlightPriority(project)
     if (miseEnAvant !== undefined) priorite.mise_en_avant = miseEnAvant
-    // Sorted: the output must not depend on the key order of the upstream object.
-    const parSecteur = Object.keys(bySector)
-      .sort()
-      .map((code) => ({ code_naf: code, priorite: bySector[code] }))
+    const parSecteur = this.sectorPriorities(project, bySector)
     if (parSecteur.length > 0) priorite.par_secteur = parSecteur
 
     return Object.keys(priorite).length > 0 ? priorite : undefined
+  }
+
+  /**
+   * NAF rév. 2 sections → NAF 2025 (majority rule, ADR 0017). An unknown letter
+   * is kept as is, for the validation to refuse it rather than lose it silently.
+   */
+  private sectors(sectors: readonly string[]): string[] {
+    return [...new Set(sectors.flatMap((sector) => this.convertNaf(sector).codes))]
+  }
+
+  /**
+   * Priority keys are NAF rév. 2 sections or codes: each converted key keeps
+   * its priority, a code split in several NAF 2025 codes gives it to each, and
+   * two keys landing on the same code keep the highest priority.
+   */
+  private sectorPriorities(project: TeeProject, bySector: Record<string, number>): { code_naf: string; priorite: number }[] {
+    const byCode = new Map<string, number>()
+    for (const [source, value] of Object.entries(bySector)) {
+      const { codes, kind } = this.convertNaf(source)
+      if (kind === 'unknown') this.warn(project, `priorité « ${source} » : code absent de la NAF rév. 2, gardé tel quel`)
+      if (kind === 'split' && !/^[A-Z]$/.test(source)) {
+        this.warn(project, `priorité « ${source} » : code NAF rév. 2 éclaté en ${codes.join(', ')} (NAF 2025)`)
+      }
+      for (const code of codes) {
+        const current = byCode.get(code)
+        if (current !== undefined && current !== value) {
+          this.warn(project, `priorité « ${code} » (NAF 2025) reçue de plusieurs codes NAF rév. 2, la plus haute est gardée`)
+        }
+        byCode.set(code, Math.max(current ?? value, value))
+      }
+    }
+    // Sorted: the output must not depend on the key order of the upstream object.
+    return [...byCode.keys()].sort().map((code) => ({ code_naf: code, priorite: byCode.get(code) ?? 0 }))
+  }
+
+  private convertNaf(code: string): NafConversion {
+    const conversion = NafRev2ToNaf2025Converter.convert(code)
+    return conversion.kind === 'unknown' ? { ...conversion, codes: [code] } : conversion
   }
 
   private highlightPriority(project: TeeProject): number | undefined {
