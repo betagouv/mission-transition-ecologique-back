@@ -87,4 +87,12 @@ export class SchemaVocabulary {
   }
 
   static readonly SECTEUR_IAA = 'IAA'
+
+  /**
+   * NAF 2025 sections the Etalab schema still refuses: its `ciblage_naf` pattern
+   * stops at `U` (NAF rév. 2). Left out of `ciblage_naf` and
+   * `ciblage_naf_exclusions` until the schema follows NAF 2025 (ADR 0017); V
+   * (extraterritorial organisations) is never what an aid targets.
+   */
+  static readonly ETALAB_UNSUPPORTED_NAF_SECTIONS: readonly string[] = ['V']
 }

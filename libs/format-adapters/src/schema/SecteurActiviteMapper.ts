@@ -12,6 +12,8 @@ type Eligibilite = CanonicalProgramData['eligibilite']
  * The canonical mostly carries NAF codes, not the loose sector labels the schema
  * asks for, so labels are derived from NAF sections; no restriction at all means
  * « tous secteurs d'activité ». ⚠️ granularité des libellés à confirmer.
+ * Codes are NAF 2025; section V is held back from the Etalab NAF columns
+ * (`SchemaVocabulary.ETALAB_UNSUPPORTED_NAF_SECTIONS`).
  */
 export class SecteurActiviteMapper {
   /** Food/beverage NAF divisions, surfaced as the distinct `IAA` label. */
@@ -35,13 +37,17 @@ export class SecteurActiviteMapper {
   }
 
   static toCiblageNaf(eligibilite: Eligibilite): string | undefined {
-    const inclusions = SecteurActiviteMapper.inclusions(eligibilite)
-    return inclusions.length === 0 ? undefined : inclusions.join(SchemaVocabulary.PIPE)
+    return SecteurActiviteMapper.etalabCodes(SecteurActiviteMapper.inclusions(eligibilite))
   }
 
   static toCiblageNafExclusions(eligibilite: Eligibilite): string | undefined {
-    const exclusions = eligibilite?.secteur_activite?.structure?.exclusions ?? []
-    return exclusions.length === 0 ? undefined : exclusions.join(SchemaVocabulary.PIPE)
+    return SecteurActiviteMapper.etalabCodes(eligibilite?.secteur_activite?.structure?.exclusions ?? [])
+  }
+
+  /** Pipe-joined codes the Etalab pattern accepts, `undefined` if none is left. */
+  private static etalabCodes(codes: readonly string[]): string | undefined {
+    const accepted = codes.filter((code) => !SchemaVocabulary.ETALAB_UNSUPPORTED_NAF_SECTIONS.includes(code))
+    return accepted.length === 0 ? undefined : accepted.join(SchemaVocabulary.PIPE)
   }
 
   private static inclusions(eligibilite: Eligibilite): readonly string[] {
