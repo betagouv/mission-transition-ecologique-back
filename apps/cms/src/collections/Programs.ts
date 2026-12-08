@@ -18,6 +18,7 @@ import { THEMES_OPTIONS } from '@/constants/themesOptions'
 import { COMPANY_SIZE_OPTIONS } from '@/constants/companySizeOptions'
 import { ACTIVITY_SECTOR_OPTIONS } from '@/constants/activitySectorOptions'
 import { NAF_SECTIONS_OPTIONS } from '@/constants/nafSectionsOptions'
+import { NafCodeValidator } from '@/utils/NafCodeValidator'
 import { CONTACT_METHOD_OPTIONS } from '@/constants/contactMethodOptions'
 import { AID_TYPE_OPTIONS } from '@/constants/aidTypeOptions'
 import { GEOGRAPHIC_COVERAGE_OPTIONS, coverageAreaTypes } from '@/constants/geographicCoverageOptions'
@@ -590,7 +591,7 @@ export const Programs: CollectionConfig = {
         {
           name: 'nafSections',
           type: 'select',
-          label: 'Sections du code NAF',
+          label: 'Sections NAF 2025',
           hasMany: true,
           options: [...NAF_SECTIONS_OPTIONS],
           admin: {
@@ -610,9 +611,10 @@ export const Programs: CollectionConfig = {
           name: 'nafCode',
           type: 'text',
           label: "Code NAF du secteur d'activité associé",
+          validate: NafCodeValidator.validate,
           admin: {
             condition: (data) => data?.activitySector === 'specific',
-            description: 'Format : une section (A) ou un code précis (01.11Z).',
+            description: 'Code NAF 2025 : une section (K) ou un code précis (62.10Y).',
           },
         },
         {

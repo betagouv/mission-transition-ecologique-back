@@ -58,7 +58,7 @@ export class SchemaVocabulary {
   static readonly FORME_MICRO_ENTREPRENEUR = 'Microentrepreneur'
 
   /**
-   * NAF section letter → coarse `ciblage_secteur_activite` label.
+   * NAF 2025 section letter → coarse `ciblage_secteur_activite` label.
    * ⚠️ granularité à valider ; food divisions (10/11) surfaced as `IAA` upstream.
    */
   static readonly SECTEUR_PAR_SECTION: Record<string, string> = {
@@ -72,17 +72,18 @@ export class SchemaVocabulary {
     H: 'transport',
     I: 'hébergement et restauration',
     J: 'information et communication',
-    K: 'finance et assurance',
-    L: 'immobilier',
-    M: 'services',
+    K: 'information et communication',
+    L: 'finance et assurance',
+    M: 'immobilier',
     N: 'services',
-    O: 'administration publique',
-    P: 'enseignement',
-    Q: 'santé et action sociale',
-    R: 'arts et loisirs',
-    S: 'autres services',
-    T: 'services',
-    U: 'organismes extra-territoriaux',
+    O: 'services',
+    P: 'administration publique',
+    Q: 'enseignement',
+    R: 'santé et action sociale',
+    S: 'arts et loisirs',
+    T: 'autres services',
+    U: 'services',
+    V: 'organismes extra-territoriaux',
   }
 
   static readonly SECTEUR_IAA = 'IAA'

@@ -241,7 +241,7 @@ export const Projects: CollectionConfig = {
     {
       name: 'sectors',
       type: 'select',
-      label: "Secteurs d'activité (NAF)",
+      label: "Secteurs d'activité (NAF 2025)",
       hasMany: true,
       options: [...NAF_SECTIONS_OPTIONS],
     },
@@ -281,7 +281,7 @@ export const Projects: CollectionConfig = {
           required: true,
           validate: NafCodeValidator.validate,
           admin: {
-            description: 'Section (C) ou code NAF (55, 55.3)',
+            description: 'Section (C) ou code NAF 2025 (55, 55.3)',
           },
         },
         {

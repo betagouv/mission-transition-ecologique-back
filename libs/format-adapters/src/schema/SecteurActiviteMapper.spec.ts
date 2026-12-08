@@ -19,7 +19,7 @@ describe('SecteurActiviteMapper', () => {
     })
 
     it('surface IAA pour les divisions agroalimentaires (10/11)', () => {
-      expect(SecteurActiviteMapper.toCiblageSecteur(withNaf(['10.11Z']))).toContain('IAA')
+      expect(SecteurActiviteMapper.toCiblageSecteur(withNaf(['10.11Y']))).toContain('IAA')
     })
   })
 

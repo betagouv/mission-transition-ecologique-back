@@ -257,11 +257,11 @@ describe('ProgramCanonicalMapper', () => {
         buildProgram({
           activitySector: 'specific',
           activitySectorDescription: 'Tertiaire',
-          nafCode: '62.01Z',
+          nafCode: '62.10Y',
         }),
       )
       expect(data.eligibilite?.secteur_activite?.texte).toEqual(['Tertiaire'])
-      expect(data.eligibilite?.secteur_activite?.structure?.inclusions).toEqual(['62.01Z'])
+      expect(data.eligibilite?.secteur_activite?.structure?.inclusions).toEqual(['62.10Y'])
     })
 
     it('builds COG codes from geographic areas', () => {
