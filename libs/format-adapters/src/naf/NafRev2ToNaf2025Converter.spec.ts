@@ -69,6 +69,14 @@ describe('NafRev2ToNaf2025Converter', () => {
       expect(NafRev2ToNaf2025Converter.isRev2Code('01.11Y')).toBe(false)
       expect(NafRev2ToNaf2025Converter.isRev2Code('01.11Z')).toBe(true)
     })
+
+    it('ne lit pas comme un préfixe une chaîne qui n’est pas un code NAF', () => {
+      for (const code of ['6', '55.', '553', '55.3Z', '55.30z']) {
+        expect(NafRev2ToNaf2025Converter.convert(code)).toEqual({ source: code, codes: [], kind: 'unknown' })
+        expect(NafRev2ToNaf2025Converter.isRev2Code(code)).toBe(false)
+      }
+      expect(NafRev2ToNaf2025Converter.convertCodes(['6'])).toEqual(['6'])
+    })
   })
 
   describe('champ à code unique', () => {

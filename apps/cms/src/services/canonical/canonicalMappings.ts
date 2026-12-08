@@ -127,7 +127,7 @@ export function isCompanySizeBucket(value: string | null | undefined): value is 
 /** Human labels for the activity sectors, reused in the editorial `texte`. */
 export const ACTIVITY_SECTOR_LABELS = labelsByValue(ACTIVITY_SECTOR_OPTIONS)
 
-/** Human labels for the NAF sections (A→U), reused in the editorial `texte`. */
+/** Human labels for the NAF 2025 sections (A→V), reused in the editorial `texte`. */
 export const NAF_SECTION_LABELS: Record<NafSection, string> = labelsByValue(NAF_SECTIONS_OPTIONS)
 
 /** Human labels for the size buckets, reused in the editorial `texte`. */

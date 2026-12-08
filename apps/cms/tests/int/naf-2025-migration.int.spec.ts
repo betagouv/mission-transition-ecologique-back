@@ -25,12 +25,16 @@ class Rollback extends Error {}
  * NAF rév. 2.
  */
 async function inRolledBackMigration(check: (db: Db, report: Naf2025DataMigrationReport) => Promise<void>): Promise<void> {
+  await inRolledBackTransaction(async (tx) => check(tx, await new Naf2025DataMigration(tx).run()))
+}
+
+async function inRolledBackTransaction(run: (db: Db) => Promise<void>): Promise<void> {
   const drizzle = payload.db.drizzle as unknown as { transaction: (run: (tx: Db) => Promise<void>) => Promise<void> }
   let failure: unknown
   await expect(
     drizzle.transaction(async (tx) => {
       try {
-        await check(tx, await new Naf2025DataMigration(tx).run())
+        await run(tx)
       } catch (error) {
         failure = error
       }
@@ -41,6 +45,13 @@ async function inRolledBackMigration(check: (db: Db, report: Naf2025DataMigratio
 }
 
 const query = async (db: Db, statement: ReturnType<typeof sql>) => ((await db.execute(statement)) as unknown as Rows).rows
+
+/** Rows of a table by id, to count what a migration really changed. */
+const rowsById = async (db: Db, statement: ReturnType<typeof sql>) =>
+  new Map((await query(db, statement)).map((row) => [String(row['id']), JSON.stringify(row['value'])]))
+
+const changedRows = (before: Map<string, string>, after: Map<string, string>) =>
+  [...before].filter(([id, value]) => after.has(id) && after.get(id) !== value).length
 
 const sections = async (db: Db, table: string, parent: number) =>
   (await query(db, sql`SELECT "value" FROM ${sql.identifier(table)} WHERE "parent_id" = ${parent} ORDER BY "order"`)).map(
@@ -105,6 +116,14 @@ describe('NAF 2025 data migration', () => {
         secteurs: ['U'],
         priorite: { defaut: 1, par_secteur: [{ code_naf: 'Q', priorite: 2 }] },
       })}, '2026-12-08')`)
+    // Nothing to convert (A stays A), and a row whose JSON cannot be read.
+    await db.execute(sql`INSERT INTO "canonical"."canonical_programs" ("canonical_id", "slug", "data", "updated_at")
+      VALUES ('naf-migration-unchanged', 'naf-migration-unchanged', ${JSON.stringify({
+        slug: 'naf-migration-unchanged',
+        eligibilite: { secteur_activite: { structure: { inclusions: ['A'] } } },
+      })}, '2026-12-08')`)
+    await db.execute(sql`INSERT INTO "canonical"."canonical_projects" ("canonical_id", "slug", "data", "updated_at")
+      VALUES ('naf-migration-unreadable', 'naf-migration-unreadable', '{"slug": "naf-migration-unreadable", "secteurs": [', '2026-12-08')`)
   }, 120_000)
 
   it('renames the sections, adds K next to J and keeps them in NAF 2025 order, versions included', async () => {
@@ -157,6 +176,37 @@ describe('NAF 2025 data migration', () => {
         secteurs: ['V'],
         priorite: { defaut: 1, par_secteur: [{ code_naf: 'R', priorite: 2 }] },
       })
+    })
+  })
+
+  it('skips and reports an unreadable canonical row instead of failing', async () => {
+    await inRolledBackMigration(async (db, report) => {
+      expect(report.unreadableCanonicalRows).toEqual(['canonical_projects:naf-migration-unreadable'])
+      const [row] = await query(db, sql`SELECT "data" FROM "canonical"."canonical_projects" WHERE "canonical_id" = 'naf-migration-unreadable'`)
+      expect(row?.['data']).toBe('{"slug": "naf-migration-unreadable", "secteurs": [')
+    })
+  })
+
+  it('counts only the rows it really changed', async () => {
+    const sectionTables = ['programs_naf_sections', '_programs_v_version_naf_sections', 'projects_sectors', '_projects_v_version_sectors']
+    const snapshot = async (db: Db) => ({
+      sections: await Promise.all(sectionTables.map((table) => rowsById(db, sql`SELECT "id", "value" FROM ${sql.identifier(table)}`))),
+      programs: await rowsById(db, sql`SELECT "canonical_id" AS id, "data" AS value FROM "canonical"."canonical_programs"`),
+      projects: await rowsById(db, sql`SELECT "canonical_id" AS id, "data" AS value FROM "canonical"."canonical_projects"`),
+    })
+    await inRolledBackTransaction(async (db) => {
+      const before = await snapshot(db)
+      const report = await new Naf2025DataMigration(db).run()
+      const after = await snapshot(db)
+
+      const renamed = before.sections.reduce((total, rows, index) => total + changedRows(rows, after.sections[index] ?? new Map()), 0)
+      const added = before.sections.reduce((total, rows, index) => total + (after.sections[index]?.size ?? 0) - rows.size, 0)
+      expect(report.sectionRows).toBe(renamed)
+      expect(report.sectionRowsAdded).toBe(added)
+      expect(added).toBeGreaterThan(0)
+      expect(report.canonicalPrograms).toBe(changedRows(before.programs, after.programs))
+      expect(report.canonicalProjects).toBe(changedRows(before.projects, after.projects))
+      expect(after.programs.get('naf-migration-unchanged')).toBe(before.programs.get('naf-migration-unchanged'))
     })
   })
 })

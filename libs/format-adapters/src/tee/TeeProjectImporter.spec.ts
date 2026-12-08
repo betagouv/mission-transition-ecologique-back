@@ -189,10 +189,16 @@ describe('TeeProjectImporter', () => {
       )
     })
 
-    it('garde un code inconnu de la NAF rév. 2 en le signalant', () => {
-      const input = importOne(makeProject({ priority: { '04': 1 } }))
-      expect(input.priorite?.par_secteur).toEqual([{ code_naf: '04', priorite: 1 }])
-      expect(importer.warnings).toEqual(['projet-test : priorité « 04 » : code absent de la NAF rév. 2, gardé tel quel'])
+    it('signale et ignore un code inconnu de la NAF rév. 2', () => {
+      const input = importOne(makeProject({ priority: { '04': 1, I: 2 } }))
+      expect(input.priorite?.par_secteur).toEqual([{ code_naf: 'I', priorite: 2 }])
+      expect(importer.warnings).toEqual(['projet-test : priorité « 04 » : code absent de la NAF rév. 2, ignorée'])
+    })
+
+    it('signale sans la convertir une clé qui n’est pas un code NAF, au lieu de l’éclater sur tout un préfixe', () => {
+      const input = importOne(makeProject({ priority: { '6': 3, default: 40 } }))
+      expect(input.priorite).toEqual({ defaut: 40 })
+      expect(importer.warnings).toEqual(['projet-test : priorité « 6 » : code absent de la NAF rév. 2, ignorée'])
     })
 
     it("n'écrit que ce qui existe", () => {

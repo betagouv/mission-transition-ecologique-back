@@ -7,6 +7,11 @@ import { Naf2025DataMigration } from '../services/naf/Naf2025DataMigration'
 export async function up({ db, payload }: MigrateUpArgs): Promise<void> {
   const report = await new Naf2025DataMigration(db).run()
   payload.logger.info(`NAF 2025 : ${JSON.stringify(report)}`)
+  if (report.unreadableCanonicalRows.length > 0) {
+    payload.logger.warn(
+      `NAF 2025 : ${report.unreadableCanonicalRows.length} ligne(s) illisible(s) du store canonical laissée(s) telle(s) quelle(s) : ${report.unreadableCanonicalRows.join(', ')}`,
+    )
+  }
 }
 
 export async function down({ payload }: MigrateDownArgs): Promise<void> {

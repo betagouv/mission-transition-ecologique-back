@@ -164,7 +164,12 @@ export class TeeProjectImporter {
     return this.upstreamNaf.convertsFromNafRev2() ? NafRev2ToNaf2025Converter.convertCodes(sectors) : [...new Set(sectors)]
   }
 
-  /** Priority keys are NAF rév. 2 sections or codes, converted by {@link NafSectorPriorityConverter}. */
+  /**
+   * Priority keys are NAF rév. 2 sections or codes, converted by {@link
+   * NafSectorPriorityConverter}. A key that is no NAF rév. 2 code (`04`, `6`)
+   * is reported and left out: kept, it would get the whole project refused by
+   * the validator for one priority.
+   */
   private sectorPriorities(project: TeeProject, bySector: Record<string, number>): { code_naf: string; priorite: number }[] {
     if (!this.upstreamNaf.convertsFromNafRev2()) {
       return Object.keys(bySector)
@@ -174,8 +179,12 @@ export class TeeProjectImporter {
     const { priorities, notes } = NafSectorPriorityConverter.convert(
       Object.entries(bySector).map(([code, priority]) => ({ code, priority })),
     )
+    const unknown = new Set<string>()
     for (const note of notes) {
-      if (note.kind === 'unknown') this.warn(project, `priorité « ${note.source} » : code absent de la NAF rév. 2, gardé tel quel`)
+      if (note.kind === 'unknown') {
+        unknown.add(note.source)
+        this.warn(project, `priorité « ${note.source} » : code absent de la NAF rév. 2, ignorée`)
+      }
       if (note.kind === 'split') {
         this.warn(project, `priorité « ${note.source} » : code NAF rév. 2 éclaté en ${note.codes.join(', ')} (NAF 2025)`)
       }
@@ -183,7 +192,7 @@ export class TeeProjectImporter {
         this.warn(project, `priorité « ${note.code} » (NAF 2025) reçue de plusieurs codes NAF rév. 2, la plus haute est gardée`)
       }
     }
-    return priorities.map(({ code, priority }) => ({ code_naf: code, priorite: priority }))
+    return priorities.filter(({ code }) => !unknown.has(code)).map(({ code, priority }) => ({ code_naf: code, priorite: priority }))
   }
 
   private highlightPriority(project: TeeProject): number | undefined {

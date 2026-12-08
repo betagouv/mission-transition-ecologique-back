@@ -55,6 +55,9 @@ export class NafRev2ToNaf2025Converter {
     U: ['V'],
   }
 
+  /** A division, group, class or subclass: `55`, `55.3`, `55.30`, `55.30Z`. */
+  private static readonly CODE_PATTERN = /^\d{2}(\.\d(\d[A-Z]?)?)?$/
+
   private static readonly targetsBySubclass = NafRev2ToNaf2025Converter.indexTargets(DATA.rows)
 
   static rows(): readonly NafCorrespondence[] {
@@ -125,8 +128,14 @@ export class NafRev2ToNaf2025Converter {
     return { code: first, exact: false }
   }
 
-  /** NAF 2025 subclasses a NAF rév. 2 code (subclass or prefix) leads to. */
+  /**
+   * NAF 2025 subclasses a NAF rév. 2 code (division, group, class or subclass)
+   * leads to. A string that is not a code at one of these levels (`6`, `55.`)
+   * leads nowhere: matched as a bare prefix, `6` would bring every subclass of
+   * divisions 60 to 69.
+   */
   static targetsOf(code: string): string[] {
+    if (!NafRev2ToNaf2025Converter.CODE_PATTERN.test(code)) return []
     const targets = new Set<string>()
     for (const [subclass, subclassTargets] of this.targetsBySubclass) {
       if (subclass.startsWith(code)) subclassTargets.forEach((target) => targets.add(target))

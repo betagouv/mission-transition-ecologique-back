@@ -20,12 +20,18 @@ interface SectorPriorityTable {
   versions: boolean
 }
 
+/** Every count is of rows actually changed, not of rows read. */
 export interface Naf2025DataMigrationReport {
+  /** Section rows whose letter changed (`K` → `L`...). */
   sectionRows: number
+  /** Section `K` rows added next to a `J`. */
+  sectionRowsAdded: number
   nafCodes: number
   sectorPriorityParents: number
   canonicalPrograms: number
   canonicalProjects: number
+  /** Canonical rows left as they are because their JSON cannot be read, as `table:canonical_id`. */
+  unreadableCanonicalRows: string[]
 }
 
 /**
@@ -60,30 +66,40 @@ export class Naf2025DataMigration {
 
   async run(): Promise<Naf2025DataMigrationReport> {
     let sectionRows = 0
-    for (const table of Naf2025DataMigration.SECTION_TABLES) sectionRows += await this.convertSections(table)
+    let sectionRowsAdded = 0
+    for (const table of Naf2025DataMigration.SECTION_TABLES) {
+      const { renamed, added } = await this.convertSections(table)
+      sectionRows += renamed
+      sectionRowsAdded += added
+    }
     let nafCodes = 0
     for (const { table, column } of Naf2025DataMigration.NAF_CODE_COLUMNS) nafCodes += await this.convertNafCodes(table, column)
     let sectorPriorityParents = 0
     for (const table of Naf2025DataMigration.SECTOR_PRIORITY_TABLES) sectorPriorityParents += await this.convertSectorPriorities(table)
+    const unreadableCanonicalRows: string[] = []
     return {
       sectionRows,
+      sectionRowsAdded,
       nafCodes,
       sectorPriorityParents,
-      canonicalPrograms: await this.convertCanonical('canonical_programs', Naf2025CanonicalDataConverter.program),
-      canonicalProjects: await this.convertCanonical('canonical_projects', Naf2025CanonicalDataConverter.project),
+      canonicalPrograms: await this.convertCanonical('canonical_programs', Naf2025CanonicalDataConverter.program, unreadableCanonicalRows),
+      canonicalProjects: await this.convertCanonical('canonical_projects', Naf2025CanonicalDataConverter.project, unreadableCanonicalRows),
+      unreadableCanonicalRows,
     }
   }
 
   /** Renames the letters in one statement, adds K next to every J, then renumbers in section order. */
-  private async convertSections({ table, enumType }: SectionTable): Promise<number> {
-    const cases = Object.entries(NafRev2ToNaf2025Converter.SECTION_MAP)
-      .filter(([source, [target]]) => target !== undefined && target !== source)
-      .map(([source, [target]]) => `WHEN '${source}' THEN '${target ?? source}'`)
-      .join(' ')
-    const updated = await this.execute(
-      sql.raw(`UPDATE "${table}" SET "value" = (CASE "value"::text ${cases} ELSE "value"::text END)::"public"."${enumType}"`),
+  private async convertSections({ table, enumType }: SectionTable): Promise<{ renamed: number; added: number }> {
+    const renames = Object.entries(NafRev2ToNaf2025Converter.SECTION_MAP).filter(
+      ([source, [target]]) => target !== undefined && target !== source,
     )
-    await this.execute(
+    const cases = renames.map(([source, [target]]) => `WHEN '${source}' THEN '${target ?? source}'`).join(' ')
+    const sources = renames.map(([source]) => `'${source}'`).join(', ')
+    const updated = await this.execute(
+      sql.raw(`UPDATE "${table}" SET "value" = (CASE "value"::text ${cases} ELSE "value"::text END)::"public"."${enumType}"
+        WHERE "value"::text IN (${sources})`),
+    )
+    const inserted = await this.execute(
       sql.raw(`INSERT INTO "${table}" ("order", "parent_id", "value")
         SELECT j."order", j."parent_id", 'K'::"public"."${enumType}" FROM "${table}" j
         WHERE j."value" = 'J' AND NOT EXISTS (
@@ -96,7 +112,7 @@ export class Naf2025DataMigration {
         FROM (SELECT "id", ROW_NUMBER() OVER (PARTITION BY "parent_id" ORDER BY "value", "order") AS position FROM "${table}") ranked
         WHERE t."id" = ranked."id"`),
     )
-    return updated.rowCount ?? 0
+    return { renamed: updated.rowCount ?? 0, added: inserted.rowCount ?? 0 }
   }
 
   /** A single-code field takes the narrowest NAF 2025 code covering a split code. */
@@ -153,16 +169,25 @@ export class Naf2025DataMigration {
     return changed
   }
 
-  /** The canonical store lives in the same database; absent before its first write. */
-  private async convertCanonical(table: string, convert: (data: Row) => Row | null): Promise<number> {
+  /**
+   * The canonical store lives in the same database; absent before its first
+   * write. A row whose JSON cannot be read is left as it is and reported: the
+   * migration runs when the production starts, one bad row must not stop it
+   * (the store reports such a row as dropped when it reads it).
+   */
+  private async convertCanonical(table: string, convert: (data: Row) => Row | null, unreadable: string[]): Promise<number> {
     const exists = await this.execute(sql`SELECT to_regclass(${`canonical.${table}`}) AS name`)
     if (!exists.rows[0]?.['name']) return 0
     const { rows } = await this.execute(sql.raw(`SELECT "canonical_id" AS id, "data" FROM "canonical"."${table}"`))
     let changed = 0
     for (const row of rows) {
-      const data = JSON.parse(String(row['data'])) as Row
+      const data = Naf2025DataMigration.parseObject(row['data'])
+      if (!data) {
+        unreadable.push(`${table}:${String(row['id'])}`)
+        continue
+      }
       const next = convert(data)
-      if (!next) continue
+      if (!next || JSON.stringify(next) === JSON.stringify(data)) continue
       await this.execute(
         sql`UPDATE "canonical".${sql.identifier(table)} SET "data" = ${JSON.stringify(next)} WHERE "canonical_id" = ${String(row['id'])}`,
       )
@@ -173,6 +198,15 @@ export class Naf2025DataMigration {
 
   private async execute(query: SQL): Promise<{ rows: Row[]; rowCount?: number | null }> {
     return (await this.db.execute(query)) as unknown as { rows: Row[]; rowCount?: number | null }
+  }
+
+  private static parseObject(raw: unknown): Row | undefined {
+    try {
+      const value: unknown = JSON.parse(String(raw))
+      return value !== null && typeof value === 'object' && !Array.isArray(value) ? (value as Row) : undefined
+    } catch {
+      return undefined
+    }
   }
 
   /** Same shape as the ids Payload gives array rows (24 hex characters). */
