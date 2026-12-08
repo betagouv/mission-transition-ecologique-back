@@ -98,12 +98,7 @@ export class TeeImporter {
    * as is, for the pivot validation to refuse it rather than lose it silently.
    */
   private nafSections(sections: readonly string[]): string[] {
-    if (!this.convertNafRev2) return [...sections]
-    const converted = sections.flatMap((section) => {
-      const { codes } = NafRev2ToNaf2025Converter.convert(section)
-      return codes.length > 0 ? codes : [section]
-    })
-    return [...new Set(converted)]
+    return this.convertNafRev2 ? NafRev2ToNaf2025Converter.convertCodes(sections) : [...sections]
   }
 
   import(record: TeeRecord): CanonicalProgramInput {

@@ -32,6 +32,7 @@ export * from './naf/naf-data.types';
 export * from './naf/Naf2025Nomenclature';
 export * from './naf/NafRev2Nomenclature';
 export * from './naf/NafRev2ToNaf2025Converter';
+export * from './naf/NafSectorPriorityConverter';
 export * from './naf/NafChangeAnalyzer';
 export * from './naf/report/NafChangeReport';
 export * from './naf/report/NafChangeReportCsv';

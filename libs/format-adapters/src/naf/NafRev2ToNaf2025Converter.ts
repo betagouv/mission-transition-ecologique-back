@@ -67,6 +67,23 @@ export class NafRev2ToNaf2025Converter {
   }
 
   /**
+   * A list of codes at any level, deduped: sections first in nomenclature
+   * order, then the other codes sorted. An unknown code is kept as is, for the
+   * validation to refuse it rather than lose it silently.
+   */
+  static convertCodes(codes: readonly string[]): string[] {
+    const converted = new Set(
+      codes.flatMap((code) => {
+        const conversion = this.convert(code)
+        return conversion.kind === 'unknown' ? [code] : conversion.codes
+      }),
+    )
+    const sections = [...converted].filter((code) => /^[A-Z]$/.test(code))
+    const known = Naf2025Nomenclature.sortSections(sections)
+    return [...known, ...sections.filter((code) => !known.includes(code)), ...[...converted].filter((code) => !/^[A-Z]$/.test(code)).sort()]
+  }
+
+  /**
    * A code at any level. A division, group or class whose subclasses all land
    * under one NAF 2025 code of the same level becomes that code; otherwise it
    * becomes the exact NAF 2025 subclasses, never a wider prefix (`45` would

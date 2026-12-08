@@ -10,6 +10,7 @@ import * as migration_20261002_131830_program_open_to_public_administration from
 import * as migration_20261123_140528_ademe_themes from './20261123_140528_ademe_themes';
 import * as migration_20261124_133458_loan_duration from './20261124_133458_loan_duration';
 import * as migration_20261208_144155_naf_2025 from './20261208_144155_naf_2025';
+import * as migration_20261208_150000_naf_2025_data from './20261208_150000_naf_2025_data';
 
 export const migrations = [
   {
@@ -71,5 +72,10 @@ export const migrations = [
     up: migration_20261208_144155_naf_2025.up,
     down: migration_20261208_144155_naf_2025.down,
     name: '20261208_144155_naf_2025'
+  },
+  {
+    up: migration_20261208_150000_naf_2025_data.up,
+    down: migration_20261208_150000_naf_2025_data.down,
+    name: '20261208_150000_naf_2025_data',
   },
 ];

@@ -3,7 +3,8 @@ import { ThemeMapper } from '../shared/ThemeMapper'
 import { SlugCanonicalId } from './SlugCanonicalId'
 import type { TeeProject } from './tee-project.schema'
 import { UpstreamAssetSource } from './UpstreamAssetSource'
-import { NafRev2ToNaf2025Converter, type NafConversion } from '../naf/NafRev2ToNaf2025Converter'
+import { NafRev2ToNaf2025Converter } from '../naf/NafRev2ToNaf2025Converter'
+import { NafSectorPriorityConverter } from '../naf/NafSectorPriorityConverter'
 
 type ImageInput = NonNullable<CanonicalProjectInput['image']>
 type DescriptionInput = CanonicalProjectInput['description_longue']
@@ -152,37 +153,24 @@ export class TeeProjectImporter {
    * is kept as is, for the validation to refuse it rather than lose it silently.
    */
   private sectors(sectors: readonly string[]): string[] {
-    return [...new Set(sectors.flatMap((sector) => this.convertNaf(sector).codes))]
+    return NafRev2ToNaf2025Converter.convertCodes(sectors)
   }
 
-  /**
-   * Priority keys are NAF rév. 2 sections or codes: each converted key keeps
-   * its priority, a code split in several NAF 2025 codes gives it to each, and
-   * two keys landing on the same code keep the highest priority.
-   */
+  /** Priority keys are NAF rév. 2 sections or codes, converted by {@link NafSectorPriorityConverter}. */
   private sectorPriorities(project: TeeProject, bySector: Record<string, number>): { code_naf: string; priorite: number }[] {
-    const byCode = new Map<string, number>()
-    for (const [source, value] of Object.entries(bySector)) {
-      const { codes, kind } = this.convertNaf(source)
-      if (kind === 'unknown') this.warn(project, `priorité « ${source} » : code absent de la NAF rév. 2, gardé tel quel`)
-      if (kind === 'split' && !/^[A-Z]$/.test(source)) {
-        this.warn(project, `priorité « ${source} » : code NAF rév. 2 éclaté en ${codes.join(', ')} (NAF 2025)`)
+    const { priorities, notes } = NafSectorPriorityConverter.convert(
+      Object.entries(bySector).map(([code, priority]) => ({ code, priority })),
+    )
+    for (const note of notes) {
+      if (note.kind === 'unknown') this.warn(project, `priorité « ${note.source} » : code absent de la NAF rév. 2, gardé tel quel`)
+      if (note.kind === 'split') {
+        this.warn(project, `priorité « ${note.source} » : code NAF rév. 2 éclaté en ${note.codes.join(', ')} (NAF 2025)`)
       }
-      for (const code of codes) {
-        const current = byCode.get(code)
-        if (current !== undefined && current !== value) {
-          this.warn(project, `priorité « ${code} » (NAF 2025) reçue de plusieurs codes NAF rév. 2, la plus haute est gardée`)
-        }
-        byCode.set(code, Math.max(current ?? value, value))
+      if (note.kind === 'collision') {
+        this.warn(project, `priorité « ${note.code} » (NAF 2025) reçue de plusieurs codes NAF rév. 2, la plus haute est gardée`)
       }
     }
-    // Sorted: the output must not depend on the key order of the upstream object.
-    return [...byCode.keys()].sort().map((code) => ({ code_naf: code, priorite: byCode.get(code) ?? 0 }))
-  }
-
-  private convertNaf(code: string): NafConversion {
-    const conversion = NafRev2ToNaf2025Converter.convert(code)
-    return conversion.kind === 'unknown' ? { ...conversion, codes: [code] } : conversion
+    return priorities.map(({ code, priority }) => ({ code_naf: code, priorite: priority }))
   }
 
   private highlightPriority(project: TeeProject): number | undefined {

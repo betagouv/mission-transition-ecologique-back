@@ -89,3 +89,17 @@ describe('NafRev2ToNaf2025Converter', () => {
     })
   })
 })
+
+describe('NafRev2ToNaf2025Converter.convertCodes', () => {
+  it('convertit une liste mêlée : sections dans l’ordre, puis codes triés, inconnus gardés', () => {
+    expect(NafRev2ToNaf2025Converter.convertCodes(['U', '55', 'J', 'Z', '45.20A'])).toEqual([
+      'J',
+      'K',
+      'V',
+      'Z',
+      '55',
+      '95.31G',
+      '95.40Y',
+    ])
+  })
+})
