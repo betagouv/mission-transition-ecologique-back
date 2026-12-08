@@ -157,7 +157,7 @@ Rapprochement CMS ↔ canonical : aucun écart restant.
 | Texte libre d'effectif sans bornes (ex. « Moins de 250 salariés ») | 9 | on suit les bornes structurées, que le site TEE utilise pour l'éligibilité |
 | `publicodes`, `illustration` | tous | exclus du modèle CMS (ADR 0001) |
 | `color` d'`operators.json` | tous | présentation propre au front amont |
-| Secteur d'un projet hors sections NAF (code `55`, `55.3`) | 0 | `Projects.sectors` n'accepte que les 21 sections ; le code est écarté et signalé (les priorités par secteur, elles, acceptent tout code NAF) |
+| Secteur d'un projet hors sections NAF (code `55`, `55.3`) | 0 | `Projects.sectors` n'accepte que les 22 sections NAF 2025 ; le code est écarté et signalé (les priorités par secteur, elles, acceptent tout code NAF) |
 | `id` numérique d'un projet et d'une question de FAQ | tous | propres au fichier amont, remplacés par le slug et l'identifiant pivot |
 
 ---

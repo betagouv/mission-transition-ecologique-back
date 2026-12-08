@@ -63,7 +63,7 @@ Détail des objets :
 | `priorite` | `{ defaut?, mise_en_avant?, par_secteur? }` | non | `defaultPriority`, `highlightPriority`, `sectorPriorities` | `priority.default`, `highlightPriority`, autres clés de `priority` |
 
 - **Thème** : `batiment`, `mobilite`, `dechets`, `eau`, `energie`, `rh`, `environnemental`, `ecoconception`, `biodiversite` (`themeSchema`, `libs/canonical/src/shared/schema/theme.ts`, commun aux dispositifs et aux projets).
-- **Code NAF** : section (`A` à `U`) ou code (`55`, `55.3`, `01.11Z`), `nafCodeSchema`.
+- **Code NAF** : NAF 2025 (ADR 0017) : section (`A` à `V`) ou code (`55`, `55.3`, `62.10Y`), `nafCodeSchema`. Une sous-classe NAF rév. 2 (`01.11Z`) est refusée ; l'amont, encore en NAF rév. 2, est converti par `TeeProjectImporter`.
 - `priorite.defaut`, `priorite.mise_en_avant` et `priorite.par_secteur[].priorite` : entiers positifs ou nuls. `par_secteur` : tableau de `{ code_naf, priorite }`. `mise_en_avant` porte le `highlightPriority` amont.
 
 ### 4. Relations

@@ -69,8 +69,12 @@ export est produit par la TEE) et `statut` passe par le mapper partagé
   `CCI FRANCE`/`CMA FRANCE`. SIREN/nom normalisé manquants → avertissement
   (`ExportLogger`), jamais bloquant (remontés à l'audit).
 - `eligibilite_geographique` : COG canonical, **défaut `PAYS-99100`** (national).
-- `ciblage_naf` : codes NAF bruts ; `ciblage_secteur_activite` (requis
-  entreprise) : libellés dérivés des sections NAF, **défaut « tous secteurs
+- `ciblage_naf` : codes NAF 2025 bruts (ADR 0017) ; **provisoire** : la
+  section `V` en est retirée, comme de `ciblage_naf_exclusions`, car le motif
+  du schéma Etalab s'arrête à `U` (NAF rév. 2)
+  (`SchemaVocabulary.ETALAB_UNSUPPORTED_NAF_SECTIONS`, à vider quand le schéma
+  suivra la NAF 2025) ; `ciblage_secteur_activite` (requis
+  entreprise) : libellés dérivés des sections NAF 2025, **défaut « tous secteurs
   d'activité »**. ⚠️ granularité des libellés à confirmer.
 - `eligibilite_effectif_minimal/maximal` ← `effectif.structure.min/max`.
 - `eligibilite_forme_juridique_exclusions` ← `categorie_legale.structure.interdit`

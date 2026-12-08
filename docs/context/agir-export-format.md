@@ -299,8 +299,10 @@ Toutes les pertes notables sont en P1 (le pivot ne perd rien d'essentiel).
    `ancienneteActivite` (number) : non alimentés (forme numérique non garantie
    côté canonical). → filtrage fin impossible côté AGIR tant que ce n'est pas
    tranché.
-6. **Format des codes** — `listeSecteurActivite` = codes NAF bruts (`C`,
-   `33.20`) ; `listeRegion` = codes COG bruts (`REG-53`), vide pour un dispositif national.
+6. **Format des codes** : `listeSecteurActivite` = codes NAF 2025 bruts (`C`,
+   `33.20`, ADR 0017 : depuis la bascule, `K` désigne les télécommunications et
+   l'informatique, `L` la finance… ; AGIR est prévenu par Yohann après la mise
+   en production) ; `listeRegion` = codes COG bruts (`REG-53`), vide pour un dispositif national.
    `TerritoryNameResolver` (codes → noms) existe dans `shared/` mais **n'est
    pas utilisé**. Depuis le 29/09/2026, un dispositif national porte
    `typeSecteur` = `National` (avec `PAYS-99100`, puis une liste vide depuis le
@@ -527,8 +529,8 @@ Tombstone de redirection :
   `statut`.
 - Références par slug : est-ce suffisant, ou faut-il un identifiant stable
   indépendant d'un slug renommable (même question que pour les dispositifs) ?
-- `secteurs` et `priorite.par_secteur[].code_naf` : codes NAF bruts, sans
-  libellé.
+- `secteurs` et `priorite.par_secteur[].code_naf` : codes NAF 2025 bruts
+  (ADR 0017), sans libellé.
 - Faut-il exposer les tombstones dans l'index, ou seulement en pivot ?
 
 ## Tests

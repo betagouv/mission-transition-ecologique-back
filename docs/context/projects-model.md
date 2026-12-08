@@ -103,16 +103,16 @@ Valeurs communes (`THEMES_OPTIONS`) :
 
 | Champ | Type Payload | Contraintes | Source JSON |
 |-------|-------------|-------------|-------------|
-| `sectors` | select | hasMany | `sectors` (lettres NAF A→U) |
+| `sectors` | select | hasMany | `sectors` (sections NAF 2025 A→V) |
 | `highlightPriority` | number | optional, entier positif ou nul (`IntegerValidator.nonNegative`), sidebar | `highlightPriority` (conv. string → number) |
 | `defaultPriority` | number | optional, entier positif ou nul (`IntegerValidator.nonNegative`), sidebar | `priority.default` |
 | `sectorPriorities` | array | optional | autres clés de `priority` (une ligne par clé, triées) |
-| `sectorPriorities[].nafCode` | text | required, validé par `NafCodeValidator` (section `C` ou code `55`, `55.3`, `01.11Z`, sans espace autour) | clé de `priority` |
+| `sectorPriorities[].nafCode` | text | required, validé par `NafCodeValidator` (section `C` ou code NAF 2025 `55`, `55.3`, `62.10Y`, existant dans la NAF 2025, sans espace autour) | clé de `priority` |
 | `sectorPriorities[].priority` | number | required, entier positif ou nul (`IntegerValidator.nonNegative`) | valeur de `priority` |
 
 Le pivot attend des priorités **entières** positives ou nulles, et un code NAF sans espace. Depuis la revue du 2026-10-01, Payload applique les mêmes règles : une priorité décimale ou un code NAF saisi avec un espace (`C `, copier-coller) est refusé à la publication, avec un message sur le champ. `NafCodeValidator` délègue à `nafCodeSchema` du pivot et contrôle la valeur brute, celle que Payload enregistre. Comme toute validation Payload, ces contrôles sont relâchés à l'enregistrement d'un brouillon.
 
-Valeurs `NAF_SECTIONS_OPTIONS` (21 sections) :
+Valeurs `NAF_SECTIONS_OPTIONS` (22 sections de la NAF 2025, ADR 0017) :
 
 | Valeur | Label |
 |--------|-------|
@@ -122,21 +122,24 @@ Valeurs `NAF_SECTIONS_OPTIONS` (21 sections) :
 | `D` | Production et distribution d'électricité, de gaz, de vapeur et d'air conditionné |
 | `E` | Production et distribution d'eau ; assainissement, gestion des déchets et dépollution |
 | `F` | Construction |
-| `G` | Commerce ; réparation d'automobiles et de motocycles |
+| `G` | Commerce |
 | `H` | Transports et entreposage |
 | `I` | Hébergement et restauration |
-| `J` | Information et communication |
-| `K` | Activités financières et d'assurance |
-| `L` | Activités immobilières |
-| `M` | Activités spécialisées, scientifiques et techniques |
-| `N` | Activités de services administratifs et de soutien |
-| `O` | Administration publique |
-| `P` | Enseignement |
-| `Q` | Santé humaine et action sociale |
-| `R` | Arts, spectacles et activités récréatives |
-| `S` | Autres activités de services |
-| `T` | Activités des ménages en tant qu'employeurs |
-| `U` | Activités extra-territoriales |
+| `J` | Édition, diffusion et production de contenu |
+| `K` | Télécommunications, programmation informatique, conseil et autres services d'information |
+| `L` | Activités financières et d'assurance |
+| `M` | Activités immobilières |
+| `N` | Activités spécialisées, scientifiques et techniques |
+| `O` | Activités de service administratif et de soutien |
+| `P` | Administration publique et défense ; sécurité sociale obligatoire |
+| `Q` | Enseignement |
+| `R` | Santé humaine et activités d'action sociale |
+| `S` | Arts, sports et activités récréatives |
+| `T` | Autres activités de services |
+| `U` | Activités des ménages en tant qu'employeurs |
+| `V` | Activités des organismes extraterritoriaux |
+
+L'amont publie des sections NAF rév. 2 : `TeeProjectImporter` les convertit à l'import (J rév. 2 devient J et K, K devient L… U devient V).
 
 ### Relations
 
@@ -175,10 +178,10 @@ Le JSON amont n'est plus lu par le seed lui-même : il passe par le format pivot
 | `faqs` | `faq.questions` | `faqs` | `answer` : Markdown → Lexical ; une question sans texte ou sans réponse est ignorée et signalée ; l'`id` amont de la question n'est pas gardé |
 | `mainTheme` | `theme_principal` | `mainTheme` | Thème amont → taxonomie pivot (`ThemeMapper`) → valeur Payload (`CANONICAL_TO_THEME`) ; un thème inconnu fait échouer le projet |
 | `themes` | `themes` | `themes` | idem ; un thème inconnu est ignoré et signalé |
-| `sectors` | `secteurs` | `sectors` | Sections NAF ; un code hors section n'a pas d'équivalent Payload (écarté et signalé) |
+| `sectors` | `secteurs` | `sectors` | Sections NAF, converties de la NAF rév. 2 amont vers la NAF 2025 ; un code hors section n'a pas d'équivalent Payload (écarté et signalé) |
 | `highlightPriority` | `priorite.mise_en_avant` | `highlightPriority` | Chaîne → nombre ; valeur non numérique ignorée et signalée |
 | `priority.default` | `priorite.defaut` | `defaultPriority` | aucune |
-| `priority.<section ou code NAF>` | `priorite.par_secteur[]` | `sectorPriorities[]` | Une ligne `{ nafCode, priority }` par clé, triées |
+| `priority.<section ou code NAF>` | `priorite.par_secteur[]` | `sectorPriorities[]` | Une ligne `{ nafCode, priority }` par clé, triées ; clé convertie en NAF 2025 (`NafSectorPriorityConverter` : un code éclaté donne sa priorité à chaque cible, une collision garde la plus haute, avertissement dans les deux cas) |
 | `programs` | `dispositifs` | `programs` | Slug[] → identifiants pivot (`SlugCanonicalId.from`) → IDs Payload (`PayloadProjectRelations`) ; dispositif introuvable signalé |
 | `titleLinkedProjects` | `projets_lies.titre` | `titleLinkedProjects` | aucune |
 | `descriptionLinkedProjects` | `projets_lies.description` | `descriptionLinkedProjects` | aucune |

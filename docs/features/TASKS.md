@@ -10,3 +10,4 @@
 | 006 | Groupes d'opérateurs, logos et images des projets | done | feat/operator-groups-and-logos | 2026-09-28 |
 | 007 | Couverture géographique « Régional et départemental » | done | feat/mixed-geographic-coverage | 2026-10-01 |
 | 008 | Format pivot et API des projets | done | feat/canonical-projects | 2026-10-01 |
+| 009 | Passage à la NAF 2025 (ticket #77) | done (lots 1 à 5) | feat/naf-2025 | 2026-12-08 |
