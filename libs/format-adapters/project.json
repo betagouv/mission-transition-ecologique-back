@@ -40,6 +40,20 @@
         "command": "tsx scripts/snapshot-upstream.ts"
       }
     },
+    "snapshot:naf": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "libs/format-adapters",
+        "command": "tsx scripts/snapshot-naf.ts"
+      }
+    },
+    "report:naf": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "libs/format-adapters",
+        "command": "tsx scripts/naf-2025-report.ts"
+      }
+    },
     "export:grist": {
       "executor": "nx:run-commands",
       "options": {

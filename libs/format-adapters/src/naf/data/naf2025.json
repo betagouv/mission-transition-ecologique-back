@@ -1,0 +1,7280 @@
+{
+  "source": {
+    "url": "https://www.insee.fr/fr/statistiques/fichier/8181066/Structure%20NAF%202025%20Maj%202026-10.xlsx",
+    "sha256": "35a470a436ffc16dedcb4c983a6cbe2362408bfc65add8637d993554bd440c2b",
+    "retrievedAt": "2026-12-08"
+  },
+  "sections": [
+    {
+      "code": "A",
+      "label": "Agriculture, sylviculture et pêche"
+    },
+    {
+      "code": "B",
+      "label": "Industries extractives"
+    },
+    {
+      "code": "C",
+      "label": "Industrie manufacturière"
+    },
+    {
+      "code": "D",
+      "label": "Production et distribution d’électricité, de gaz, de vapeur et d’air conditionné"
+    },
+    {
+      "code": "E",
+      "label": "Production et distribution d’eau ; assainissement, gestion des déchets et dépollution"
+    },
+    {
+      "code": "F",
+      "label": "Construction"
+    },
+    {
+      "code": "G",
+      "label": "Commerce"
+    },
+    {
+      "code": "H",
+      "label": "Transports et entreposage"
+    },
+    {
+      "code": "I",
+      "label": "Hébergement et restauration"
+    },
+    {
+      "code": "J",
+      "label": "Édition, diffusion et activités de production et de distribution de contenu"
+    },
+    {
+      "code": "K",
+      "label": "Télécommunications, programmation informatique, conseil, infrastructure informatique et autres activités de service d'information"
+    },
+    {
+      "code": "L",
+      "label": "Activités financières et d’assurance"
+    },
+    {
+      "code": "M",
+      "label": "Activités immobilières"
+    },
+    {
+      "code": "N",
+      "label": "Activités spécialisées, scientifiques et techniques"
+    },
+    {
+      "code": "O",
+      "label": "Activités de service administratif et de soutien"
+    },
+    {
+      "code": "P",
+      "label": "Administration publique et défense ; sécurité sociale obligatoire"
+    },
+    {
+      "code": "Q",
+      "label": "Enseignement"
+    },
+    {
+      "code": "R",
+      "label": "Santé humaine et activités d’action sociale"
+    },
+    {
+      "code": "S",
+      "label": "Arts, sports et activités récréatives"
+    },
+    {
+      "code": "T",
+      "label": "Autres activités de services"
+    },
+    {
+      "code": "U",
+      "label": "Activités des ménages en tant qu’employeurs ; activités indifférenciées des ménages en tant que producteurs de biens et services pour usage propre"
+    },
+    {
+      "code": "V",
+      "label": "Activités des organisations et organismes extraterritoriaux"
+    }
+  ],
+  "divisions": [
+    {
+      "code": "01",
+      "label": "Culture et production animale, chasse et services annexes",
+      "section": "A"
+    },
+    {
+      "code": "02",
+      "label": "Sylviculture et exploitation forestière",
+      "section": "A"
+    },
+    {
+      "code": "03",
+      "label": "Pêche et aquaculture",
+      "section": "A"
+    },
+    {
+      "code": "05",
+      "label": "Extraction de houille et de lignite",
+      "section": "B"
+    },
+    {
+      "code": "06",
+      "label": "Extraction d’hydrocarbures",
+      "section": "B"
+    },
+    {
+      "code": "07",
+      "label": "Extraction de minerais métalliques",
+      "section": "B"
+    },
+    {
+      "code": "08",
+      "label": "Autres industries extractives",
+      "section": "B"
+    },
+    {
+      "code": "09",
+      "label": "Activités de soutien aux industries extractives",
+      "section": "B"
+    },
+    {
+      "code": "10",
+      "label": "Industries alimentaires",
+      "section": "C"
+    },
+    {
+      "code": "11",
+      "label": "Fabrication de boissons",
+      "section": "C"
+    },
+    {
+      "code": "12",
+      "label": "Fabrication de produits à base de tabac",
+      "section": "C"
+    },
+    {
+      "code": "13",
+      "label": "Fabrication de textiles",
+      "section": "C"
+    },
+    {
+      "code": "14",
+      "label": "Industrie de l’habillement",
+      "section": "C"
+    },
+    {
+      "code": "15",
+      "label": "Fabrication de cuir, d’articles en cuir et de produits similaires dans d’autres matières",
+      "section": "C"
+    },
+    {
+      "code": "16",
+      "label": "Travail du bois et fabrication d’articles en bois et en liège, à l’exception des meubles ; fabrication d’articles en vannerie et sparterie",
+      "section": "C"
+    },
+    {
+      "code": "17",
+      "label": "Industrie du papier et du carton",
+      "section": "C"
+    },
+    {
+      "code": "18",
+      "label": "Imprimerie et reproduction d’enregistrements",
+      "section": "C"
+    },
+    {
+      "code": "19",
+      "label": "Cokéfaction et raffinage",
+      "section": "C"
+    },
+    {
+      "code": "20",
+      "label": "Industrie chimique",
+      "section": "C"
+    },
+    {
+      "code": "21",
+      "label": "Industrie pharmaceutique",
+      "section": "C"
+    },
+    {
+      "code": "22",
+      "label": "Fabrication de produits en caoutchouc et en plastique",
+      "section": "C"
+    },
+    {
+      "code": "23",
+      "label": "Fabrication d’autres produits minéraux non métalliques",
+      "section": "C"
+    },
+    {
+      "code": "24",
+      "label": "Métallurgie",
+      "section": "C"
+    },
+    {
+      "code": "25",
+      "label": "Fabrication de produits métalliques, à l’exception des machines et des équipements",
+      "section": "C"
+    },
+    {
+      "code": "26",
+      "label": "Fabrication de produits informatiques, électroniques et optiques",
+      "section": "C"
+    },
+    {
+      "code": "27",
+      "label": "Fabrication d’équipements électriques",
+      "section": "C"
+    },
+    {
+      "code": "28",
+      "label": "Fabrication de machines et équipements n.c.a.",
+      "section": "C"
+    },
+    {
+      "code": "29",
+      "label": "Industrie automobile",
+      "section": "C"
+    },
+    {
+      "code": "30",
+      "label": "Fabrication d’autres matériels de transport",
+      "section": "C"
+    },
+    {
+      "code": "31",
+      "label": "Fabrication de meubles",
+      "section": "C"
+    },
+    {
+      "code": "32",
+      "label": "Autres industries manufacturières",
+      "section": "C"
+    },
+    {
+      "code": "33",
+      "label": "Réparation, entretien et installation de machines et d’équipements",
+      "section": "C"
+    },
+    {
+      "code": "35",
+      "label": "Production et distribution d’électricité, de gaz, de vapeur et d’air conditionné",
+      "section": "D"
+    },
+    {
+      "code": "36",
+      "label": "Captage, traitement et distribution d’eau",
+      "section": "E"
+    },
+    {
+      "code": "37",
+      "label": "Collecte et traitement des eaux usées",
+      "section": "E"
+    },
+    {
+      "code": "38",
+      "label": "Collecte, valorisation et élimination des déchets",
+      "section": "E"
+    },
+    {
+      "code": "39",
+      "label": "Activités de dépollution et autres activités de service de gestion des déchets",
+      "section": "E"
+    },
+    {
+      "code": "41",
+      "label": "Construction de bâtiments résidentiels et non résidentiels",
+      "section": "F"
+    },
+    {
+      "code": "42",
+      "label": "Génie civil",
+      "section": "F"
+    },
+    {
+      "code": "43",
+      "label": "Travaux de construction spécialisés",
+      "section": "F"
+    },
+    {
+      "code": "46",
+      "label": "Commerce de gros",
+      "section": "G"
+    },
+    {
+      "code": "47",
+      "label": "Commerce de détail",
+      "section": "G"
+    },
+    {
+      "code": "49",
+      "label": "Transports terrestres et transports par conduites",
+      "section": "H"
+    },
+    {
+      "code": "50",
+      "label": "Transport par eau",
+      "section": "H"
+    },
+    {
+      "code": "51",
+      "label": "Transports aériens",
+      "section": "H"
+    },
+    {
+      "code": "52",
+      "label": "Entreposage et services auxiliaires des transports",
+      "section": "H"
+    },
+    {
+      "code": "53",
+      "label": "Activités de poste et de courrier",
+      "section": "H"
+    },
+    {
+      "code": "55",
+      "label": "Hébergement",
+      "section": "I"
+    },
+    {
+      "code": "56",
+      "label": "Activités de service de restauration",
+      "section": "I"
+    },
+    {
+      "code": "58",
+      "label": "Activités d’édition",
+      "section": "J"
+    },
+    {
+      "code": "59",
+      "label": "Production de films cinématographiques, de vidéos et de programmes de télévision ; enregistrement sonore et édition musicale",
+      "section": "J"
+    },
+    {
+      "code": "60",
+      "label": "Activités de programmation, de diffusion, d’agence de presse et autres activités de distribution de contenu",
+      "section": "J"
+    },
+    {
+      "code": "61",
+      "label": "Télécommunications",
+      "section": "K"
+    },
+    {
+      "code": "62",
+      "label": "Programmation, conseil et autres activités informatiques",
+      "section": "K"
+    },
+    {
+      "code": "63",
+      "label": "Infrastructure informatique, traitement de données et autres activités de service d’information",
+      "section": "K"
+    },
+    {
+      "code": "64",
+      "label": "Activités de services financiers, hors assurance et fonds de pension",
+      "section": "L"
+    },
+    {
+      "code": "65",
+      "label": "Assurance, réassurance et fonds de pension, à l’exclusion de la sécurité sociale obligatoire",
+      "section": "L"
+    },
+    {
+      "code": "66",
+      "label": "Activités auxiliaires d’activités de services financiers et d’assurance",
+      "section": "L"
+    },
+    {
+      "code": "68",
+      "label": "Activités immobilières",
+      "section": "M"
+    },
+    {
+      "code": "69",
+      "label": "Activités juridiques et comptables",
+      "section": "N"
+    },
+    {
+      "code": "70",
+      "label": "Activités des sièges sociaux et conseil de gestion",
+      "section": "N"
+    },
+    {
+      "code": "71",
+      "label": "Activités d’architecture et d’ingénierie ; activités de contrôle et analyses techniques",
+      "section": "N"
+    },
+    {
+      "code": "72",
+      "label": "Recherche et développement scientifique",
+      "section": "N"
+    },
+    {
+      "code": "73",
+      "label": "Activités de publicité, d’études de marché et de relations publiques",
+      "section": "N"
+    },
+    {
+      "code": "74",
+      "label": "Autres activités spécialisées, scientifiques et techniques",
+      "section": "N"
+    },
+    {
+      "code": "75",
+      "label": "Activités vétérinaires",
+      "section": "N"
+    },
+    {
+      "code": "77",
+      "label": "Activités de location et location-bail",
+      "section": "O"
+    },
+    {
+      "code": "78",
+      "label": "Activités liées à l’emploi",
+      "section": "O"
+    },
+    {
+      "code": "79",
+      "label": "Activités d’agence de voyage, de voyagiste, de service de réservation et de services connexes",
+      "section": "O"
+    },
+    {
+      "code": "80",
+      "label": "Activités d’investigation et de sécurité",
+      "section": "O"
+    },
+    {
+      "code": "81",
+      "label": "Activités de services pour les bâtiments et l’aménagement paysager",
+      "section": "O"
+    },
+    {
+      "code": "82",
+      "label": "Activités de service de bureau, de soutien administratif et d’autre soutien aux entreprises",
+      "section": "O"
+    },
+    {
+      "code": "84",
+      "label": "Administration publique et défense ; sécurité sociale obligatoire",
+      "section": "P"
+    },
+    {
+      "code": "85",
+      "label": "Enseignement",
+      "section": "Q"
+    },
+    {
+      "code": "86",
+      "label": "Activités pour la santé humaine",
+      "section": "R"
+    },
+    {
+      "code": "87",
+      "label": "Activités de soins en établissement résidentiel",
+      "section": "R"
+    },
+    {
+      "code": "88",
+      "label": "Activités d’action sociale sans hébergement",
+      "section": "R"
+    },
+    {
+      "code": "90",
+      "label": "Activités de création artistique et de spectacle",
+      "section": "S"
+    },
+    {
+      "code": "91",
+      "label": "Bibliothèques, archives, musées et autres activités culturelles",
+      "section": "S"
+    },
+    {
+      "code": "92",
+      "label": "Activités de jeux d’argent et de paris",
+      "section": "S"
+    },
+    {
+      "code": "93",
+      "label": "Activités sportives et activités récréatives et de loisirs",
+      "section": "S"
+    },
+    {
+      "code": "94",
+      "label": "Activités des organisations associatives",
+      "section": "T"
+    },
+    {
+      "code": "95",
+      "label": "Réparation et entretien d’ordinateurs, de biens personnels et domestiques et d’automobiles et motocycles",
+      "section": "T"
+    },
+    {
+      "code": "96",
+      "label": "Activités de services aux personnes",
+      "section": "T"
+    },
+    {
+      "code": "97",
+      "label": "Activités des ménages en tant qu’employeurs de personnel domestique",
+      "section": "U"
+    },
+    {
+      "code": "98",
+      "label": "Activités indifférenciées des ménages en tant que producteurs de biens et services pour usage propre",
+      "section": "U"
+    },
+    {
+      "code": "99",
+      "label": "Activités des organisations et organismes extraterritoriaux",
+      "section": "V"
+    }
+  ],
+  "groups": [
+    {
+      "code": "01.1",
+      "label": "Cultures non permanentes"
+    },
+    {
+      "code": "01.2",
+      "label": "Cultures permanentes"
+    },
+    {
+      "code": "01.3",
+      "label": "Reproduction de plantes"
+    },
+    {
+      "code": "01.4",
+      "label": "Production animale"
+    },
+    {
+      "code": "01.5",
+      "label": "Culture et élevage associés"
+    },
+    {
+      "code": "01.6",
+      "label": "Activités de soutien à l’agriculture et traitement primaire des récoltes"
+    },
+    {
+      "code": "01.7",
+      "label": "Chasse, piégeage et activités de service connexes"
+    },
+    {
+      "code": "02.1",
+      "label": "Sylviculture et autres activités forestières"
+    },
+    {
+      "code": "02.2",
+      "label": "Exploitation forestière"
+    },
+    {
+      "code": "02.3",
+      "label": "Récolte de produits forestiers non ligneux poussant à l’état sauvage"
+    },
+    {
+      "code": "02.4",
+      "label": "Activités de soutien à l’exploitation forestière"
+    },
+    {
+      "code": "03.1",
+      "label": "Pêche"
+    },
+    {
+      "code": "03.2",
+      "label": "Aquaculture"
+    },
+    {
+      "code": "03.3",
+      "label": "Activités de soutien à la pêche et l’aquaculture"
+    },
+    {
+      "code": "05.1",
+      "label": "Extraction de houille"
+    },
+    {
+      "code": "05.2",
+      "label": "Extraction de lignite"
+    },
+    {
+      "code": "06.1",
+      "label": "Extraction de pétrole brut"
+    },
+    {
+      "code": "06.2",
+      "label": "Extraction de gaz naturel"
+    },
+    {
+      "code": "07.1",
+      "label": "Extraction de minerais de fer"
+    },
+    {
+      "code": "07.2",
+      "label": "Extraction de minerais de métaux non ferreux"
+    },
+    {
+      "code": "08.1",
+      "label": "Extraction de pierres, de sables et d’argiles"
+    },
+    {
+      "code": "08.9",
+      "label": "Activités extractives n.c.a."
+    },
+    {
+      "code": "09.1",
+      "label": "Activités de soutien à l’extraction d’hydrocarbures"
+    },
+    {
+      "code": "09.9",
+      "label": "Activités de soutien aux autres industries extractives"
+    },
+    {
+      "code": "10.1",
+      "label": "Transformation et conservation de la viande et préparation de produits à base de viande"
+    },
+    {
+      "code": "10.2",
+      "label": "Transformation et conservation de poisson, de crustacés et de mollusques"
+    },
+    {
+      "code": "10.3",
+      "label": "Transformation et conservation de fruits et légumes"
+    },
+    {
+      "code": "10.4",
+      "label": "Fabrication d’huiles et graisses végétales et animales"
+    },
+    {
+      "code": "10.5",
+      "label": "Fabrication de produits laitiers et de glace alimentaire"
+    },
+    {
+      "code": "10.6",
+      "label": "Travail des grains ; fabrication de produits amylacés"
+    },
+    {
+      "code": "10.7",
+      "label": "Fabrication de produits de boulangerie-pâtisserie et de pâtes alimentaires"
+    },
+    {
+      "code": "10.8",
+      "label": "Fabrication d’autres produits alimentaires"
+    },
+    {
+      "code": "10.9",
+      "label": "Fabrication d’aliments pour animaux"
+    },
+    {
+      "code": "11.0",
+      "label": "Fabrication de boissons"
+    },
+    {
+      "code": "12.0",
+      "label": "Fabrication de produits à base de tabac"
+    },
+    {
+      "code": "13.1",
+      "label": "Préparation de fibres textiles et filature"
+    },
+    {
+      "code": "13.2",
+      "label": "Tissage"
+    },
+    {
+      "code": "13.3",
+      "label": "Ennoblissement textile"
+    },
+    {
+      "code": "13.9",
+      "label": "Fabrication d’autres textiles"
+    },
+    {
+      "code": "14.1",
+      "label": "Fabrication d’articles à mailles"
+    },
+    {
+      "code": "14.2",
+      "label": "Fabrication d’autres articles d’habillement et accessoires"
+    },
+    {
+      "code": "15.1",
+      "label": "Tannage, apprêt et teinture des cuirs et des fourrures ; fabrication de bagages, de maroquinerie, sellerie et bourrellerie"
+    },
+    {
+      "code": "15.2",
+      "label": "Fabrication de chaussures"
+    },
+    {
+      "code": "16.1",
+      "label": "Sciage et rabotage du bois ; façonnage et finition du bois"
+    },
+    {
+      "code": "16.2",
+      "label": "Fabrication d’articles en bois, liège, vannerie et sparterie"
+    },
+    {
+      "code": "17.1",
+      "label": "Fabrication de pâte à papier, de papier et de carton"
+    },
+    {
+      "code": "17.2",
+      "label": "Fabrication d’articles en papier ou en carton"
+    },
+    {
+      "code": "18.1",
+      "label": "Imprimerie et services annexes"
+    },
+    {
+      "code": "18.2",
+      "label": "Reproduction d’enregistrements"
+    },
+    {
+      "code": "19.1",
+      "label": "Cokéfaction"
+    },
+    {
+      "code": "19.2",
+      "label": "Raffinage du pétrole et fabrication de produits à base de combustibles fossiles"
+    },
+    {
+      "code": "20.1",
+      "label": "Fabrication de produits chimiques de base, de produits azotés et d’engrais, de matières plastiques de base et de caoutchouc synthétique"
+    },
+    {
+      "code": "20.2",
+      "label": "Fabrication de pesticides, de désinfectants et d’autres produits agrochimiques"
+    },
+    {
+      "code": "20.3",
+      "label": "Fabrication de peintures, vernis, encres et mastics"
+    },
+    {
+      "code": "20.4",
+      "label": "Fabrication de savons et de produits d’entretien"
+    },
+    {
+      "code": "20.5",
+      "label": "Fabrication d’autres produits chimiques"
+    },
+    {
+      "code": "20.6",
+      "label": "Fabrication de fibres artificielles ou synthétiques"
+    },
+    {
+      "code": "21.1",
+      "label": "Fabrication de produits pharmaceutiques de base"
+    },
+    {
+      "code": "21.2",
+      "label": "Fabrication de préparations pharmaceutiques"
+    },
+    {
+      "code": "22.1",
+      "label": "Fabrication de produits en caoutchouc"
+    },
+    {
+      "code": "22.2",
+      "label": "Fabrication de produits en plastique"
+    },
+    {
+      "code": "23.1",
+      "label": "Fabrication de verre et d’articles en verre"
+    },
+    {
+      "code": "23.2",
+      "label": "Fabrication de produits réfractaires"
+    },
+    {
+      "code": "23.3",
+      "label": "Fabrication de matériaux de construction en terre cuite"
+    },
+    {
+      "code": "23.4",
+      "label": "Fabrication d’autres produits en céramique et en porcelaine"
+    },
+    {
+      "code": "23.5",
+      "label": "Fabrication de ciment, chaux et plâtre"
+    },
+    {
+      "code": "23.6",
+      "label": "Fabrication d’ouvrages en béton, en ciment ou en plâtre"
+    },
+    {
+      "code": "23.7",
+      "label": "Taille, façonnage et finissage de pierres"
+    },
+    {
+      "code": "23.9",
+      "label": "Fabrication de produits abrasifs et de produits minéraux non métalliques n.c.a."
+    },
+    {
+      "code": "24.1",
+      "label": "Sidérurgie"
+    },
+    {
+      "code": "24.2",
+      "label": "Fabrication de tubes, tuyaux, profilés creux et accessoires correspondants en acier"
+    },
+    {
+      "code": "24.3",
+      "label": "Fabrication d’autres produits de première transformation de l’acier"
+    },
+    {
+      "code": "24.4",
+      "label": "Production de métaux précieux et d’autres métaux non ferreux"
+    },
+    {
+      "code": "24.5",
+      "label": "Fonderie"
+    },
+    {
+      "code": "25.1",
+      "label": "Fabrication d’éléments en métal pour la construction"
+    },
+    {
+      "code": "25.2",
+      "label": "Fabrication de réservoirs, citernes et conteneurs métalliques"
+    },
+    {
+      "code": "25.3",
+      "label": "Fabrication d’armes et de munitions"
+    },
+    {
+      "code": "25.4",
+      "label": "Forgeage et façonnage de métal ; métallurgie des poudres"
+    },
+    {
+      "code": "25.5",
+      "label": "Traitement et revêtement des métaux ; usinage"
+    },
+    {
+      "code": "25.6",
+      "label": "Fabrication de coutellerie, d’outillage et de quincaillerie"
+    },
+    {
+      "code": "25.9",
+      "label": "Fabrication d’autres ouvrages en métaux"
+    },
+    {
+      "code": "26.1",
+      "label": "Fabrication de composants et cartes électroniques"
+    },
+    {
+      "code": "26.2",
+      "label": "Fabrication d’ordinateurs et d’équipements périphériques"
+    },
+    {
+      "code": "26.3",
+      "label": "Fabrication d’équipements de communication"
+    },
+    {
+      "code": "26.4",
+      "label": "Fabrication de produits électroniques grand public"
+    },
+    {
+      "code": "26.5",
+      "label": "Fabrication d’instruments de mesure et d’essai ; horlogerie"
+    },
+    {
+      "code": "26.6",
+      "label": "Fabrication d’équipements d’irradiation médicale, d’équipements électromédicaux et électrothérapeutiques"
+    },
+    {
+      "code": "26.7",
+      "label": "Fabrication de matériels optique et photographique et de supports magnétiques et optiques"
+    },
+    {
+      "code": "27.1",
+      "label": "Fabrication de moteurs, génératrices et transformateurs électriques et de matériel de distribution et de commande électrique"
+    },
+    {
+      "code": "27.2",
+      "label": "Fabrication de piles et d’accumulateurs électriques"
+    },
+    {
+      "code": "27.3",
+      "label": "Fabrication de fils et câbles et de matériel d’installation électrique"
+    },
+    {
+      "code": "27.4",
+      "label": "Fabrication d’appareils d’éclairage"
+    },
+    {
+      "code": "27.5",
+      "label": "Fabrication d’appareils ménagers"
+    },
+    {
+      "code": "27.9",
+      "label": "Fabrication d’autres matériels électriques"
+    },
+    {
+      "code": "28.1",
+      "label": "Fabrication de machines d’usage général"
+    },
+    {
+      "code": "28.2",
+      "label": "Fabrication d’autres machines d’usage général"
+    },
+    {
+      "code": "28.3",
+      "label": "Fabrication de machines agricoles et forestières"
+    },
+    {
+      "code": "28.4",
+      "label": "Fabrication de machines de formage des métaux et de machines-outils"
+    },
+    {
+      "code": "28.9",
+      "label": "Fabrication d’autres machines d’usage spécifique"
+    },
+    {
+      "code": "29.1",
+      "label": "Construction de véhicules automobiles"
+    },
+    {
+      "code": "29.2",
+      "label": "Fabrication de carrosseries de véhicules automobiles ; fabrication de remorques et de semi-remorques"
+    },
+    {
+      "code": "29.3",
+      "label": "Fabrication d’équipements automobiles"
+    },
+    {
+      "code": "30.1",
+      "label": "Construction navale"
+    },
+    {
+      "code": "30.2",
+      "label": "Construction de locomotives et d’autre matériel ferroviaire roulant"
+    },
+    {
+      "code": "30.3",
+      "label": "Construction aéronautique et spatiale"
+    },
+    {
+      "code": "30.4",
+      "label": "Construction de véhicules militaires de combat"
+    },
+    {
+      "code": "30.9",
+      "label": "Fabrication de matériels de transport n.c.a."
+    },
+    {
+      "code": "31.0",
+      "label": "Fabrication de meubles"
+    },
+    {
+      "code": "32.1",
+      "label": "Fabrication d’articles de joaillerie, bijouterie et articles similaires"
+    },
+    {
+      "code": "32.2",
+      "label": "Fabrication d’instruments de musique"
+    },
+    {
+      "code": "32.3",
+      "label": "Fabrication d’articles de sport"
+    },
+    {
+      "code": "32.4",
+      "label": "Fabrication de jeux et jouets"
+    },
+    {
+      "code": "32.5",
+      "label": "Fabrication d’instruments et de fournitures à usage médical et dentaire"
+    },
+    {
+      "code": "32.9",
+      "label": "Activités manufacturières n.c.a."
+    },
+    {
+      "code": "33.1",
+      "label": "Réparation et entretien d’ouvrages en métaux, de machines et d’équipements"
+    },
+    {
+      "code": "33.2",
+      "label": "Installation de machines et d’équipements industriels"
+    },
+    {
+      "code": "35.1",
+      "label": "Production, transport et distribution d’électricité"
+    },
+    {
+      "code": "35.2",
+      "label": "Production de gaz et distribution de combustibles gazeux par conduites"
+    },
+    {
+      "code": "35.3",
+      "label": "Production et distribution de vapeur et d’air conditionné"
+    },
+    {
+      "code": "35.4",
+      "label": "Activités des courtiers et agents pour l’électricité et le gaz naturel"
+    },
+    {
+      "code": "36.0",
+      "label": "Captage, traitement et distribution d’eau"
+    },
+    {
+      "code": "37.0",
+      "label": "Collecte et traitement des eaux usées"
+    },
+    {
+      "code": "38.1",
+      "label": "Collecte des déchets"
+    },
+    {
+      "code": "38.2",
+      "label": "Valorisation des déchets"
+    },
+    {
+      "code": "38.3",
+      "label": "Élimination des déchets sans valorisation"
+    },
+    {
+      "code": "39.0",
+      "label": "Activités de dépollution et autres activités de service de gestion des déchets"
+    },
+    {
+      "code": "41.0",
+      "label": "Construction de bâtiments résidentiels et non résidentiels"
+    },
+    {
+      "code": "42.1",
+      "label": "Construction de routes et de voies ferrées"
+    },
+    {
+      "code": "42.2",
+      "label": "Construction de réseaux et de lignes"
+    },
+    {
+      "code": "42.9",
+      "label": "Construction d’autres ouvrages de génie civil"
+    },
+    {
+      "code": "43.1",
+      "label": "Démolition et préparation des sites"
+    },
+    {
+      "code": "43.2",
+      "label": "Travaux d’installation électrique, plomberie et autres travaux d’installation"
+    },
+    {
+      "code": "43.3",
+      "label": "Travaux de finition"
+    },
+    {
+      "code": "43.4",
+      "label": "Travaux de construction spécialisés dans la construction de bâtiments"
+    },
+    {
+      "code": "43.5",
+      "label": "Travaux de construction spécialisés en génie civil"
+    },
+    {
+      "code": "43.6",
+      "label": "Activités de service d’intermédiation pour des travaux de construction spécialisés"
+    },
+    {
+      "code": "43.9",
+      "label": "Autres travaux de construction spécialisés"
+    },
+    {
+      "code": "46.1",
+      "label": "Intermédiaires du commerce de gros"
+    },
+    {
+      "code": "46.2",
+      "label": "Commerce de gros de produits agricoles bruts et d’animaux vivants"
+    },
+    {
+      "code": "46.3",
+      "label": "Commerce de gros de produits alimentaires, de boissons et de produits à base de tabac"
+    },
+    {
+      "code": "46.4",
+      "label": "Commerce de gros de biens domestiques"
+    },
+    {
+      "code": "46.5",
+      "label": "Commerce de gros d’équipements de l’information et de la communication"
+    },
+    {
+      "code": "46.6",
+      "label": "Commerce de gros d’autres machines, équipements et fournitures"
+    },
+    {
+      "code": "46.7",
+      "label": "Commerce de gros de véhicules automobiles, de motocycles et de leurs pièces et accessoires"
+    },
+    {
+      "code": "46.8",
+      "label": "Autre commerce de gros spécialisé"
+    },
+    {
+      "code": "46.9",
+      "label": "Commerce de gros non spécialisé"
+    },
+    {
+      "code": "47.1",
+      "label": "Commerce de détail non spécialisé"
+    },
+    {
+      "code": "47.2",
+      "label": "Commerce de détail de produits alimentaires, de boissons et de tabac"
+    },
+    {
+      "code": "47.3",
+      "label": "Commerce de détail de carburants"
+    },
+    {
+      "code": "47.4",
+      "label": "Commerce de détail d’équipements de l’information et de la communication"
+    },
+    {
+      "code": "47.5",
+      "label": "Commerce de détail d’autres équipements du foyer"
+    },
+    {
+      "code": "47.6",
+      "label": "Commerce de détail de biens culturels et de loisirs"
+    },
+    {
+      "code": "47.7",
+      "label": "Commerce de détail d’autres biens, à l’exception des automobiles et des motocycles"
+    },
+    {
+      "code": "47.8",
+      "label": "Commerce de détail d’automobiles, de motocycles et de leurs pièces et accessoires"
+    },
+    {
+      "code": "47.9",
+      "label": "Activités de service d’intermédiation pour le commerce de détail"
+    },
+    {
+      "code": "49.1",
+      "label": "Transport ferroviaire de voyageurs"
+    },
+    {
+      "code": "49.2",
+      "label": "Transport ferroviaire de fret"
+    },
+    {
+      "code": "49.3",
+      "label": "Autre transport terrestre de voyageurs"
+    },
+    {
+      "code": "49.4",
+      "label": "Transport routier de fret et services de déménagement"
+    },
+    {
+      "code": "49.5",
+      "label": "Transport par conduites"
+    },
+    {
+      "code": "50.1",
+      "label": "Transports maritimes et côtiers de passagers"
+    },
+    {
+      "code": "50.2",
+      "label": "Transports maritimes et côtiers de fret"
+    },
+    {
+      "code": "50.3",
+      "label": "Transports fluviaux de passagers"
+    },
+    {
+      "code": "50.4",
+      "label": "Transports fluviaux de fret"
+    },
+    {
+      "code": "51.1",
+      "label": "Transports aériens de passagers"
+    },
+    {
+      "code": "51.2",
+      "label": "Transports aériens de fret et transports spatiaux"
+    },
+    {
+      "code": "52.1",
+      "label": "Entreposage et stockage"
+    },
+    {
+      "code": "52.2",
+      "label": "Services auxiliaires des transports"
+    },
+    {
+      "code": "52.3",
+      "label": "Activités de service d’intermédiation pour les transports"
+    },
+    {
+      "code": "53.1",
+      "label": "Activités de poste dans le cadre d’une obligation de service universel"
+    },
+    {
+      "code": "53.2",
+      "label": "Autres activités de poste et de courrier"
+    },
+    {
+      "code": "53.3",
+      "label": "Activités de service d’intermédiation pour des activités de poste et de courrier"
+    },
+    {
+      "code": "55.1",
+      "label": "Hôtels et hébergement similaire"
+    },
+    {
+      "code": "55.2",
+      "label": "Hébergement touristique et autre hébergement de courte durée"
+    },
+    {
+      "code": "55.3",
+      "label": "Terrains de camping et parcs pour caravanes ou véhicules de loisirs"
+    },
+    {
+      "code": "55.4",
+      "label": "Activités de service d’intermédiation pour l’hébergement"
+    },
+    {
+      "code": "55.9",
+      "label": "Autres hébergements"
+    },
+    {
+      "code": "56.1",
+      "label": "Activités de restaurant et de service de restauration mobile"
+    },
+    {
+      "code": "56.2",
+      "label": "Activités de traiteur événementiel, de service contractuel de restauration et autres activités de service de restauration"
+    },
+    {
+      "code": "56.3",
+      "label": "Activités de débit de boissons"
+    },
+    {
+      "code": "56.4",
+      "label": "Activités de service d’intermédiation pour des activités de service de restauration"
+    },
+    {
+      "code": "58.1",
+      "label": "Édition de livres, de journaux et autres activités d’édition, à l’exception de l’édition de logiciels"
+    },
+    {
+      "code": "58.2",
+      "label": "Édition de logiciels"
+    },
+    {
+      "code": "59.1",
+      "label": "Activités cinématographiques, vidéo et de télévision"
+    },
+    {
+      "code": "59.2",
+      "label": "Enregistrement sonore et édition musicale"
+    },
+    {
+      "code": "60.1",
+      "label": "Radiodiffusion et activités de distribution de contenu audio"
+    },
+    {
+      "code": "60.2",
+      "label": "Programmation et diffusion télévisuelle et activités de distribution de contenu vidéo"
+    },
+    {
+      "code": "60.3",
+      "label": "Activités d’agence de presse et autres activités de distribution de contenu"
+    },
+    {
+      "code": "61.1",
+      "label": "Activités de télécommunications filaires, sans fil et satellitaires"
+    },
+    {
+      "code": "61.2",
+      "label": "Activités de revente de télécommunications et activités de service d’intermédiation pour les télécommunications"
+    },
+    {
+      "code": "61.9",
+      "label": "Autres activités de télécommunications"
+    },
+    {
+      "code": "62.1",
+      "label": "Activités de programmation informatique"
+    },
+    {
+      "code": "62.2",
+      "label": "Activités de conseil en informatique et de gestion d’installations informatiques"
+    },
+    {
+      "code": "62.9",
+      "label": "Autres activités de service informatique"
+    },
+    {
+      "code": "63.1",
+      "label": "Infrastructure informatique, traitement de données, hébergement et activités connexes"
+    },
+    {
+      "code": "63.9",
+      "label": "Activités de portail de recherche sur le web et autres activités de service d’information"
+    },
+    {
+      "code": "64.1",
+      "label": "Intermédiation monétaire"
+    },
+    {
+      "code": "64.2",
+      "label": "Activités de société holding et de conduit de financement"
+    },
+    {
+      "code": "64.3",
+      "label": "Activités de fiducie, fonds et entités financières similaires"
+    },
+    {
+      "code": "64.9",
+      "label": "Autres activités des services financiers, hors assurance et fonds de pension"
+    },
+    {
+      "code": "65.1",
+      "label": "Assurance"
+    },
+    {
+      "code": "65.2",
+      "label": "Réassurance"
+    },
+    {
+      "code": "65.3",
+      "label": "Fonds de pension"
+    },
+    {
+      "code": "66.1",
+      "label": "Activités auxiliaires de services financiers, hors assurance et fonds de pension"
+    },
+    {
+      "code": "66.2",
+      "label": "Activités auxiliaires d’assurance et de fonds de pension"
+    },
+    {
+      "code": "66.3",
+      "label": "Activités de gestion de fonds"
+    },
+    {
+      "code": "68.1",
+      "label": "Activités immobilières avec biens propres et promotion de projets immobiliers"
+    },
+    {
+      "code": "68.2",
+      "label": "Location et exploitation de biens immobiliers propres ou loués"
+    },
+    {
+      "code": "68.3",
+      "label": "Activités immobilières pour compte de tiers"
+    },
+    {
+      "code": "69.1",
+      "label": "Activités juridiques"
+    },
+    {
+      "code": "69.2",
+      "label": "Activités de comptabilité, de tenue de comptes et d’audit ; conseil fiscal"
+    },
+    {
+      "code": "70.1",
+      "label": "Activités des sièges sociaux"
+    },
+    {
+      "code": "70.2",
+      "label": "Activités de conseil pour les affaires et autre conseil de gestion"
+    },
+    {
+      "code": "71.1",
+      "label": "Activités d’architecture et d’ingénierie et conseil technique connexe"
+    },
+    {
+      "code": "71.2",
+      "label": "Activités de contrôle et analyses techniques"
+    },
+    {
+      "code": "72.1",
+      "label": "Recherche et développement en sciences physiques et naturelles"
+    },
+    {
+      "code": "72.2",
+      "label": "Recherche et développement en sciences humaines et sociales"
+    },
+    {
+      "code": "73.1",
+      "label": "Publicité"
+    },
+    {
+      "code": "73.2",
+      "label": "Études de marché et sondages"
+    },
+    {
+      "code": "73.3",
+      "label": "Activités de relations publiques et de communication"
+    },
+    {
+      "code": "74.1",
+      "label": "Activités spécialisées de design"
+    },
+    {
+      "code": "74.2",
+      "label": "Activités photographiques"
+    },
+    {
+      "code": "74.3",
+      "label": "Activités de traduction et d’interprétation"
+    },
+    {
+      "code": "74.9",
+      "label": "Autres activités spécialisées, scientifiques et techniques n.c.a."
+    },
+    {
+      "code": "75.0",
+      "label": "Activités vétérinaires"
+    },
+    {
+      "code": "77.1",
+      "label": "Location et location-bail de véhicules automobiles"
+    },
+    {
+      "code": "77.2",
+      "label": "Location et location-bail de biens personnels et domestiques"
+    },
+    {
+      "code": "77.3",
+      "label": "Location et location-bail d’autres machines, équipements et biens"
+    },
+    {
+      "code": "77.4",
+      "label": "Location-bail de propriété intellectuelle et de produits similaires, à l’exception des œuvres soumises à copyright"
+    },
+    {
+      "code": "77.5",
+      "label": "Activités de service d’intermédiation pour la location et la location-bail de biens corporels et d’immobilisations incorporelles non financières"
+    },
+    {
+      "code": "78.1",
+      "label": "Activités des agences de placement de main-d’œuvre"
+    },
+    {
+      "code": "78.2",
+      "label": "Activités d’agence de travail temporaire et autre mise à disposition de ressources humaines"
+    },
+    {
+      "code": "79.1",
+      "label": "Activités d’agence de voyage et de voyagiste"
+    },
+    {
+      "code": "79.9",
+      "label": "Autres activités de service de réservation et activités connexes"
+    },
+    {
+      "code": "80.0",
+      "label": "Activités d’investigation et de sécurité"
+    },
+    {
+      "code": "81.1",
+      "label": "Activités de soutien combinées pour les installations"
+    },
+    {
+      "code": "81.2",
+      "label": "Activités de nettoyage"
+    },
+    {
+      "code": "81.3",
+      "label": "Activités de service d’aménagement paysager"
+    },
+    {
+      "code": "82.1",
+      "label": "Activités de service de bureau et de soutien administratif"
+    },
+    {
+      "code": "82.2",
+      "label": "Activités de centre d’appels"
+    },
+    {
+      "code": "82.3",
+      "label": "Organisation de salons professionnels et congrès"
+    },
+    {
+      "code": "82.4",
+      "label": "Activités de service d’intermédiation pour des services de soutien aux entreprises n.c.a."
+    },
+    {
+      "code": "82.9",
+      "label": "Activités de service de soutien aux entreprises n.c.a."
+    },
+    {
+      "code": "84.1",
+      "label": "Administration générale, économique et sociale et environnementale"
+    },
+    {
+      "code": "84.2",
+      "label": "Services de prérogative publique"
+    },
+    {
+      "code": "84.3",
+      "label": "Sécurité sociale obligatoire"
+    },
+    {
+      "code": "85.1",
+      "label": "Enseignement pré-primaire"
+    },
+    {
+      "code": "85.2",
+      "label": "Enseignement primaire"
+    },
+    {
+      "code": "85.3",
+      "label": "Enseignement secondaire et enseignement post-secondaire non supérieur"
+    },
+    {
+      "code": "85.4",
+      "label": "Enseignement supérieur"
+    },
+    {
+      "code": "85.5",
+      "label": "Autre enseignement"
+    },
+    {
+      "code": "85.6",
+      "label": "Activités de soutien à l’enseignement"
+    },
+    {
+      "code": "86.1",
+      "label": "Activités hospitalières"
+    },
+    {
+      "code": "86.2",
+      "label": "Activités des médecins et dentistes"
+    },
+    {
+      "code": "86.9",
+      "label": "Autres activités pour la santé humaine"
+    },
+    {
+      "code": "87.1",
+      "label": "Activités d’hébergement médicalisé"
+    },
+    {
+      "code": "87.2",
+      "label": "Activités d’hébergement social pour personnes souffrant de maladie mentale ou de toxicomanie"
+    },
+    {
+      "code": "87.3",
+      "label": "Activités d’hébergement social pour personnes âgées ou en situation de handicap physique"
+    },
+    {
+      "code": "87.9",
+      "label": "Autres activités de soins en établissement résidentiel"
+    },
+    {
+      "code": "88.1",
+      "label": "Activités d’action sociale sans hébergement pour personnes âgées ou en situation de handicap"
+    },
+    {
+      "code": "88.9",
+      "label": "Autres activités d’action sociale sans hébergement"
+    },
+    {
+      "code": "90.1",
+      "label": "Activités de création artistique"
+    },
+    {
+      "code": "90.2",
+      "label": "Activités de spectacle"
+    },
+    {
+      "code": "90.3",
+      "label": "Activités de soutien à la création artistique et aux spectacles"
+    },
+    {
+      "code": "91.1",
+      "label": "Activités des bibliothèques et centres d’archives"
+    },
+    {
+      "code": "91.2",
+      "label": "Activités des musées, collections, monuments et sites historiques"
+    },
+    {
+      "code": "91.3",
+      "label": "Conservation, restauration et autres activités de soutien pour la préservation du patrimoine culturel"
+    },
+    {
+      "code": "91.4",
+      "label": "Activités de gestion de jardins botaniques et zoologiques et de réserves naturelles"
+    },
+    {
+      "code": "92.0",
+      "label": "Activités de jeux d’argent et de paris"
+    },
+    {
+      "code": "93.1",
+      "label": "Activités sportives"
+    },
+    {
+      "code": "93.2",
+      "label": "Activités récréatives et de loisirs"
+    },
+    {
+      "code": "94.1",
+      "label": "Activités des organisations économiques, patronales et professionnelles"
+    },
+    {
+      "code": "94.2",
+      "label": "Activités des syndicats de salariés"
+    },
+    {
+      "code": "94.9",
+      "label": "Activités des autres organisations associatives"
+    },
+    {
+      "code": "95.1",
+      "label": "Réparation et entretien d’ordinateurs et d’équipements de communication"
+    },
+    {
+      "code": "95.2",
+      "label": "Réparation et entretien de biens personnels et domestiques"
+    },
+    {
+      "code": "95.3",
+      "label": "Réparation et entretien d’automobiles et de motocycles"
+    },
+    {
+      "code": "95.4",
+      "label": "Activités de service d’intermédiation pour la réparation et l’entretien d’ordinateurs, de biens personnels et domestiques et d’automobiles et motocycles"
+    },
+    {
+      "code": "96.1",
+      "label": "Blanchisserie-teinturerie"
+    },
+    {
+      "code": "96.2",
+      "label": "Coiffure, soins de beauté, spa et activités similaires"
+    },
+    {
+      "code": "96.3",
+      "label": "Services funéraires et activités connexes"
+    },
+    {
+      "code": "96.4",
+      "label": "Activités de service d’intermédiation pour des services aux personnes"
+    },
+    {
+      "code": "96.9",
+      "label": "Autres activités de service aux personnes"
+    },
+    {
+      "code": "97.0",
+      "label": "Activités des ménages en tant qu’employeurs de personnel domestique"
+    },
+    {
+      "code": "98.1",
+      "label": "Activités indifférenciées des ménages en tant que producteurs de biens pour usage propre"
+    },
+    {
+      "code": "98.2",
+      "label": "Activités indifférenciées des ménages en tant que producteurs de services pour usage propre"
+    },
+    {
+      "code": "99.0",
+      "label": "Activités des organisations et organismes extraterritoriaux"
+    }
+  ],
+  "classes": [
+    {
+      "code": "01.11",
+      "label": "Culture de céréales, à l’exception du riz, de légumineuses et de graines oléagineuses"
+    },
+    {
+      "code": "01.12",
+      "label": "Culture du riz"
+    },
+    {
+      "code": "01.13",
+      "label": "Culture de légumes, de melons, de racines et de tubercules"
+    },
+    {
+      "code": "01.14",
+      "label": "Culture de la canne à sucre"
+    },
+    {
+      "code": "01.15",
+      "label": "Culture du tabac"
+    },
+    {
+      "code": "01.16",
+      "label": "Culture de plantes à fibres"
+    },
+    {
+      "code": "01.19",
+      "label": "Autres cultures non permanentes"
+    },
+    {
+      "code": "01.21",
+      "label": "Culture de la vigne"
+    },
+    {
+      "code": "01.22",
+      "label": "Culture de fruits tropicaux et subtropicaux"
+    },
+    {
+      "code": "01.23",
+      "label": "Culture d’agrumes"
+    },
+    {
+      "code": "01.24",
+      "label": "Culture de fruits à pépins et à noyau"
+    },
+    {
+      "code": "01.25",
+      "label": "Culture d’autres fruits d’arbres ou d’arbustes et de fruits à coque"
+    },
+    {
+      "code": "01.26",
+      "label": "Culture de fruits oléagineux"
+    },
+    {
+      "code": "01.27",
+      "label": "Culture de plantes à boissons"
+    },
+    {
+      "code": "01.28",
+      "label": "Culture de plantes à épices, aromatiques, médicinales et pharmaceutiques"
+    },
+    {
+      "code": "01.29",
+      "label": "Autres cultures permanentes"
+    },
+    {
+      "code": "01.30",
+      "label": "Reproduction de plantes"
+    },
+    {
+      "code": "01.41",
+      "label": "Élevage de vaches laitières"
+    },
+    {
+      "code": "01.42",
+      "label": "Élevage d’autres bovins et de buffles"
+    },
+    {
+      "code": "01.43",
+      "label": "Élevage de chevaux et d’autres équidés"
+    },
+    {
+      "code": "01.44",
+      "label": "Élevage de chameaux et d’autres camélidés"
+    },
+    {
+      "code": "01.45",
+      "label": "Élevage d’ovins et de caprins"
+    },
+    {
+      "code": "01.46",
+      "label": "Élevage de porcins"
+    },
+    {
+      "code": "01.47",
+      "label": "Élevage de volailles"
+    },
+    {
+      "code": "01.48",
+      "label": "Élevage d’autres animaux"
+    },
+    {
+      "code": "01.50",
+      "label": "Culture et élevage associés"
+    },
+    {
+      "code": "01.61",
+      "label": "Activités de soutien aux cultures"
+    },
+    {
+      "code": "01.62",
+      "label": "Activités de soutien à la production animale"
+    },
+    {
+      "code": "01.63",
+      "label": "Traitement primaire des récoltes et traitement des semences"
+    },
+    {
+      "code": "01.70",
+      "label": "Chasse, piégeage et activités de service connexes"
+    },
+    {
+      "code": "02.10",
+      "label": "Sylviculture et autres activités forestières"
+    },
+    {
+      "code": "02.20",
+      "label": "Exploitation forestière"
+    },
+    {
+      "code": "02.30",
+      "label": "Récolte de produits forestiers non ligneux poussant à l’état sauvage"
+    },
+    {
+      "code": "02.40",
+      "label": "Activités de soutien à l’exploitation forestière"
+    },
+    {
+      "code": "03.11",
+      "label": "Pêche en mer"
+    },
+    {
+      "code": "03.12",
+      "label": "Pêche en eau douce"
+    },
+    {
+      "code": "03.21",
+      "label": "Aquaculture en mer"
+    },
+    {
+      "code": "03.22",
+      "label": "Aquaculture en eau douce"
+    },
+    {
+      "code": "03.30",
+      "label": "Activités de soutien à la pêche et l’aquaculture"
+    },
+    {
+      "code": "05.10",
+      "label": "Extraction de houille"
+    },
+    {
+      "code": "05.20",
+      "label": "Extraction de lignite"
+    },
+    {
+      "code": "06.10",
+      "label": "Extraction de pétrole brut"
+    },
+    {
+      "code": "06.20",
+      "label": "Extraction de gaz naturel"
+    },
+    {
+      "code": "07.10",
+      "label": "Extraction de minerais de fer"
+    },
+    {
+      "code": "07.21",
+      "label": "Extraction de minerais d’uranium et de thorium"
+    },
+    {
+      "code": "07.29",
+      "label": "Extraction d’autres minerais de métaux non ferreux"
+    },
+    {
+      "code": "08.11",
+      "label": "Extraction de pierres ornementales, de calcaire industriel, de gypse, d’ardoise et d’autres pierres"
+    },
+    {
+      "code": "08.12",
+      "label": "Exploitation de gravières et sablières, extraction d’argiles et de kaolin"
+    },
+    {
+      "code": "08.91",
+      "label": "Extraction de minéraux chimiques et d’engrais minéraux"
+    },
+    {
+      "code": "08.92",
+      "label": "Extraction de tourbe"
+    },
+    {
+      "code": "08.93",
+      "label": "Production de sel"
+    },
+    {
+      "code": "08.99",
+      "label": "Autres activités extractives n.c.a."
+    },
+    {
+      "code": "09.10",
+      "label": "Activités de soutien à l’extraction d’hydrocarbures"
+    },
+    {
+      "code": "09.90",
+      "label": "Activités de soutien aux autres industries extractives"
+    },
+    {
+      "code": "10.11",
+      "label": "Transformation et conservation de la viande, à l’exception de la viande de volaille"
+    },
+    {
+      "code": "10.12",
+      "label": "Transformation et conservation de la viande de volaille"
+    },
+    {
+      "code": "10.13",
+      "label": "Préparation de produits à base de viande et viande de volaille"
+    },
+    {
+      "code": "10.20",
+      "label": "Transformation et conservation de poisson, de crustacés et de mollusques"
+    },
+    {
+      "code": "10.31",
+      "label": "Transformation et conservation de pommes de terre"
+    },
+    {
+      "code": "10.32",
+      "label": "Préparation de jus de fruits et légumes"
+    },
+    {
+      "code": "10.39",
+      "label": "Autre transformation et conservation de fruits et légumes"
+    },
+    {
+      "code": "10.41",
+      "label": "Fabrication d’huiles et graisses"
+    },
+    {
+      "code": "10.42",
+      "label": "Fabrication de margarine et graisses comestibles similaires"
+    },
+    {
+      "code": "10.51",
+      "label": "Fabrication de produits laitiers"
+    },
+    {
+      "code": "10.52",
+      "label": "Fabrication de crèmes glacées et autres glaces alimentaires"
+    },
+    {
+      "code": "10.61",
+      "label": "Travail des grains"
+    },
+    {
+      "code": "10.62",
+      "label": "Fabrication de produits amylacés"
+    },
+    {
+      "code": "10.71",
+      "label": "Fabrication de pain ; fabrication de pâtisserie fraîche"
+    },
+    {
+      "code": "10.72",
+      "label": "Fabrication de biscuits, biscottes et pâtisseries de conservation"
+    },
+    {
+      "code": "10.73",
+      "label": "Fabrication de pâtes alimentaires"
+    },
+    {
+      "code": "10.81",
+      "label": "Fabrication de sucre"
+    },
+    {
+      "code": "10.82",
+      "label": "Fabrication de cacao, de chocolat et de produits de confiserie"
+    },
+    {
+      "code": "10.83",
+      "label": "Transformation du thé et du café"
+    },
+    {
+      "code": "10.84",
+      "label": "Fabrication de condiments et assaisonnements"
+    },
+    {
+      "code": "10.85",
+      "label": "Fabrication de plats préparés"
+    },
+    {
+      "code": "10.86",
+      "label": "Fabrication d’aliments homogénéisés et diététiques"
+    },
+    {
+      "code": "10.89",
+      "label": "Fabrication d’autres produits alimentaires n.c.a."
+    },
+    {
+      "code": "10.91",
+      "label": "Fabrication d’aliments pour animaux de ferme"
+    },
+    {
+      "code": "10.92",
+      "label": "Fabrication d’aliments pour animaux de compagnie"
+    },
+    {
+      "code": "11.01",
+      "label": "Production de boissons alcooliques distillées"
+    },
+    {
+      "code": "11.02",
+      "label": "Production de vin (de raisin)"
+    },
+    {
+      "code": "11.03",
+      "label": "Fabrication de cidre et autres boissons fermentées à base de fruits"
+    },
+    {
+      "code": "11.04",
+      "label": "Production d’autres boissons fermentées non distillées"
+    },
+    {
+      "code": "11.05",
+      "label": "Fabrication de bière"
+    },
+    {
+      "code": "11.06",
+      "label": "Fabrication de malt"
+    },
+    {
+      "code": "11.07",
+      "label": "Fabrication de boissons non alcoolisées et d’eaux embouteillées"
+    },
+    {
+      "code": "12.00",
+      "label": "Fabrication de produits à base de tabac"
+    },
+    {
+      "code": "13.10",
+      "label": "Préparation de fibres textiles et filature"
+    },
+    {
+      "code": "13.20",
+      "label": "Tissage"
+    },
+    {
+      "code": "13.30",
+      "label": "Ennoblissement textile"
+    },
+    {
+      "code": "13.91",
+      "label": "Fabrication d’étoffes à mailles"
+    },
+    {
+      "code": "13.92",
+      "label": "Fabrication de textiles ménagers et d’articles d’ameublement confectionnés"
+    },
+    {
+      "code": "13.93",
+      "label": "Fabrication de tapis et moquettes"
+    },
+    {
+      "code": "13.94",
+      "label": "Fabrication de ficelles, cordes et filets"
+    },
+    {
+      "code": "13.95",
+      "label": "Fabrication de textiles non-tissés et articles non-tissés"
+    },
+    {
+      "code": "13.96",
+      "label": "Fabrication d’autres textiles techniques et industriels"
+    },
+    {
+      "code": "13.99",
+      "label": "Fabrication d’autres textiles n.c.a."
+    },
+    {
+      "code": "14.10",
+      "label": "Fabrication d’articles à mailles"
+    },
+    {
+      "code": "14.21",
+      "label": "Fabrication de vêtements de dessus"
+    },
+    {
+      "code": "14.22",
+      "label": "Fabrication de vêtements de dessous"
+    },
+    {
+      "code": "14.23",
+      "label": "Fabrication de vêtements de travail"
+    },
+    {
+      "code": "14.24",
+      "label": "Fabrication de vêtements en cuir et en fourrure"
+    },
+    {
+      "code": "14.29",
+      "label": "Fabrication d’autres articles d’habillement et accessoires n.c.a."
+    },
+    {
+      "code": "15.11",
+      "label": "Tannage, apprêt et teinture des cuirs et des fourrures"
+    },
+    {
+      "code": "15.12",
+      "label": "Fabrication de bagages, de maroquinerie, sellerie et bourrellerie, en toutes matières"
+    },
+    {
+      "code": "15.20",
+      "label": "Fabrication de chaussures"
+    },
+    {
+      "code": "16.11",
+      "label": "Sciage et rabotage du bois"
+    },
+    {
+      "code": "16.12",
+      "label": "Façonnage et finition du bois"
+    },
+    {
+      "code": "16.21",
+      "label": "Fabrication de placage et de panneaux de bois"
+    },
+    {
+      "code": "16.22",
+      "label": "Fabrication de parquets assemblés"
+    },
+    {
+      "code": "16.23",
+      "label": "Fabrication de charpentes et d’autres menuiseries"
+    },
+    {
+      "code": "16.24",
+      "label": "Fabrication d’emballages en bois"
+    },
+    {
+      "code": "16.25",
+      "label": "Fabrication de portes et fenêtres en bois"
+    },
+    {
+      "code": "16.26",
+      "label": "Fabrication de combustibles solides à partir de biomasse végétale"
+    },
+    {
+      "code": "16.27",
+      "label": "Finition de produits en bois"
+    },
+    {
+      "code": "16.28",
+      "label": "Fabrication d’objets divers en bois, d’objets en liège, vannerie et sparterie"
+    },
+    {
+      "code": "17.11",
+      "label": "Fabrication de pâte à papier"
+    },
+    {
+      "code": "17.12",
+      "label": "Fabrication de papier et de carton"
+    },
+    {
+      "code": "17.21",
+      "label": "Fabrication de papier et carton ondulés et d’emballages en papier ou en carton"
+    },
+    {
+      "code": "17.22",
+      "label": "Fabrication d’articles en papier à usage sanitaire ou domestique"
+    },
+    {
+      "code": "17.23",
+      "label": "Fabrication d’articles de papeterie"
+    },
+    {
+      "code": "17.24",
+      "label": "Fabrication de papiers peints"
+    },
+    {
+      "code": "17.25",
+      "label": "Fabrication d’autres articles en papier ou en carton"
+    },
+    {
+      "code": "18.11",
+      "label": "Imprimerie de journaux"
+    },
+    {
+      "code": "18.12",
+      "label": "Autres activités d’imprimerie"
+    },
+    {
+      "code": "18.13",
+      "label": "Activités de pré-presse"
+    },
+    {
+      "code": "18.14",
+      "label": "Reliure et activités connexes"
+    },
+    {
+      "code": "18.20",
+      "label": "Reproduction d’enregistrements"
+    },
+    {
+      "code": "19.10",
+      "label": "Cokéfaction"
+    },
+    {
+      "code": "19.20",
+      "label": "Raffinage du pétrole et fabrication de produits à base de combustibles fossiles"
+    },
+    {
+      "code": "20.11",
+      "label": "Fabrication de gaz industriels"
+    },
+    {
+      "code": "20.12",
+      "label": "Fabrication de colorants et de pigments"
+    },
+    {
+      "code": "20.13",
+      "label": "Fabrication d’autres produits chimiques inorganiques de base"
+    },
+    {
+      "code": "20.14",
+      "label": "Fabrication d’autres produits chimiques organiques de base"
+    },
+    {
+      "code": "20.15",
+      "label": "Fabrication de produits azotés et d’engrais"
+    },
+    {
+      "code": "20.16",
+      "label": "Fabrication de matières plastiques de base"
+    },
+    {
+      "code": "20.17",
+      "label": "Fabrication de caoutchouc synthétique"
+    },
+    {
+      "code": "20.20",
+      "label": "Fabrication de pesticides, de désinfectants et d’autres produits agrochimiques"
+    },
+    {
+      "code": "20.30",
+      "label": "Fabrication de peintures, vernis, encres et mastics"
+    },
+    {
+      "code": "20.41",
+      "label": "Fabrication de savons, détergents et produits d’entretien"
+    },
+    {
+      "code": "20.42",
+      "label": "Fabrication de parfums et de produits pour la toilette"
+    },
+    {
+      "code": "20.51",
+      "label": "Fabrication de biocarburants liquides"
+    },
+    {
+      "code": "20.59",
+      "label": "Fabrication d’autres produits chimiques n.c.a."
+    },
+    {
+      "code": "20.60",
+      "label": "Fabrication de fibres artificielles ou synthétiques"
+    },
+    {
+      "code": "21.10",
+      "label": "Fabrication de produits pharmaceutiques de base"
+    },
+    {
+      "code": "21.20",
+      "label": "Fabrication de préparations pharmaceutiques"
+    },
+    {
+      "code": "22.11",
+      "label": "Fabrication et rechapage de pneus en caoutchouc et fabrication de chambres à air"
+    },
+    {
+      "code": "22.12",
+      "label": "Fabrication d’autres articles en caoutchouc"
+    },
+    {
+      "code": "22.21",
+      "label": "Fabrication de plaques, feuilles, tubes et profilés en matières plastiques"
+    },
+    {
+      "code": "22.22",
+      "label": "Fabrication d’emballages en matières plastiques"
+    },
+    {
+      "code": "22.23",
+      "label": "Fabrication de portes et fenêtres en matières plastiques"
+    },
+    {
+      "code": "22.24",
+      "label": "Fabrication d’éléments en matières plastiques pour la construction"
+    },
+    {
+      "code": "22.25",
+      "label": "Façonnage et finition de produits en matières plastiques"
+    },
+    {
+      "code": "22.26",
+      "label": "Fabrication d’autres articles en matières plastiques"
+    },
+    {
+      "code": "23.11",
+      "label": "Fabrication de verre plat"
+    },
+    {
+      "code": "23.12",
+      "label": "Façonnage et transformation du verre plat"
+    },
+    {
+      "code": "23.13",
+      "label": "Fabrication de verre creux"
+    },
+    {
+      "code": "23.14",
+      "label": "Fabrication de fibres de verre"
+    },
+    {
+      "code": "23.15",
+      "label": "Fabrication et façonnage d’autres articles en verre, y compris verre technique"
+    },
+    {
+      "code": "23.20",
+      "label": "Fabrication de produits réfractaires"
+    },
+    {
+      "code": "23.31",
+      "label": "Fabrication de carreaux en céramique"
+    },
+    {
+      "code": "23.32",
+      "label": "Fabrication de briques, tuiles et produits de construction, en terre cuite"
+    },
+    {
+      "code": "23.41",
+      "label": "Fabrication d’articles céramiques à usage domestique ou ornemental"
+    },
+    {
+      "code": "23.42",
+      "label": "Fabrication d’appareils sanitaires en céramique"
+    },
+    {
+      "code": "23.43",
+      "label": "Fabrication d’isolateurs et pièces isolantes en céramique"
+    },
+    {
+      "code": "23.44",
+      "label": "Fabrication d’autres produits céramiques à usage technique"
+    },
+    {
+      "code": "23.45",
+      "label": "Fabrication d’autres produits céramiques"
+    },
+    {
+      "code": "23.51",
+      "label": "Fabrication de ciment"
+    },
+    {
+      "code": "23.52",
+      "label": "Fabrication de chaux et plâtre"
+    },
+    {
+      "code": "23.61",
+      "label": "Fabrication d’éléments en béton pour la construction"
+    },
+    {
+      "code": "23.62",
+      "label": "Fabrication d’éléments en plâtre pour la construction"
+    },
+    {
+      "code": "23.63",
+      "label": "Fabrication de béton prêt à l’emploi"
+    },
+    {
+      "code": "23.64",
+      "label": "Fabrication de mortiers et de bétons secs"
+    },
+    {
+      "code": "23.65",
+      "label": "Fabrication d’ouvrages en fibre-ciment"
+    },
+    {
+      "code": "23.66",
+      "label": "Fabrication d’autres ouvrages en béton, en ciment ou en plâtre"
+    },
+    {
+      "code": "23.70",
+      "label": "Taille, façonnage et finissage de pierres"
+    },
+    {
+      "code": "23.91",
+      "label": "Fabrication de produits abrasifs"
+    },
+    {
+      "code": "23.99",
+      "label": "Fabrication d’autres produits minéraux non métalliques n.c.a."
+    },
+    {
+      "code": "24.10",
+      "label": "Sidérurgie"
+    },
+    {
+      "code": "24.20",
+      "label": "Fabrication de tubes, tuyaux, profilés creux et accessoires correspondants en acier"
+    },
+    {
+      "code": "24.31",
+      "label": "Étirage à froid de barres"
+    },
+    {
+      "code": "24.32",
+      "label": "Laminage à froid de feuillards"
+    },
+    {
+      "code": "24.33",
+      "label": "Profilage à froid par formage ou pliage"
+    },
+    {
+      "code": "24.34",
+      "label": "Tréfilage à froid"
+    },
+    {
+      "code": "24.41",
+      "label": "Production de métaux précieux"
+    },
+    {
+      "code": "24.42",
+      "label": "Métallurgie de l’aluminium"
+    },
+    {
+      "code": "24.43",
+      "label": "Métallurgie du plomb, du zinc ou de l’étain"
+    },
+    {
+      "code": "24.44",
+      "label": "Métallurgie du cuivre"
+    },
+    {
+      "code": "24.45",
+      "label": "Métallurgie des autres métaux non ferreux"
+    },
+    {
+      "code": "24.46",
+      "label": "Élaboration et transformation de matières nucléaires"
+    },
+    {
+      "code": "24.51",
+      "label": "Fonderie de fonte"
+    },
+    {
+      "code": "24.52",
+      "label": "Fonderie d’acier"
+    },
+    {
+      "code": "24.53",
+      "label": "Fonderie de métaux légers"
+    },
+    {
+      "code": "24.54",
+      "label": "Fonderie d’autres métaux non ferreux"
+    },
+    {
+      "code": "25.11",
+      "label": "Fabrication de structures métalliques et de parties de structures"
+    },
+    {
+      "code": "25.12",
+      "label": "Fabrication de portes et fenêtres en métal"
+    },
+    {
+      "code": "25.21",
+      "label": "Fabrication de radiateurs et de chaudières pour le chauffage central"
+    },
+    {
+      "code": "25.22",
+      "label": "Fabrication d’autres réservoirs, citernes et conteneurs métalliques"
+    },
+    {
+      "code": "25.30",
+      "label": "Fabrication d’armes et de munitions"
+    },
+    {
+      "code": "25.40",
+      "label": "Forgeage et façonnage de métal ; métallurgie des poudres"
+    },
+    {
+      "code": "25.51",
+      "label": "Revêtement des métaux"
+    },
+    {
+      "code": "25.52",
+      "label": "Traitement thermique des métaux"
+    },
+    {
+      "code": "25.53",
+      "label": "Usinage des métaux"
+    },
+    {
+      "code": "25.61",
+      "label": "Fabrication de coutellerie"
+    },
+    {
+      "code": "25.62",
+      "label": "Fabrication de serrures et de ferrures"
+    },
+    {
+      "code": "25.63",
+      "label": "Fabrication d’outillage"
+    },
+    {
+      "code": "25.91",
+      "label": "Fabrication de fûts et emballages métalliques similaires"
+    },
+    {
+      "code": "25.92",
+      "label": "Fabrication d’emballages métalliques légers"
+    },
+    {
+      "code": "25.93",
+      "label": "Fabrication d’articles en fils métalliques, de chaînes et de ressorts"
+    },
+    {
+      "code": "25.94",
+      "label": "Fabrication de vis et de boulons"
+    },
+    {
+      "code": "25.99",
+      "label": "Fabrication d’autres produits métalliques n.c.a."
+    },
+    {
+      "code": "26.11",
+      "label": "Fabrication de composants électroniques"
+    },
+    {
+      "code": "26.12",
+      "label": "Fabrication de cartes électroniques assemblées"
+    },
+    {
+      "code": "26.20",
+      "label": "Fabrication d’ordinateurs et d’équipements périphériques"
+    },
+    {
+      "code": "26.30",
+      "label": "Fabrication d’équipements de communication"
+    },
+    {
+      "code": "26.40",
+      "label": "Fabrication de produits électroniques grand public"
+    },
+    {
+      "code": "26.51",
+      "label": "Fabrication d’instruments et d’appareils de mesure, d’essai et de navigation"
+    },
+    {
+      "code": "26.52",
+      "label": "Horlogerie"
+    },
+    {
+      "code": "26.60",
+      "label": "Fabrication d’équipements d’irradiation médicale, d’équipements électromédicaux et électrothérapeutiques"
+    },
+    {
+      "code": "26.70",
+      "label": "Fabrication de matériels optique et photographique et de supports magnétiques et optiques"
+    },
+    {
+      "code": "27.11",
+      "label": "Fabrication de moteurs, génératrices et transformateurs électriques"
+    },
+    {
+      "code": "27.12",
+      "label": "Fabrication de matériel de distribution et de commande électrique"
+    },
+    {
+      "code": "27.20",
+      "label": "Fabrication de piles et d’accumulateurs électriques"
+    },
+    {
+      "code": "27.31",
+      "label": "Fabrication de câbles de fibres optiques"
+    },
+    {
+      "code": "27.32",
+      "label": "Fabrication d’autres fils et câbles électroniques ou électriques"
+    },
+    {
+      "code": "27.33",
+      "label": "Fabrication de matériel d’installation électrique"
+    },
+    {
+      "code": "27.40",
+      "label": "Fabrication d’appareils d’éclairage"
+    },
+    {
+      "code": "27.51",
+      "label": "Fabrication d’appareils électroménagers"
+    },
+    {
+      "code": "27.52",
+      "label": "Fabrication d’appareils ménagers non électriques"
+    },
+    {
+      "code": "27.90",
+      "label": "Fabrication d’autres matériels électriques"
+    },
+    {
+      "code": "28.11",
+      "label": "Fabrication de moteurs et turbines, à l’exception des moteurs d’avions et de véhicules"
+    },
+    {
+      "code": "28.12",
+      "label": "Fabrication d’équipements de transmission de puissance hydrauliques et pneumatiques"
+    },
+    {
+      "code": "28.13",
+      "label": "Fabrication d’autres pompes et compresseurs"
+    },
+    {
+      "code": "28.14",
+      "label": "Fabrication d’autres articles de robinetterie"
+    },
+    {
+      "code": "28.15",
+      "label": "Fabrication de roulements et de transmissions mécaniques"
+    },
+    {
+      "code": "28.21",
+      "label": "Fabrication de fours et brûleurs et d’équipements fixes de chauffage domestique"
+    },
+    {
+      "code": "28.22",
+      "label": "Fabrication de matériel de levage et de manutention"
+    },
+    {
+      "code": "28.23",
+      "label": "Fabrication de machines et d’équipements de bureau (à l’exception des ordinateurs et équipements périphériques)"
+    },
+    {
+      "code": "28.24",
+      "label": "Fabrication d’outillage portatif à moteur incorporé"
+    },
+    {
+      "code": "28.25",
+      "label": "Fabrication d’équipements aérauliques et frigorifiques industriels"
+    },
+    {
+      "code": "28.29",
+      "label": "Fabrication de machines diverses d’usage général"
+    },
+    {
+      "code": "28.30",
+      "label": "Fabrication de machines agricoles et forestières"
+    },
+    {
+      "code": "28.41",
+      "label": "Fabrication de machines-outils pour le formage et le travail des métaux"
+    },
+    {
+      "code": "28.42",
+      "label": "Fabrication d’autres machines-outils"
+    },
+    {
+      "code": "28.91",
+      "label": "Fabrication de machines pour la métallurgie"
+    },
+    {
+      "code": "28.92",
+      "label": "Fabrication de machines pour l’extraction ou la construction"
+    },
+    {
+      "code": "28.93",
+      "label": "Fabrication de machines pour l’industrie agro-alimentaire"
+    },
+    {
+      "code": "28.94",
+      "label": "Fabrication de machines pour les industries textiles et du cuir"
+    },
+    {
+      "code": "28.95",
+      "label": "Fabrication de machines pour les industries du papier et du carton"
+    },
+    {
+      "code": "28.96",
+      "label": "Fabrication de machines pour le travail du caoutchouc ou des plastiques"
+    },
+    {
+      "code": "28.97",
+      "label": "Fabrication de machines de fabrication additive"
+    },
+    {
+      "code": "28.99",
+      "label": "Fabrication d’autres machines d’usage spécifique n.c.a."
+    },
+    {
+      "code": "29.10",
+      "label": "Construction de véhicules automobiles"
+    },
+    {
+      "code": "29.20",
+      "label": "Fabrication de carrosseries de véhicules automobiles ; fabrication de remorques et de semi-remorques"
+    },
+    {
+      "code": "29.31",
+      "label": "Fabrication d’équipements électriques et électroniques automobiles"
+    },
+    {
+      "code": "29.32",
+      "label": "Fabrication d’autres équipements automobiles"
+    },
+    {
+      "code": "30.11",
+      "label": "Construction de navires et de structures flottantes civiles"
+    },
+    {
+      "code": "30.12",
+      "label": "Construction de bateaux de plaisance"
+    },
+    {
+      "code": "30.13",
+      "label": "Construction de bateaux et navires militaires"
+    },
+    {
+      "code": "30.20",
+      "label": "Construction de locomotives et d’autre matériel ferroviaire roulant"
+    },
+    {
+      "code": "30.31",
+      "label": "Construction aéronautique et spatiale civile"
+    },
+    {
+      "code": "30.32",
+      "label": "Construction aéronautique et spatiale militaire"
+    },
+    {
+      "code": "30.40",
+      "label": "Construction de véhicules militaires de combat"
+    },
+    {
+      "code": "30.91",
+      "label": "Fabrication de motocycles"
+    },
+    {
+      "code": "30.92",
+      "label": "Fabrication de bicyclettes et de véhicules pour invalides"
+    },
+    {
+      "code": "30.99",
+      "label": "Fabrication d’autres équipements de transport n.c.a."
+    },
+    {
+      "code": "31.00",
+      "label": "Fabrication de meubles"
+    },
+    {
+      "code": "32.11",
+      "label": "Frappe de monnaie"
+    },
+    {
+      "code": "32.12",
+      "label": "Fabrication d’articles de joaillerie et bijouterie"
+    },
+    {
+      "code": "32.13",
+      "label": "Fabrication d’articles de bijouterie fantaisie et articles similaires"
+    },
+    {
+      "code": "32.20",
+      "label": "Fabrication d’instruments de musique"
+    },
+    {
+      "code": "32.30",
+      "label": "Fabrication d’articles de sport"
+    },
+    {
+      "code": "32.40",
+      "label": "Fabrication de jeux et jouets"
+    },
+    {
+      "code": "32.50",
+      "label": "Fabrication d’instruments et de fournitures à usage médical et dentaire"
+    },
+    {
+      "code": "32.91",
+      "label": "Fabrication d’articles de brosserie"
+    },
+    {
+      "code": "32.99",
+      "label": "Autres activités manufacturières n.c.a."
+    },
+    {
+      "code": "33.11",
+      "label": "Réparation et entretien d’ouvrages en métaux"
+    },
+    {
+      "code": "33.12",
+      "label": "Réparation et entretien de machines"
+    },
+    {
+      "code": "33.13",
+      "label": "Réparation et entretien de matériels électroniques et optiques"
+    },
+    {
+      "code": "33.14",
+      "label": "Réparation et entretien d’équipements électriques"
+    },
+    {
+      "code": "33.15",
+      "label": "Réparation et entretien de bateaux et navires civils"
+    },
+    {
+      "code": "33.16",
+      "label": "Réparation et entretien d’aéronefs et d’engins spatiaux civils"
+    },
+    {
+      "code": "33.17",
+      "label": "Réparation et entretien d’autres équipements de transport civils"
+    },
+    {
+      "code": "33.18",
+      "label": "Réparation et entretien de véhicules de combat, de navires, de bateaux, d’aéronefs et d’engins spatiaux militaires"
+    },
+    {
+      "code": "33.19",
+      "label": "Réparation et entretien d’autres équipements"
+    },
+    {
+      "code": "33.20",
+      "label": "Installation de machines et d’équipements industriels"
+    },
+    {
+      "code": "35.11",
+      "label": "Production d’électricité à partir de sources non renouvelables"
+    },
+    {
+      "code": "35.12",
+      "label": "Production d’électricité à partir de sources renouvelables"
+    },
+    {
+      "code": "35.13",
+      "label": "Transport d’électricité"
+    },
+    {
+      "code": "35.14",
+      "label": "Distribution d’électricité"
+    },
+    {
+      "code": "35.15",
+      "label": "Commerce d’électricité"
+    },
+    {
+      "code": "35.16",
+      "label": "Stockage de l’électricité"
+    },
+    {
+      "code": "35.21",
+      "label": "Production de gaz"
+    },
+    {
+      "code": "35.22",
+      "label": "Distribution de combustibles gazeux par conduites"
+    },
+    {
+      "code": "35.23",
+      "label": "Commerce de combustibles gazeux par conduites"
+    },
+    {
+      "code": "35.24",
+      "label": "Stockage de gaz dans le cadre de services d’approvisionnement en réseau"
+    },
+    {
+      "code": "35.30",
+      "label": "Production et distribution de vapeur et d’air conditionné"
+    },
+    {
+      "code": "35.40",
+      "label": "Activités des courtiers et agents pour l’électricité et le gaz naturel"
+    },
+    {
+      "code": "36.00",
+      "label": "Captage, traitement et distribution d’eau"
+    },
+    {
+      "code": "37.00",
+      "label": "Collecte et traitement des eaux usées"
+    },
+    {
+      "code": "38.11",
+      "label": "Collecte des déchets non dangereux"
+    },
+    {
+      "code": "38.12",
+      "label": "Collecte des déchets dangereux"
+    },
+    {
+      "code": "38.21",
+      "label": "Récupération de matériaux"
+    },
+    {
+      "code": "38.22",
+      "label": "Valorisation énergétique"
+    },
+    {
+      "code": "38.23",
+      "label": "Autre valorisation de déchets"
+    },
+    {
+      "code": "38.31",
+      "label": "Incinération sans récupération d’énergie"
+    },
+    {
+      "code": "38.32",
+      "label": "Mise en décharge ou stockage permanent"
+    },
+    {
+      "code": "38.33",
+      "label": "Autre élimination de déchets"
+    },
+    {
+      "code": "39.00",
+      "label": "Activités d'assainissement et autres activités de service de gestion des déchets"
+    },
+    {
+      "code": "41.00",
+      "label": "Construction de bâtiments résidentiels et non résidentiels"
+    },
+    {
+      "code": "42.11",
+      "label": "Construction de routes et autoroutes"
+    },
+    {
+      "code": "42.12",
+      "label": "Construction de voies ferrées de surface et souterraines"
+    },
+    {
+      "code": "42.13",
+      "label": "Construction de ponts et tunnels"
+    },
+    {
+      "code": "42.21",
+      "label": "Construction de réseaux pour fluides"
+    },
+    {
+      "code": "42.22",
+      "label": "Construction de réseaux électriques et de télécommunications"
+    },
+    {
+      "code": "42.91",
+      "label": "Construction d’ouvrages maritimes et fluviaux"
+    },
+    {
+      "code": "42.99",
+      "label": "Construction d’autres ouvrages de génie civil n.c.a."
+    },
+    {
+      "code": "43.11",
+      "label": "Démolition"
+    },
+    {
+      "code": "43.12",
+      "label": "Travaux de préparation des sites"
+    },
+    {
+      "code": "43.13",
+      "label": "Forages et sondages"
+    },
+    {
+      "code": "43.21",
+      "label": "Installation électrique"
+    },
+    {
+      "code": "43.22",
+      "label": "Travaux de plomberie et installation de chauffage et de conditionnement d’air"
+    },
+    {
+      "code": "43.23",
+      "label": "Mise en place de l’isolation"
+    },
+    {
+      "code": "43.24",
+      "label": "Autres travaux d’installation"
+    },
+    {
+      "code": "43.31",
+      "label": "Travaux de plâtrerie"
+    },
+    {
+      "code": "43.32",
+      "label": "Travaux de menuiserie"
+    },
+    {
+      "code": "43.33",
+      "label": "Travaux de revêtement des sols et des murs"
+    },
+    {
+      "code": "43.34",
+      "label": "Travaux de peinture et vitrerie"
+    },
+    {
+      "code": "43.35",
+      "label": "Autres travaux de finition"
+    },
+    {
+      "code": "43.41",
+      "label": "Travaux de couverture"
+    },
+    {
+      "code": "43.42",
+      "label": "Autres travaux de construction spécialisés dans la construction de bâtiments"
+    },
+    {
+      "code": "43.50",
+      "label": "Travaux de construction spécialisés en génie civil"
+    },
+    {
+      "code": "43.60",
+      "label": "Activités de service d’intermédiation pour des travaux de construction spécialisés"
+    },
+    {
+      "code": "43.91",
+      "label": "Travaux de maçonnerie et de pose de briques"
+    },
+    {
+      "code": "43.99",
+      "label": "Autres travaux de construction spécialisés n.c.a."
+    },
+    {
+      "code": "46.11",
+      "label": "Activités d’intermédiaire du commerce de gros en matières premières agricoles, animaux vivants, matières premières textiles et produits semi-finis"
+    },
+    {
+      "code": "46.12",
+      "label": "Activités d’intermédiaire du commerce de gros en combustibles, minerais, métaux et produits chimiques"
+    },
+    {
+      "code": "46.13",
+      "label": "Activités d’intermédiaire du commerce de gros en bois et matériaux de construction"
+    },
+    {
+      "code": "46.14",
+      "label": "Activités d’intermédiaire du commerce de gros en machines, équipements industriels, navires et avions"
+    },
+    {
+      "code": "46.15",
+      "label": "Activités d’intermédiaire du commerce de gros en meubles, articles de ménage et quincaillerie"
+    },
+    {
+      "code": "46.16",
+      "label": "Activités d’intermédiaire du commerce de gros en textiles, habillement, fourrures, chaussures et articles en cuir"
+    },
+    {
+      "code": "46.17",
+      "label": "Activités d’intermédiaire du commerce de gros en denrées, boissons et tabac"
+    },
+    {
+      "code": "46.18",
+      "label": "Activités d’intermédiaire spécialisé dans le commerce de gros d’autres produits spécifiques"
+    },
+    {
+      "code": "46.19",
+      "label": "Activités d’intermédiaire non spécialisé du commerce de gros"
+    },
+    {
+      "code": "46.21",
+      "label": "Commerce de gros de céréales, de tabac non manufacturé, de semences et d’aliments pour animaux"
+    },
+    {
+      "code": "46.22",
+      "label": "Commerce de gros de fleurs et de plantes"
+    },
+    {
+      "code": "46.23",
+      "label": "Commerce de gros d’animaux vivants"
+    },
+    {
+      "code": "46.24",
+      "label": "Commerce de gros de cuirs et de peaux"
+    },
+    {
+      "code": "46.31",
+      "label": "Commerce de gros de fruits et légumes"
+    },
+    {
+      "code": "46.32",
+      "label": "Commerce de gros de viande, de produits à base de viande, de poisson et de produits à base de poisson"
+    },
+    {
+      "code": "46.33",
+      "label": "Commerce de gros de produits laitiers, œufs, huiles et matières grasses comestibles"
+    },
+    {
+      "code": "46.34",
+      "label": "Commerce de gros de boissons"
+    },
+    {
+      "code": "46.35",
+      "label": "Commerce de gros de produits à base de tabac"
+    },
+    {
+      "code": "46.36",
+      "label": "Commerce de gros de sucre, chocolat et confiserie"
+    },
+    {
+      "code": "46.37",
+      "label": "Commerce de gros de café, thé, cacao et épices"
+    },
+    {
+      "code": "46.38",
+      "label": "Commerce de gros d’autres denrées alimentaires"
+    },
+    {
+      "code": "46.39",
+      "label": "Commerce de gros non spécialisé de denrées, boissons et tabac"
+    },
+    {
+      "code": "46.41",
+      "label": "Commerce de gros de textiles"
+    },
+    {
+      "code": "46.42",
+      "label": "Commerce de gros d’habillement et de chaussures"
+    },
+    {
+      "code": "46.43",
+      "label": "Commerce de gros d’appareils électroménagers"
+    },
+    {
+      "code": "46.44",
+      "label": "Commerce de gros de vaisselle, verrerie et produits d’entretien"
+    },
+    {
+      "code": "46.45",
+      "label": "Commerce de gros de parfumerie et de produits de beauté"
+    },
+    {
+      "code": "46.46",
+      "label": "Commerce de gros de produits pharmaceutiques et médicaux"
+    },
+    {
+      "code": "46.47",
+      "label": "Commerce de gros de meubles à usage domestique, de bureau et de magasin, de tapis et d’appareils d’éclairage"
+    },
+    {
+      "code": "46.48",
+      "label": "Commerce de gros d’articles d’horlogerie et de bijouterie"
+    },
+    {
+      "code": "46.49",
+      "label": "Commerce de gros d’autres biens domestiques"
+    },
+    {
+      "code": "46.50",
+      "label": "Commerce de gros d’équipements de l’information et de la communication"
+    },
+    {
+      "code": "46.61",
+      "label": "Commerce de gros de matériel agricole"
+    },
+    {
+      "code": "46.62",
+      "label": "Commerce de gros de machines-outils"
+    },
+    {
+      "code": "46.63",
+      "label": "Commerce de gros de machines pour l’extraction, la construction et le génie civil"
+    },
+    {
+      "code": "46.64",
+      "label": "Commerce de gros d’autres machines et équipements"
+    },
+    {
+      "code": "46.71",
+      "label": "Commerce de gros de véhicules automobiles"
+    },
+    {
+      "code": "46.72",
+      "label": "Commerce de gros de pièces et accessoires de véhicules automobiles"
+    },
+    {
+      "code": "46.73",
+      "label": "Commerce de gros de motocycles et de pièces et accessoires pour motocycles"
+    },
+    {
+      "code": "46.81",
+      "label": "Commerce de gros de combustibles solides, liquides et gazeux et de produits annexes"
+    },
+    {
+      "code": "46.82",
+      "label": "Commerce de gros de minerais et de métaux"
+    },
+    {
+      "code": "46.83",
+      "label": "Commerce de gros de bois, de matériaux de construction et d’appareils sanitaires"
+    },
+    {
+      "code": "46.84",
+      "label": "Commerce de gros de quincaillerie et fournitures pour plomberie et chauffage"
+    },
+    {
+      "code": "46.85",
+      "label": "Commerce de gros de produits chimiques"
+    },
+    {
+      "code": "46.86",
+      "label": "Commerce de gros d’autres produits intermédiaires"
+    },
+    {
+      "code": "46.87",
+      "label": "Commerce de gros de déchets et débris"
+    },
+    {
+      "code": "46.89",
+      "label": "Autre commerce de gros spécialisé n.c.a."
+    },
+    {
+      "code": "46.90",
+      "label": "Commerce de gros non spécialisé"
+    },
+    {
+      "code": "47.11",
+      "label": "Commerce de détail non spécialisé à prédominance alimentaire"
+    },
+    {
+      "code": "47.12",
+      "label": "Autre commerce de détail non spécialisé"
+    },
+    {
+      "code": "47.21",
+      "label": "Commerce de détail de fruits et légumes"
+    },
+    {
+      "code": "47.22",
+      "label": "Commerce de détail de viande et de produits à base de viande"
+    },
+    {
+      "code": "47.23",
+      "label": "Commerce de détail de poisson, de crustacés et de mollusques"
+    },
+    {
+      "code": "47.24",
+      "label": "Commerce de détail de pain, de pâtisserie et de confiserie"
+    },
+    {
+      "code": "47.25",
+      "label": "Commerce de détail de boissons"
+    },
+    {
+      "code": "47.26",
+      "label": "Commerce de détail de produits à base de tabac"
+    },
+    {
+      "code": "47.27",
+      "label": "Commerce de détail d’autres produits alimentaires"
+    },
+    {
+      "code": "47.30",
+      "label": "Commerce de détail de carburants"
+    },
+    {
+      "code": "47.40",
+      "label": "Commerce de détail d’équipements de l’information et de la communication"
+    },
+    {
+      "code": "47.51",
+      "label": "Commerce de détail de textiles"
+    },
+    {
+      "code": "47.52",
+      "label": "Commerce de détail de quincaillerie, de matériaux de construction et de bricolage, de peinture et de verre"
+    },
+    {
+      "code": "47.53",
+      "label": "Commerce de détail de tapis, moquettes et revêtements de murs et de sols"
+    },
+    {
+      "code": "47.54",
+      "label": "Commerce de détail d’appareils électroménagers"
+    },
+    {
+      "code": "47.55",
+      "label": "Commerce de détail de meubles, d’appareils d’éclairage, de vaisselle et d’autres biens domestiques"
+    },
+    {
+      "code": "47.61",
+      "label": "Commerce de détail de livres"
+    },
+    {
+      "code": "47.62",
+      "label": "Commerce de détail de journaux et autres publications périodiques et de papeterie"
+    },
+    {
+      "code": "47.63",
+      "label": "Commerce de détail d’articles de sport"
+    },
+    {
+      "code": "47.64",
+      "label": "Commerce de détail de jeux et jouets"
+    },
+    {
+      "code": "47.69",
+      "label": "Commerce de détail de biens culturels et de loisirs n.c.a."
+    },
+    {
+      "code": "47.71",
+      "label": "Commerce de détail d’habillement"
+    },
+    {
+      "code": "47.72",
+      "label": "Commerce de détail de chaussures et d’articles en cuir"
+    },
+    {
+      "code": "47.73",
+      "label": "Commerce de détail de produits pharmaceutiques"
+    },
+    {
+      "code": "47.74",
+      "label": "Commerce de détail d’articles médicaux et orthopédiques"
+    },
+    {
+      "code": "47.75",
+      "label": "Commerce de détail de parfumerie et de produits de beauté"
+    },
+    {
+      "code": "47.76",
+      "label": "Commerce de détail de fleurs, plantes, engrais, animaux de compagnie et aliments pour ces animaux"
+    },
+    {
+      "code": "47.77",
+      "label": "Commerce de détail d’articles d’horlogerie et de bijouterie"
+    },
+    {
+      "code": "47.78",
+      "label": "Commerce de détail d’autres biens neufs"
+    },
+    {
+      "code": "47.79",
+      "label": "Commerce de détail de biens d’occasion"
+    },
+    {
+      "code": "47.81",
+      "label": "Commerce de détail de véhicules automobiles"
+    },
+    {
+      "code": "47.82",
+      "label": "Commerce de détail de pièces et accessoires de véhicules automobiles"
+    },
+    {
+      "code": "47.83",
+      "label": "Commerce de détail de motocycles et de pièces et accessoires de motocycles"
+    },
+    {
+      "code": "47.91",
+      "label": "Activités de service d’intermédiation pour le commerce de détail non spécialisé"
+    },
+    {
+      "code": "47.92",
+      "label": "Activités de service d’intermédiation pour le commerce de détail spécialisé"
+    },
+    {
+      "code": "49.11",
+      "label": "Transport ferroviaire lourd de voyageurs"
+    },
+    {
+      "code": "49.12",
+      "label": "Autre transport ferroviaire de voyageurs"
+    },
+    {
+      "code": "49.20",
+      "label": "Transport ferroviaire de fret"
+    },
+    {
+      "code": "49.31",
+      "label": "Transport régulier de voyageurs par route"
+    },
+    {
+      "code": "49.32",
+      "label": "Transport non régulier de voyageurs par route"
+    },
+    {
+      "code": "49.33",
+      "label": "Transport de voyageurs sur demande par véhicule avec chauffeur"
+    },
+    {
+      "code": "49.34",
+      "label": "Transport de voyageurs par téléphériques et remontées mécaniques"
+    },
+    {
+      "code": "49.39",
+      "label": "Autre transport terrestre de voyageurs n.c.a."
+    },
+    {
+      "code": "49.41",
+      "label": "Transport routier de fret"
+    },
+    {
+      "code": "49.42",
+      "label": "Services de déménagement"
+    },
+    {
+      "code": "49.50",
+      "label": "Transport par conduites"
+    },
+    {
+      "code": "50.10",
+      "label": "Transports maritimes et côtiers de passagers"
+    },
+    {
+      "code": "50.20",
+      "label": "Transports maritimes et côtiers de fret"
+    },
+    {
+      "code": "50.30",
+      "label": "Transports fluviaux de passagers"
+    },
+    {
+      "code": "50.40",
+      "label": "Transports fluviaux de fret"
+    },
+    {
+      "code": "51.10",
+      "label": "Transports aériens de passagers"
+    },
+    {
+      "code": "51.21",
+      "label": "Transports aériens de fret"
+    },
+    {
+      "code": "51.22",
+      "label": "Transports spatiaux"
+    },
+    {
+      "code": "52.10",
+      "label": "Entreposage et stockage"
+    },
+    {
+      "code": "52.21",
+      "label": "Services auxiliaires des transports terrestres"
+    },
+    {
+      "code": "52.22",
+      "label": "Services auxiliaires des transports par eau"
+    },
+    {
+      "code": "52.23",
+      "label": "Services auxiliaires des transports aériens"
+    },
+    {
+      "code": "52.24",
+      "label": "Manutention du fret"
+    },
+    {
+      "code": "52.25",
+      "label": "Activités de service logistique"
+    },
+    {
+      "code": "52.26",
+      "label": "Autres activités de soutien pour les transports"
+    },
+    {
+      "code": "52.31",
+      "label": "Activités de service d’intermédiation pour le transport de fret"
+    },
+    {
+      "code": "52.32",
+      "label": "Activités de service d’intermédiation pour le transport de passagers"
+    },
+    {
+      "code": "53.10",
+      "label": "Activités de poste dans le cadre d’une obligation de service universel"
+    },
+    {
+      "code": "53.20",
+      "label": "Autres activités de poste et de courrier"
+    },
+    {
+      "code": "53.30",
+      "label": "Activités de service d’intermédiation pour des activités de poste et de courrier"
+    },
+    {
+      "code": "55.10",
+      "label": "Hôtels et hébergement similaire"
+    },
+    {
+      "code": "55.20",
+      "label": "Hébergement touristique et autre hébergement de courte durée"
+    },
+    {
+      "code": "55.30",
+      "label": "Terrains de camping et parcs pour caravanes ou véhicules de loisirs"
+    },
+    {
+      "code": "55.40",
+      "label": "Activités de service d’intermédiation pour l’hébergement"
+    },
+    {
+      "code": "55.90",
+      "label": "Autres hébergements"
+    },
+    {
+      "code": "56.11",
+      "label": "Activités de restaurant"
+    },
+    {
+      "code": "56.12",
+      "label": "Activités de service de restauration mobile"
+    },
+    {
+      "code": "56.21",
+      "label": "Activités de restauration pour des événements"
+    },
+    {
+      "code": "56.22",
+      "label": "Activités de service contractuel de restauration et autres activités de service de restauration"
+    },
+    {
+      "code": "56.30",
+      "label": "Activités de débit de boissons"
+    },
+    {
+      "code": "56.40",
+      "label": "Activités de service d’intermédiation pour des activités de service de restauration"
+    },
+    {
+      "code": "58.11",
+      "label": "Édition de livres"
+    },
+    {
+      "code": "58.12",
+      "label": "Édition de journaux"
+    },
+    {
+      "code": "58.13",
+      "label": "Édition de revues et de périodiques"
+    },
+    {
+      "code": "58.19",
+      "label": "Autres activités d’édition, à l’exception de l’édition de logiciels"
+    },
+    {
+      "code": "58.21",
+      "label": "Édition de jeux vidéo"
+    },
+    {
+      "code": "58.29",
+      "label": "Édition d’autres logiciels"
+    },
+    {
+      "code": "59.11",
+      "label": "Production de films cinématographiques, de vidéos et de programmes de télévision"
+    },
+    {
+      "code": "59.12",
+      "label": "Post-production de films cinématographiques, de vidéos et de programmes de télévision"
+    },
+    {
+      "code": "59.13",
+      "label": "Distribution de films cinématographiques et de vidéos"
+    },
+    {
+      "code": "59.14",
+      "label": "Projection de films cinématographiques"
+    },
+    {
+      "code": "59.20",
+      "label": "Enregistrement sonore et édition musicale"
+    },
+    {
+      "code": "60.10",
+      "label": "Radiodiffusion et activités de distribution de contenu audio"
+    },
+    {
+      "code": "60.20",
+      "label": "Programmation et diffusion télévisuelle et activités de distribution de contenu vidéo"
+    },
+    {
+      "code": "60.31",
+      "label": "Activités d’agence de presse"
+    },
+    {
+      "code": "60.39",
+      "label": "Autres activités de distribution de contenu"
+    },
+    {
+      "code": "61.10",
+      "label": "Activités de télécommunications filaires, sans fil et satellitaires"
+    },
+    {
+      "code": "61.20",
+      "label": "Activités de revente de télécommunications et activités de service d’intermédiation pour les télécommunications"
+    },
+    {
+      "code": "61.90",
+      "label": "Autres activités de télécommunications"
+    },
+    {
+      "code": "62.10",
+      "label": "Activités de programmation informatique"
+    },
+    {
+      "code": "62.20",
+      "label": "Activités de conseil en informatique et de gestion d’installations informatiques"
+    },
+    {
+      "code": "62.90",
+      "label": "Autres activités de service informatique"
+    },
+    {
+      "code": "63.10",
+      "label": "Infrastructure informatique, traitement de données, hébergement et activités connexes"
+    },
+    {
+      "code": "63.91",
+      "label": "Activités de portail de recherche sur le web"
+    },
+    {
+      "code": "63.92",
+      "label": "Autres activités de service d'information"
+    },
+    {
+      "code": "64.11",
+      "label": "Activités de banque centrale"
+    },
+    {
+      "code": "64.19",
+      "label": "Autre intermédiation monétaire"
+    },
+    {
+      "code": "64.21",
+      "label": "Activités de société holding"
+    },
+    {
+      "code": "64.22",
+      "label": "Activités de conduit de financement"
+    },
+    {
+      "code": "64.31",
+      "label": "Activités de fonds d’investissement sur le marché monétaire ou non monétaire"
+    },
+    {
+      "code": "64.32",
+      "label": "Activités de fiducie, comptes de patrimoine et d’agence"
+    },
+    {
+      "code": "64.91",
+      "label": "Crédit-bail"
+    },
+    {
+      "code": "64.92",
+      "label": "Autre distribution de crédit"
+    },
+    {
+      "code": "64.99",
+      "label": "Autres activités des services financiers, hors assurance et fonds de pension, n.c.a."
+    },
+    {
+      "code": "65.11",
+      "label": "Assurance vie"
+    },
+    {
+      "code": "65.12",
+      "label": "Assurances non-vie"
+    },
+    {
+      "code": "65.20",
+      "label": "Réassurance"
+    },
+    {
+      "code": "65.30",
+      "label": "Fonds de pension"
+    },
+    {
+      "code": "66.11",
+      "label": "Administration de marchés financiers"
+    },
+    {
+      "code": "66.12",
+      "label": "Courtage de valeurs mobilières et de matières premières"
+    },
+    {
+      "code": "66.19",
+      "label": "Autres activités auxiliaires de services financiers, hors assurance et fonds de pension"
+    },
+    {
+      "code": "66.21",
+      "label": "Évaluation des risques et dommages"
+    },
+    {
+      "code": "66.22",
+      "label": "Activités des agents et courtiers d’assurances"
+    },
+    {
+      "code": "66.29",
+      "label": "Activités auxiliaires d’assurance et de fonds de pension n.c.a."
+    },
+    {
+      "code": "66.30",
+      "label": "Activités de gestion de fonds"
+    },
+    {
+      "code": "68.11",
+      "label": "Achat et vente de biens propres"
+    },
+    {
+      "code": "68.12",
+      "label": "Promotion immobilière"
+    },
+    {
+      "code": "68.20",
+      "label": "Location et exploitation de biens immobiliers propres ou loués"
+    },
+    {
+      "code": "68.31",
+      "label": "Activités de service d’intermédiation pour les activités immobilières"
+    },
+    {
+      "code": "68.32",
+      "label": "Autres activités immobilières pour compte de tiers"
+    },
+    {
+      "code": "69.10",
+      "label": "Activités juridiques"
+    },
+    {
+      "code": "69.20",
+      "label": "Activités de comptabilité, de tenue de comptes et d’audit ; conseil fiscal"
+    },
+    {
+      "code": "70.10",
+      "label": "Activités des sièges sociaux"
+    },
+    {
+      "code": "70.20",
+      "label": "Activités de conseil pour les affaires et autre conseil de gestion"
+    },
+    {
+      "code": "71.11",
+      "label": "Activités d’architecture"
+    },
+    {
+      "code": "71.12",
+      "label": "Activités d’ingénierie et de conseil technique connexe"
+    },
+    {
+      "code": "71.20",
+      "label": "Activités de contrôle et analyses techniques"
+    },
+    {
+      "code": "72.10",
+      "label": "Recherche et développement en sciences physiques et naturelles"
+    },
+    {
+      "code": "72.20",
+      "label": "Recherche et développement en sciences humaines et sociales"
+    },
+    {
+      "code": "73.11",
+      "label": "Activités d’agence de publicité"
+    },
+    {
+      "code": "73.12",
+      "label": "Régie publicitaire de médias"
+    },
+    {
+      "code": "73.20",
+      "label": "Études de marché et sondages"
+    },
+    {
+      "code": "73.30",
+      "label": "Activités de relations publiques et de communication"
+    },
+    {
+      "code": "74.11",
+      "label": "Activités de design pour la création de mode ou les produits industriels"
+    },
+    {
+      "code": "74.12",
+      "label": "Activités de design graphique et de communication visuelle"
+    },
+    {
+      "code": "74.13",
+      "label": "Activités de design d’intérieur"
+    },
+    {
+      "code": "74.14",
+      "label": "Autres activités spécialisées de design"
+    },
+    {
+      "code": "74.20",
+      "label": "Activités photographiques"
+    },
+    {
+      "code": "74.30",
+      "label": "Activités de traduction et d’interprétation"
+    },
+    {
+      "code": "74.91",
+      "label": "Activités de courtier en brevets et de service de marketing"
+    },
+    {
+      "code": "74.99",
+      "label": "Toutes les autres activités spécialisées, scientifiques et techniques n.c.a."
+    },
+    {
+      "code": "75.00",
+      "label": "Activités vétérinaires"
+    },
+    {
+      "code": "77.11",
+      "label": "Location et location-bail de voitures et véhicules automobiles légers"
+    },
+    {
+      "code": "77.12",
+      "label": "Location et location-bail de camions"
+    },
+    {
+      "code": "77.21",
+      "label": "Location et location-bail d’articles de loisirs et de sport"
+    },
+    {
+      "code": "77.22",
+      "label": "Location et location-bail d’autres biens personnels et domestiques"
+    },
+    {
+      "code": "77.31",
+      "label": "Location et location-bail de matériel agricole"
+    },
+    {
+      "code": "77.32",
+      "label": "Location et location-bail de machines et équipements pour la construction et le génie civil"
+    },
+    {
+      "code": "77.33",
+      "label": "Location et location-bail de machines et équipements de bureau et d’ordinateurs"
+    },
+    {
+      "code": "77.34",
+      "label": "Location et location-bail de matériels de transport par eau"
+    },
+    {
+      "code": "77.35",
+      "label": "Location et location-bail de matériels de transport aérien"
+    },
+    {
+      "code": "77.39",
+      "label": "Location et location-bail d’autres machines, équipements et biens n.c.a."
+    },
+    {
+      "code": "77.40",
+      "label": "Location-bail de propriété intellectuelle et de produits similaires, à l’exception des œuvres soumises à copyright"
+    },
+    {
+      "code": "77.51",
+      "label": "Activités de service d’intermédiation pour la location et la location-bail de voitures, camping-cars et caravanes"
+    },
+    {
+      "code": "77.52",
+      "label": "Activités de service d’intermédiation pour la location et la location-bail d’autres biens corporels et d’immobilisations incorporelles non financières"
+    },
+    {
+      "code": "78.10",
+      "label": "Activités des agences de placement de main-d’œuvre"
+    },
+    {
+      "code": "78.20",
+      "label": "Activités d’agence de travail temporaire et autre mise à disposition de ressources humaines"
+    },
+    {
+      "code": "79.11",
+      "label": "Activités d’agence de voyage"
+    },
+    {
+      "code": "79.12",
+      "label": "Activités de voyagiste"
+    },
+    {
+      "code": "79.90",
+      "label": "Autres activités de service de réservation et activités connexes"
+    },
+    {
+      "code": "80.01",
+      "label": "Activité d’investigation et de sécurité privée"
+    },
+    {
+      "code": "80.09",
+      "label": "Activités de sécurité n.c.a."
+    },
+    {
+      "code": "81.10",
+      "label": "Activités de soutien combinées pour les installations"
+    },
+    {
+      "code": "81.21",
+      "label": "Nettoyage courant des bâtiments"
+    },
+    {
+      "code": "81.22",
+      "label": "Autres activités de nettoyage des bâtiments et nettoyage industriel"
+    },
+    {
+      "code": "81.23",
+      "label": "Autres activités de nettoyage"
+    },
+    {
+      "code": "81.30",
+      "label": "Activités de service d’aménagement paysager"
+    },
+    {
+      "code": "82.10",
+      "label": "Activités de service de bureau et de soutien administratif"
+    },
+    {
+      "code": "82.20",
+      "label": "Activités de centre d’appels"
+    },
+    {
+      "code": "82.30",
+      "label": "Organisation de salons professionnels et congrès"
+    },
+    {
+      "code": "82.40",
+      "label": "Activités de service d’intermédiation pour des services de soutien aux entreprises n.c.a."
+    },
+    {
+      "code": "82.91",
+      "label": "Activités d’agence de recouvrement et de bureau de crédit"
+    },
+    {
+      "code": "82.92",
+      "label": "Activités de conditionnement"
+    },
+    {
+      "code": "82.99",
+      "label": "Autres activités de service de soutien aux entreprises n.c.a."
+    },
+    {
+      "code": "84.11",
+      "label": "Activités d’administration publique générale"
+    },
+    {
+      "code": "84.12",
+      "label": "Réglementation des soins de santé, de l’enseignement, des services culturels et des autres services sociaux"
+    },
+    {
+      "code": "84.13",
+      "label": "Réglementation et contribution à l’amélioration de l’efficacité des activités économiques"
+    },
+    {
+      "code": "84.21",
+      "label": "Affaires étrangères"
+    },
+    {
+      "code": "84.22",
+      "label": "Défense"
+    },
+    {
+      "code": "84.23",
+      "label": "Justice"
+    },
+    {
+      "code": "84.24",
+      "label": "Activités d’ordre public et de sécurité civile"
+    },
+    {
+      "code": "84.25",
+      "label": "Activités de service d’incendie et de secours"
+    },
+    {
+      "code": "84.30",
+      "label": "Sécurité sociale obligatoire"
+    },
+    {
+      "code": "85.10",
+      "label": "Enseignement pré-primaire"
+    },
+    {
+      "code": "85.20",
+      "label": "Enseignement primaire"
+    },
+    {
+      "code": "85.31",
+      "label": "Enseignement secondaire général"
+    },
+    {
+      "code": "85.32",
+      "label": "Enseignement secondaire professionnel"
+    },
+    {
+      "code": "85.33",
+      "label": "Enseignement post-secondaire non supérieur"
+    },
+    {
+      "code": "85.40",
+      "label": "Enseignement supérieur"
+    },
+    {
+      "code": "85.51",
+      "label": "Enseignement de disciplines sportives et d’activités de loisirs"
+    },
+    {
+      "code": "85.52",
+      "label": "Enseignement culturel"
+    },
+    {
+      "code": "85.53",
+      "label": "Enseignement de la conduite"
+    },
+    {
+      "code": "85.59",
+      "label": "Autre enseignement n.c.a."
+    },
+    {
+      "code": "85.61",
+      "label": "Activités de service d’intermédiation dans le domaine de l’appui scolaire et du tutorat"
+    },
+    {
+      "code": "85.69",
+      "label": "Activités de soutien à l’enseignement n.c.a."
+    },
+    {
+      "code": "86.10",
+      "label": "Activités hospitalières"
+    },
+    {
+      "code": "86.21",
+      "label": "Activités de médecine générale"
+    },
+    {
+      "code": "86.22",
+      "label": "Activités de médecine spécialisée"
+    },
+    {
+      "code": "86.23",
+      "label": "Activités de soins dentaires"
+    },
+    {
+      "code": "86.91",
+      "label": "Activités d’imagerie médicale et de laboratoire d’analyse médicale"
+    },
+    {
+      "code": "86.92",
+      "label": "Transport de patients par ambulance"
+    },
+    {
+      "code": "86.93",
+      "label": "Activités des psychologues et psychothérapeutes, à l’exception des médecins"
+    },
+    {
+      "code": "86.94",
+      "label": "Activités de soins infirmiers et de maïeutique"
+    },
+    {
+      "code": "86.95",
+      "label": "Activités de physiothérapie"
+    },
+    {
+      "code": "86.96",
+      "label": "Activités de médecine traditionnelle, complémentaire et alternative"
+    },
+    {
+      "code": "86.97",
+      "label": "Activités de service d’intermédiation pour les services médicaux, dentaires et autres services pour la santé humaine"
+    },
+    {
+      "code": "86.99",
+      "label": "Autres activités pour la santé humaine n.c.a."
+    },
+    {
+      "code": "87.10",
+      "label": "Activités d’hébergement médicalisé"
+    },
+    {
+      "code": "87.20",
+      "label": "Activités d’hébergement social pour personnes souffrant de maladie mentale ou de toxicomanie"
+    },
+    {
+      "code": "87.30",
+      "label": "Activités d’hébergement social pour personnes âgées ou en situation de handicap physique"
+    },
+    {
+      "code": "87.91",
+      "label": "Activités de service d’intermédiation pour des activités de soins en établissement résidentiel"
+    },
+    {
+      "code": "87.99",
+      "label": "Autres activités d’hébergement social n.c.a."
+    },
+    {
+      "code": "88.10",
+      "label": "Activités d’action sociale sans hébergement pour personnes âgées ou en situation de handicap"
+    },
+    {
+      "code": "88.91",
+      "label": "Activités de garde d’enfants"
+    },
+    {
+      "code": "88.99",
+      "label": "Autres activités d’action sociale sans hébergement n.c.a."
+    },
+    {
+      "code": "90.11",
+      "label": "Activités de création littéraire et de composition musicale"
+    },
+    {
+      "code": "90.12",
+      "label": "Activités de création en arts visuels"
+    },
+    {
+      "code": "90.13",
+      "label": "Autres activités de création artistique"
+    },
+    {
+      "code": "90.20",
+      "label": "Activités de spectacle"
+    },
+    {
+      "code": "90.31",
+      "label": "Gestion de lieux d’exposition artistique et de salles de spectacles"
+    },
+    {
+      "code": "90.39",
+      "label": "Autres activités de soutien à la création artistique et aux spectacles"
+    },
+    {
+      "code": "91.11",
+      "label": "Activités des bibliothèques"
+    },
+    {
+      "code": "91.12",
+      "label": "Activités des centres d’archives"
+    },
+    {
+      "code": "91.21",
+      "label": "Activités des musées et collections"
+    },
+    {
+      "code": "91.22",
+      "label": "Activité des sites et bâtiments historiques"
+    },
+    {
+      "code": "91.30",
+      "label": "Conservation, restauration et autres activités de soutien pour la préservation du patrimoine culturel"
+    },
+    {
+      "code": "91.41",
+      "label": "Activités de gestion de jardins botaniques et zoologiques"
+    },
+    {
+      "code": "91.42",
+      "label": "Activités de gestion de réserves naturelles"
+    },
+    {
+      "code": "92.00",
+      "label": "Activités de jeux d’argent et de paris"
+    },
+    {
+      "code": "93.11",
+      "label": "Gestion d’installations sportives"
+    },
+    {
+      "code": "93.12",
+      "label": "Activités de club de sports"
+    },
+    {
+      "code": "93.13",
+      "label": "Activités de centre de fitness"
+    },
+    {
+      "code": "93.19",
+      "label": "Autres activités sportives n.c.a."
+    },
+    {
+      "code": "93.21",
+      "label": "Activités de parcs d’attractions et parcs à thèmes"
+    },
+    {
+      "code": "93.29",
+      "label": "Activités récréatives et de loisirs n.c.a."
+    },
+    {
+      "code": "94.11",
+      "label": "Activités des organisations patronales et des chambres représentatives"
+    },
+    {
+      "code": "94.12",
+      "label": "Activités des organisations professionnelles"
+    },
+    {
+      "code": "94.20",
+      "label": "Activités des syndicats de salariés"
+    },
+    {
+      "code": "94.91",
+      "label": "Activités des organisations religieuses"
+    },
+    {
+      "code": "94.92",
+      "label": "Activités des organisations politiques"
+    },
+    {
+      "code": "94.99",
+      "label": "Activités des organisations associatives n.c.a."
+    },
+    {
+      "code": "95.10",
+      "label": "Réparation et entretien d’ordinateurs et d’équipements de communication"
+    },
+    {
+      "code": "95.21",
+      "label": "Réparation et entretien de produits électroniques grand public"
+    },
+    {
+      "code": "95.22",
+      "label": "Réparation et entretien d’appareils électroménagers et d’équipements pour la maison et le jardin"
+    },
+    {
+      "code": "95.23",
+      "label": "Réparation et entretien de chaussures et d’articles en cuir"
+    },
+    {
+      "code": "95.24",
+      "label": "Réparation et entretien de meubles et d’équipements du foyer"
+    },
+    {
+      "code": "95.25",
+      "label": "Réparation et entretien d’articles d’horlogerie et de bijouterie"
+    },
+    {
+      "code": "95.29",
+      "label": "Réparation et entretien d’autres biens personnels ou domestiques n.c.a."
+    },
+    {
+      "code": "95.31",
+      "label": "Réparation et entretien d’automobiles"
+    },
+    {
+      "code": "95.32",
+      "label": "Réparation et entretien de motocycles"
+    },
+    {
+      "code": "95.40",
+      "label": "Activités de service d’intermédiation pour la réparation et l’entretien d’ordinateurs, de biens personnels et domestiques et d’automobiles et motocycles"
+    },
+    {
+      "code": "96.10",
+      "label": "Blanchisserie-teinturerie"
+    },
+    {
+      "code": "96.21",
+      "label": "Coiffure et activités de barbier"
+    },
+    {
+      "code": "96.22",
+      "label": "Soins de beauté et autres activités de traitement esthétique"
+    },
+    {
+      "code": "96.23",
+      "label": "Activités de spa, de sauna et de bain de vapeur"
+    },
+    {
+      "code": "96.30",
+      "label": "Services funéraires et activités connexes"
+    },
+    {
+      "code": "96.40",
+      "label": "Activités de service d’intermédiation pour des services aux personnes"
+    },
+    {
+      "code": "96.91",
+      "label": "Activités d’offre de services domestiques aux personnes"
+    },
+    {
+      "code": "96.99",
+      "label": "Autres activités de service aux personnes n.c.a."
+    },
+    {
+      "code": "97.00",
+      "label": "Activités des ménages en tant qu’employeurs de personnel domestique"
+    },
+    {
+      "code": "98.10",
+      "label": "Activités indifférenciées des ménages en tant que producteurs de biens pour usage propre"
+    },
+    {
+      "code": "98.20",
+      "label": "Activités indifférenciées des ménages en tant que producteurs de services pour usage propre"
+    },
+    {
+      "code": "99.00",
+      "label": "Activités des organisations et organismes extraterritoriaux"
+    }
+  ],
+  "subclasses": [
+    {
+      "code": "01.11Y",
+      "label": "Culture de céréales, à l’exception du riz, de légumineuses et de graines oléagineuses"
+    },
+    {
+      "code": "01.12Y",
+      "label": "Culture du riz"
+    },
+    {
+      "code": "01.13Y",
+      "label": "Culture de légumes, de melons, de racines et de tubercules"
+    },
+    {
+      "code": "01.14Y",
+      "label": "Culture de la canne à sucre"
+    },
+    {
+      "code": "01.15Y",
+      "label": "Culture du tabac"
+    },
+    {
+      "code": "01.16Y",
+      "label": "Culture de plantes à fibres"
+    },
+    {
+      "code": "01.19Y",
+      "label": "Autres cultures non permanentes"
+    },
+    {
+      "code": "01.21Y",
+      "label": "Culture de la vigne"
+    },
+    {
+      "code": "01.22Y",
+      "label": "Culture de fruits tropicaux et subtropicaux"
+    },
+    {
+      "code": "01.23Y",
+      "label": "Culture d’agrumes"
+    },
+    {
+      "code": "01.24Y",
+      "label": "Culture de fruits à pépins et à noyau"
+    },
+    {
+      "code": "01.25Y",
+      "label": "Culture d’autres fruits d’arbres ou d’arbustes et de fruits à coque"
+    },
+    {
+      "code": "01.26Y",
+      "label": "Culture de fruits oléagineux"
+    },
+    {
+      "code": "01.27Y",
+      "label": "Culture de plantes à boissons"
+    },
+    {
+      "code": "01.28Y",
+      "label": "Culture de plantes à épices, aromatiques, médicinales et pharmaceutiques"
+    },
+    {
+      "code": "01.29Y",
+      "label": "Autres cultures permanentes"
+    },
+    {
+      "code": "01.30Y",
+      "label": "Reproduction de plantes"
+    },
+    {
+      "code": "01.41Y",
+      "label": "Élevage de vaches laitières"
+    },
+    {
+      "code": "01.42Y",
+      "label": "Élevage d’autres bovins et de buffles"
+    },
+    {
+      "code": "01.43Y",
+      "label": "Élevage de chevaux et d’autres équidés"
+    },
+    {
+      "code": "01.44Y",
+      "label": "Élevage de chameaux et d’autres camélidés"
+    },
+    {
+      "code": "01.45Y",
+      "label": "Élevage d’ovins et de caprins"
+    },
+    {
+      "code": "01.46Y",
+      "label": "Élevage de porcins"
+    },
+    {
+      "code": "01.47Y",
+      "label": "Élevage de volailles"
+    },
+    {
+      "code": "01.48G",
+      "label": "Apiculture"
+    },
+    {
+      "code": "01.48H",
+      "label": "Élevage d'autres animaux destinés à la consommation"
+    },
+    {
+      "code": "01.48J",
+      "label": "Élevage d'animaux de compagnie et d'autres animaux n.c.a."
+    },
+    {
+      "code": "01.50Y",
+      "label": "Culture et élevage associés"
+    },
+    {
+      "code": "01.61Y",
+      "label": "Activités de soutien aux cultures"
+    },
+    {
+      "code": "01.62Y",
+      "label": "Activités de soutien à la production animale"
+    },
+    {
+      "code": "01.63Y",
+      "label": "Traitement primaire des récoltes et traitement des semences"
+    },
+    {
+      "code": "01.70Y",
+      "label": "Chasse, piégeage et activités de service connexes"
+    },
+    {
+      "code": "02.10Y",
+      "label": "Sylviculture et autres activités forestières"
+    },
+    {
+      "code": "02.20Y",
+      "label": "Exploitation forestière"
+    },
+    {
+      "code": "02.30Y",
+      "label": "Récolte de produits forestiers non ligneux poussant à l’état sauvage"
+    },
+    {
+      "code": "02.40Y",
+      "label": "Activités de soutien à l’exploitation forestière"
+    },
+    {
+      "code": "03.11Y",
+      "label": "Pêche en mer"
+    },
+    {
+      "code": "03.12Y",
+      "label": "Pêche en eau douce"
+    },
+    {
+      "code": "03.21Y",
+      "label": "Aquaculture en mer"
+    },
+    {
+      "code": "03.22Y",
+      "label": "Aquaculture en eau douce"
+    },
+    {
+      "code": "03.30Y",
+      "label": "Activités de soutien à la pêche et l’aquaculture"
+    },
+    {
+      "code": "05.10Y",
+      "label": "Extraction de houille"
+    },
+    {
+      "code": "05.20Y",
+      "label": "Extraction de lignite"
+    },
+    {
+      "code": "06.10Y",
+      "label": "Extraction de pétrole brut"
+    },
+    {
+      "code": "06.20Y",
+      "label": "Extraction de gaz naturel"
+    },
+    {
+      "code": "07.10Y",
+      "label": "Extraction de minerais de fer"
+    },
+    {
+      "code": "07.21Y",
+      "label": "Extraction de minerais d’uranium et de thorium"
+    },
+    {
+      "code": "07.29Y",
+      "label": "Extraction d’autres minerais de métaux non ferreux"
+    },
+    {
+      "code": "08.11Y",
+      "label": "Extraction de pierres ornementales, de calcaire industriel, de gypse, d’ardoise et d’autres pierres"
+    },
+    {
+      "code": "08.12Y",
+      "label": "Exploitation de gravières et sablières, extraction d’argiles et de kaolin"
+    },
+    {
+      "code": "08.91Y",
+      "label": "Extraction de minéraux chimiques et d’engrais minéraux"
+    },
+    {
+      "code": "08.92Y",
+      "label": "Extraction de tourbe"
+    },
+    {
+      "code": "08.93Y",
+      "label": "Production de sel"
+    },
+    {
+      "code": "08.99Y",
+      "label": "Autres activités extractives n.c.a."
+    },
+    {
+      "code": "09.10Y",
+      "label": "Activités de soutien à l’extraction d’hydrocarbures"
+    },
+    {
+      "code": "09.90Y",
+      "label": "Activités de soutien aux autres industries extractives"
+    },
+    {
+      "code": "10.11Y",
+      "label": "Transformation et conservation de la viande, à l’exception de la viande de volaille"
+    },
+    {
+      "code": "10.12Y",
+      "label": "Transformation et conservation de la viande de volaille"
+    },
+    {
+      "code": "10.13G",
+      "label": "Préparation industrielle de produits à base de viande"
+    },
+    {
+      "code": "10.13H",
+      "label": "Préparation de produits à base de viande associée à leur vente au détail"
+    },
+    {
+      "code": "10.20Y",
+      "label": "Transformation et conservation de poisson, de crustacés et de mollusques"
+    },
+    {
+      "code": "10.31Y",
+      "label": "Transformation et conservation de pommes de terre"
+    },
+    {
+      "code": "10.32Y",
+      "label": "Préparation de jus de fruits et légumes"
+    },
+    {
+      "code": "10.39G",
+      "label": "Autre transformation et conservation de légumes"
+    },
+    {
+      "code": "10.39H",
+      "label": "Autre transformation et conservation de fruits"
+    },
+    {
+      "code": "10.41Y",
+      "label": "Fabrication d’huiles et graisses"
+    },
+    {
+      "code": "10.42Y",
+      "label": "Fabrication de margarine et graisses comestibles similaires"
+    },
+    {
+      "code": "10.51G",
+      "label": "Fabrication de lait liquide, crèmes de lait et laits fermentés"
+    },
+    {
+      "code": "10.51H",
+      "label": "Fabrication de fromage"
+    },
+    {
+      "code": "10.51J",
+      "label": "Fabrication de beurre et d'autres produits laitiers"
+    },
+    {
+      "code": "10.52Y",
+      "label": "Fabrication de crèmes glacées et autres glaces alimentaires"
+    },
+    {
+      "code": "10.61G",
+      "label": "Meunerie"
+    },
+    {
+      "code": "10.61H",
+      "label": "Autres activités du travail des grains"
+    },
+    {
+      "code": "10.62Y",
+      "label": "Fabrication de produits amylacés"
+    },
+    {
+      "code": "10.71G",
+      "label": "Fabrication industrielle de pain et de pâtisserie fraîche"
+    },
+    {
+      "code": "10.71H",
+      "label": "Fabrication de pain et d'autres produits de boulangerie-pâtisserie associée à leur vente au détail"
+    },
+    {
+      "code": "10.71J",
+      "label": "Fabrication de pâtisserie fraîche associée à sa vente au détail"
+    },
+    {
+      "code": "10.72Y",
+      "label": "Fabrication de biscuits, biscottes et pâtisseries de conservation"
+    },
+    {
+      "code": "10.73Y",
+      "label": "Fabrication de pâtes alimentaires"
+    },
+    {
+      "code": "10.81Y",
+      "label": "Fabrication de sucre"
+    },
+    {
+      "code": "10.82Y",
+      "label": "Fabrication de cacao, de chocolat et de produits de confiserie"
+    },
+    {
+      "code": "10.83Y",
+      "label": "Transformation du thé et du café"
+    },
+    {
+      "code": "10.84Y",
+      "label": "Fabrication de condiments et assaisonnements"
+    },
+    {
+      "code": "10.85Y",
+      "label": "Fabrication de plats préparés"
+    },
+    {
+      "code": "10.86Y",
+      "label": "Fabrication d’aliments homogénéisés et diététiques"
+    },
+    {
+      "code": "10.89Y",
+      "label": "Fabrication d’autres produits alimentaires n.c.a."
+    },
+    {
+      "code": "10.91Y",
+      "label": "Fabrication d’aliments pour animaux de ferme"
+    },
+    {
+      "code": "10.92Y",
+      "label": "Fabrication d’aliments pour animaux de compagnie"
+    },
+    {
+      "code": "11.01Y",
+      "label": "Production de boissons alcoolisées distillées"
+    },
+    {
+      "code": "11.02G",
+      "label": "Fabrication de vins effervescents"
+    },
+    {
+      "code": "11.02H",
+      "label": "Fabrication de vins non effervescents"
+    },
+    {
+      "code": "11.03Y",
+      "label": "Fabrication de cidre et autres boissons fermentées à base de fruits"
+    },
+    {
+      "code": "11.04Y",
+      "label": "Production d’autres boissons fermentées non distillées"
+    },
+    {
+      "code": "11.05Y",
+      "label": "Fabrication de bière"
+    },
+    {
+      "code": "11.06Y",
+      "label": "Fabrication de malt"
+    },
+    {
+      "code": "11.07G",
+      "label": "Industrie des eaux de table"
+    },
+    {
+      "code": "11.07H",
+      "label": "Production d'autres boissons non alcoolisées"
+    },
+    {
+      "code": "12.00Y",
+      "label": "Fabrication de produits à base de tabac"
+    },
+    {
+      "code": "13.10Y",
+      "label": "Préparation de fibres textiles et filature"
+    },
+    {
+      "code": "13.20Y",
+      "label": "Tissage"
+    },
+    {
+      "code": "13.30Y",
+      "label": "Ennoblissement textile"
+    },
+    {
+      "code": "13.91Y",
+      "label": "Fabrication d’étoffes à mailles"
+    },
+    {
+      "code": "13.92Y",
+      "label": "Fabrication de textiles ménagers et d’articles d’ameublement confectionnés"
+    },
+    {
+      "code": "13.93Y",
+      "label": "Fabrication de tapis et moquettes"
+    },
+    {
+      "code": "13.94Y",
+      "label": "Fabrication de ficelles, cordes et filets"
+    },
+    {
+      "code": "13.95Y",
+      "label": "Fabrication de textiles non-tissés et articles non-tissés"
+    },
+    {
+      "code": "13.96Y",
+      "label": "Fabrication d’autres textiles techniques et industriels"
+    },
+    {
+      "code": "13.99Y",
+      "label": "Fabrication d’autres textiles n.c.a."
+    },
+    {
+      "code": "14.10Y",
+      "label": "Fabrication d’articles à mailles"
+    },
+    {
+      "code": "14.21Y",
+      "label": "Fabrication de vêtements de dessus"
+    },
+    {
+      "code": "14.22Y",
+      "label": "Fabrication de vêtements de dessous"
+    },
+    {
+      "code": "14.23Y",
+      "label": "Fabrication de vêtements de travail"
+    },
+    {
+      "code": "14.24Y",
+      "label": "Fabrication de vêtements en cuir et en fourrure"
+    },
+    {
+      "code": "14.29Y",
+      "label": "Fabrication d’autres articles d’habillement et accessoires n.c.a."
+    },
+    {
+      "code": "15.11Y",
+      "label": "Tannage, apprêt et teinture des cuirs et des fourrures"
+    },
+    {
+      "code": "15.12Y",
+      "label": "Fabrication de bagages, de maroquinerie, sellerie et bourrellerie, en toutes matières"
+    },
+    {
+      "code": "15.20Y",
+      "label": "Fabrication de chaussures"
+    },
+    {
+      "code": "16.11Y",
+      "label": "Sciage et rabotage du bois"
+    },
+    {
+      "code": "16.12Y",
+      "label": "Façonnage et finition du bois"
+    },
+    {
+      "code": "16.21Y",
+      "label": "Fabrication de placage et de panneaux de bois"
+    },
+    {
+      "code": "16.22Y",
+      "label": "Fabrication de parquets assemblés"
+    },
+    {
+      "code": "16.23Y",
+      "label": "Fabrication de charpentes et d’autres menuiseries"
+    },
+    {
+      "code": "16.24Y",
+      "label": "Fabrication d’emballages en bois"
+    },
+    {
+      "code": "16.25Y",
+      "label": "Fabrication de portes et fenêtres en bois"
+    },
+    {
+      "code": "16.26Y",
+      "label": "Fabrication de combustibles solides à partir de biomasse végétale"
+    },
+    {
+      "code": "16.27Y",
+      "label": "Finition de produits en bois"
+    },
+    {
+      "code": "16.28Y",
+      "label": "Fabrication d’objets divers en bois, d’objets en liège, vannerie et sparterie"
+    },
+    {
+      "code": "17.11Y",
+      "label": "Fabrication de pâte à papier"
+    },
+    {
+      "code": "17.12Y",
+      "label": "Fabrication de papier et de carton"
+    },
+    {
+      "code": "17.21Y",
+      "label": "Fabrication de papier et carton ondulés et d’emballages en papier ou en carton"
+    },
+    {
+      "code": "17.22Y",
+      "label": "Fabrication d’articles en papier à usage sanitaire ou domestique"
+    },
+    {
+      "code": "17.23Y",
+      "label": "Fabrication d’articles de papeterie"
+    },
+    {
+      "code": "17.24Y",
+      "label": "Fabrication de papiers peints"
+    },
+    {
+      "code": "17.25Y",
+      "label": "Fabrication d’autres articles en papier ou en carton"
+    },
+    {
+      "code": "18.11Y",
+      "label": "Imprimerie de journaux"
+    },
+    {
+      "code": "18.12Y",
+      "label": "Autres activités d’imprimerie"
+    },
+    {
+      "code": "18.13Y",
+      "label": "Activités de pré-presse"
+    },
+    {
+      "code": "18.14Y",
+      "label": "Reliure et activités connexes"
+    },
+    {
+      "code": "18.20Y",
+      "label": "Reproduction d’enregistrements"
+    },
+    {
+      "code": "19.10Y",
+      "label": "Cokéfaction"
+    },
+    {
+      "code": "19.20Y",
+      "label": "Raffinage du pétrole et fabrication de produits à base de combustibles fossiles"
+    },
+    {
+      "code": "20.11Y",
+      "label": "Fabrication de gaz industriels"
+    },
+    {
+      "code": "20.12Y",
+      "label": "Fabrication de colorants et de pigments"
+    },
+    {
+      "code": "20.13Y",
+      "label": "Fabrication d’autres produits chimiques inorganiques de base"
+    },
+    {
+      "code": "20.14Y",
+      "label": "Fabrication d’autres produits chimiques organiques de base"
+    },
+    {
+      "code": "20.15Y",
+      "label": "Fabrication de produits azotés et d’engrais"
+    },
+    {
+      "code": "20.16Y",
+      "label": "Fabrication de matières plastiques de base"
+    },
+    {
+      "code": "20.17Y",
+      "label": "Fabrication de caoutchouc synthétique"
+    },
+    {
+      "code": "20.20Y",
+      "label": "Fabrication de pesticides, de désinfectants et d’autres produits agrochimiques"
+    },
+    {
+      "code": "20.30Y",
+      "label": "Fabrication de peintures, vernis, encres et mastics"
+    },
+    {
+      "code": "20.41Y",
+      "label": "Fabrication de savons, détergents et produits d’entretien"
+    },
+    {
+      "code": "20.42Y",
+      "label": "Fabrication de parfums et de produits pour la toilette"
+    },
+    {
+      "code": "20.51Y",
+      "label": "Fabrication de biocarburants liquides"
+    },
+    {
+      "code": "20.59Y",
+      "label": "Fabrication d’autres produits chimiques n.c.a."
+    },
+    {
+      "code": "20.60Y",
+      "label": "Fabrication de fibres artificielles ou synthétiques"
+    },
+    {
+      "code": "21.10Y",
+      "label": "Fabrication de produits pharmaceutiques de base"
+    },
+    {
+      "code": "21.20Y",
+      "label": "Fabrication de préparations pharmaceutiques"
+    },
+    {
+      "code": "22.11Y",
+      "label": "Fabrication et rechapage de pneus en caoutchouc et fabrication de chambres à air"
+    },
+    {
+      "code": "22.12Y",
+      "label": "Fabrication d’autres articles en caoutchouc"
+    },
+    {
+      "code": "22.21Y",
+      "label": "Fabrication de plaques, feuilles, tubes et profilés en matières plastiques"
+    },
+    {
+      "code": "22.22Y",
+      "label": "Fabrication d’emballages en matières plastiques"
+    },
+    {
+      "code": "22.23Y",
+      "label": "Fabrication de portes et fenêtres en matières plastiques"
+    },
+    {
+      "code": "22.24Y",
+      "label": "Fabrication d’éléments en matières plastiques pour la construction"
+    },
+    {
+      "code": "22.25Y",
+      "label": "Façonnage et finition de produits en matières plastiques"
+    },
+    {
+      "code": "22.26Y",
+      "label": "Fabrication d’autres articles en matières plastiques"
+    },
+    {
+      "code": "23.11Y",
+      "label": "Fabrication de verre plat"
+    },
+    {
+      "code": "23.12Y",
+      "label": "Façonnage et transformation du verre plat"
+    },
+    {
+      "code": "23.13Y",
+      "label": "Fabrication de verre creux"
+    },
+    {
+      "code": "23.14Y",
+      "label": "Fabrication de fibres de verre"
+    },
+    {
+      "code": "23.15Y",
+      "label": "Fabrication et façonnage d’autres articles en verre, y compris verre technique"
+    },
+    {
+      "code": "23.20Y",
+      "label": "Fabrication de produits réfractaires"
+    },
+    {
+      "code": "23.31Y",
+      "label": "Fabrication de carreaux en céramique"
+    },
+    {
+      "code": "23.32Y",
+      "label": "Fabrication de briques, tuiles et produits de construction, en terre cuite"
+    },
+    {
+      "code": "23.41Y",
+      "label": "Fabrication d’articles céramiques à usage domestique ou ornemental"
+    },
+    {
+      "code": "23.42Y",
+      "label": "Fabrication d’appareils sanitaires en céramique"
+    },
+    {
+      "code": "23.43Y",
+      "label": "Fabrication d’isolateurs et pièces isolantes en céramique"
+    },
+    {
+      "code": "23.44Y",
+      "label": "Fabrication d’autres produits céramiques à usage technique"
+    },
+    {
+      "code": "23.45Y",
+      "label": "Fabrication d’autres produits céramiques"
+    },
+    {
+      "code": "23.51Y",
+      "label": "Fabrication de ciment"
+    },
+    {
+      "code": "23.52Y",
+      "label": "Fabrication de chaux et plâtre"
+    },
+    {
+      "code": "23.61Y",
+      "label": "Fabrication d’éléments en béton pour la construction"
+    },
+    {
+      "code": "23.62Y",
+      "label": "Fabrication d’éléments en plâtre pour la construction"
+    },
+    {
+      "code": "23.63Y",
+      "label": "Fabrication de béton prêt à l’emploi"
+    },
+    {
+      "code": "23.64Y",
+      "label": "Fabrication de mortiers et de bétons secs"
+    },
+    {
+      "code": "23.65Y",
+      "label": "Fabrication d’ouvrages en fibre-ciment"
+    },
+    {
+      "code": "23.66Y",
+      "label": "Fabrication d’autres ouvrages en béton, en ciment ou en plâtre"
+    },
+    {
+      "code": "23.70Y",
+      "label": "Taille, façonnage et finissage de pierres"
+    },
+    {
+      "code": "23.91Y",
+      "label": "Fabrication de produits abrasifs"
+    },
+    {
+      "code": "23.99Y",
+      "label": "Fabrication d’autres produits minéraux non métalliques n.c.a."
+    },
+    {
+      "code": "24.10Y",
+      "label": "Sidérurgie"
+    },
+    {
+      "code": "24.20Y",
+      "label": "Fabrication de tubes, tuyaux, profilés creux et accessoires correspondants en acier"
+    },
+    {
+      "code": "24.31Y",
+      "label": "Étirage à froid de barres"
+    },
+    {
+      "code": "24.32Y",
+      "label": "Laminage à froid de feuillards"
+    },
+    {
+      "code": "24.33Y",
+      "label": "Profilage à froid par formage ou pliage"
+    },
+    {
+      "code": "24.34Y",
+      "label": "Tréfilage à froid"
+    },
+    {
+      "code": "24.41Y",
+      "label": "Production de métaux précieux"
+    },
+    {
+      "code": "24.42Y",
+      "label": "Métallurgie de l’aluminium"
+    },
+    {
+      "code": "24.43Y",
+      "label": "Métallurgie du plomb, du zinc ou de l’étain"
+    },
+    {
+      "code": "24.44Y",
+      "label": "Métallurgie du cuivre"
+    },
+    {
+      "code": "24.45Y",
+      "label": "Métallurgie des autres métaux non ferreux"
+    },
+    {
+      "code": "24.46Y",
+      "label": "Élaboration et transformation de matières nucléaires"
+    },
+    {
+      "code": "24.51Y",
+      "label": "Fonderie de fonte"
+    },
+    {
+      "code": "24.52Y",
+      "label": "Fonderie d’acier"
+    },
+    {
+      "code": "24.53Y",
+      "label": "Fonderie de métaux légers"
+    },
+    {
+      "code": "24.54Y",
+      "label": "Fonderie d’autres métaux non ferreux"
+    },
+    {
+      "code": "25.11Y",
+      "label": "Fabrication de structures métalliques et de parties de structures"
+    },
+    {
+      "code": "25.12Y",
+      "label": "Fabrication de portes et fenêtres en métal"
+    },
+    {
+      "code": "25.21Y",
+      "label": "Fabrication de radiateurs et de chaudières pour le chauffage central"
+    },
+    {
+      "code": "25.22Y",
+      "label": "Fabrication d’autres réservoirs, citernes et conteneurs métalliques"
+    },
+    {
+      "code": "25.30Y",
+      "label": "Fabrication d’armes et de munitions"
+    },
+    {
+      "code": "25.40Y",
+      "label": "Forgeage et façonnage de métal ; métallurgie des poudres"
+    },
+    {
+      "code": "25.51Y",
+      "label": "Revêtement des métaux"
+    },
+    {
+      "code": "25.52Y",
+      "label": "Traitement thermique des métaux"
+    },
+    {
+      "code": "25.53Y",
+      "label": "Usinage des métaux"
+    },
+    {
+      "code": "25.61Y",
+      "label": "Fabrication de coutellerie"
+    },
+    {
+      "code": "25.62Y",
+      "label": "Fabrication de serrures et de ferrures"
+    },
+    {
+      "code": "25.63Y",
+      "label": "Fabrication d’outillage"
+    },
+    {
+      "code": "25.91Y",
+      "label": "Fabrication de fûts et emballages métalliques similaires"
+    },
+    {
+      "code": "25.92Y",
+      "label": "Fabrication d’emballages métalliques légers"
+    },
+    {
+      "code": "25.93Y",
+      "label": "Fabrication d’articles en fils métalliques, de chaînes et de ressorts"
+    },
+    {
+      "code": "25.94Y",
+      "label": "Fabrication de vis et de boulons"
+    },
+    {
+      "code": "25.99Y",
+      "label": "Fabrication d’autres produits métalliques n.c.a."
+    },
+    {
+      "code": "26.11Y",
+      "label": "Fabrication de composants électroniques"
+    },
+    {
+      "code": "26.12Y",
+      "label": "Fabrication de cartes électroniques assemblées"
+    },
+    {
+      "code": "26.20Y",
+      "label": "Fabrication d’ordinateurs et d’équipements périphériques"
+    },
+    {
+      "code": "26.30Y",
+      "label": "Fabrication d’équipements de communication"
+    },
+    {
+      "code": "26.40Y",
+      "label": "Fabrication de produits électroniques grand public"
+    },
+    {
+      "code": "26.51Y",
+      "label": "Fabrication d’instruments et d’appareils de mesure, d’essai et de navigation"
+    },
+    {
+      "code": "26.52Y",
+      "label": "Horlogerie"
+    },
+    {
+      "code": "26.60Y",
+      "label": "Fabrication d’équipements d’irradiation médicale, d’équipements électromédicaux et électrothérapeutiques"
+    },
+    {
+      "code": "26.70Y",
+      "label": "Fabrication de matériels optique et photographique et de supports magnétiques et optiques"
+    },
+    {
+      "code": "27.11Y",
+      "label": "Fabrication de moteurs, génératrices et transformateurs électriques"
+    },
+    {
+      "code": "27.12Y",
+      "label": "Fabrication de matériel de distribution et de commande électrique"
+    },
+    {
+      "code": "27.20Y",
+      "label": "Fabrication de piles et d’accumulateurs électriques"
+    },
+    {
+      "code": "27.31Y",
+      "label": "Fabrication de câbles de fibres optiques"
+    },
+    {
+      "code": "27.32Y",
+      "label": "Fabrication d’autres fils et câbles électroniques ou électriques"
+    },
+    {
+      "code": "27.33Y",
+      "label": "Fabrication de matériel d’installation électrique"
+    },
+    {
+      "code": "27.40Y",
+      "label": "Fabrication d’appareils d’éclairage"
+    },
+    {
+      "code": "27.51Y",
+      "label": "Fabrication d’appareils électroménagers"
+    },
+    {
+      "code": "27.52Y",
+      "label": "Fabrication d’appareils ménagers non électriques"
+    },
+    {
+      "code": "27.90Y",
+      "label": "Fabrication d’autres matériels électriques"
+    },
+    {
+      "code": "28.11Y",
+      "label": "Fabrication de moteurs et turbines, à l’exception des moteurs d’avions et de véhicules"
+    },
+    {
+      "code": "28.12Y",
+      "label": "Fabrication d’équipements de transmission de puissance hydrauliques et pneumatiques"
+    },
+    {
+      "code": "28.13G",
+      "label": "Fabrication d'autres pompes"
+    },
+    {
+      "code": "28.13H",
+      "label": "Fabrication d'autres compresseurs"
+    },
+    {
+      "code": "28.14Y",
+      "label": "Fabrication d’autres articles de robinetterie"
+    },
+    {
+      "code": "28.15Y",
+      "label": "Fabrication de roulements et de transmissions mécaniques"
+    },
+    {
+      "code": "28.21Y",
+      "label": "Fabrication de fours et brûleurs et d’équipements fixes de chauffage domestique"
+    },
+    {
+      "code": "28.22Y",
+      "label": "Fabrication de matériel de levage et de manutention"
+    },
+    {
+      "code": "28.23Y",
+      "label": "Fabrication de machines et d’équipements de bureau (à l’exception des ordinateurs et équipements périphériques)"
+    },
+    {
+      "code": "28.24Y",
+      "label": "Fabrication d’outillage portatif à moteur incorporé"
+    },
+    {
+      "code": "28.25Y",
+      "label": "Fabrication d’équipements aérauliques et frigorifiques industriels"
+    },
+    {
+      "code": "28.29Y",
+      "label": "Fabrication de machines diverses d’usage général"
+    },
+    {
+      "code": "28.30Y",
+      "label": "Fabrication de machines agricoles et forestières"
+    },
+    {
+      "code": "28.41Y",
+      "label": "Fabrication de machines-outils pour le formage et le travail des métaux"
+    },
+    {
+      "code": "28.42Y",
+      "label": "Fabrication d’autres machines-outils"
+    },
+    {
+      "code": "28.91Y",
+      "label": "Fabrication de machines pour la métallurgie"
+    },
+    {
+      "code": "28.92Y",
+      "label": "Fabrication de machines pour l’extraction ou la construction"
+    },
+    {
+      "code": "28.93Y",
+      "label": "Fabrication de machines pour l’industrie agro-alimentaire"
+    },
+    {
+      "code": "28.94Y",
+      "label": "Fabrication de machines pour les industries textiles et du cuir"
+    },
+    {
+      "code": "28.95Y",
+      "label": "Fabrication de machines pour les industries du papier et du carton"
+    },
+    {
+      "code": "28.96Y",
+      "label": "Fabrication de machines pour le travail du caoutchouc ou des plastiques"
+    },
+    {
+      "code": "28.97Y",
+      "label": "Fabrication de machines de fabrication additive"
+    },
+    {
+      "code": "28.99Y",
+      "label": "Fabrication d’autres machines d’usage spécifique n.c.a."
+    },
+    {
+      "code": "29.10Y",
+      "label": "Construction de véhicules automobiles"
+    },
+    {
+      "code": "29.20Y",
+      "label": "Fabrication de carrosseries de véhicules automobiles ; fabrication de remorques et de semi-remorques"
+    },
+    {
+      "code": "29.31Y",
+      "label": "Fabrication d’équipements électriques et électroniques automobiles"
+    },
+    {
+      "code": "29.32Y",
+      "label": "Fabrication d’autres équipements automobiles"
+    },
+    {
+      "code": "30.11Y",
+      "label": "Construction de navires et de structures flottantes civiles"
+    },
+    {
+      "code": "30.12Y",
+      "label": "Construction de bateaux de plaisance"
+    },
+    {
+      "code": "30.13Y",
+      "label": "Construction de bateaux et navires militaires"
+    },
+    {
+      "code": "30.20Y",
+      "label": "Construction de locomotives et d’autre matériel ferroviaire roulant"
+    },
+    {
+      "code": "30.31Y",
+      "label": "Construction aéronautique et spatiale civile"
+    },
+    {
+      "code": "30.32Y",
+      "label": "Construction aéronautique et spatiale militaire"
+    },
+    {
+      "code": "30.40Y",
+      "label": "Construction de véhicules militaires de combat"
+    },
+    {
+      "code": "30.91Y",
+      "label": "Fabrication de motocycles"
+    },
+    {
+      "code": "30.92Y",
+      "label": "Fabrication de bicyclettes et de véhicules pour invalides"
+    },
+    {
+      "code": "30.99Y",
+      "label": "Fabrication d’autres équipements de transport n.c.a."
+    },
+    {
+      "code": "31.00G",
+      "label": "Fabrication de meubles à destination de professionnels"
+    },
+    {
+      "code": "31.00H",
+      "label": "Fabrication de meubles de cuisine et salle de bain"
+    },
+    {
+      "code": "31.00J",
+      "label": "Fabrication d'autres meubles domestiques, de sommiers et de matelas"
+    },
+    {
+      "code": "32.11Y",
+      "label": "Frappe de monnaie"
+    },
+    {
+      "code": "32.12Y",
+      "label": "Fabrication d’articles de joaillerie et bijouterie"
+    },
+    {
+      "code": "32.13Y",
+      "label": "Fabrication d’articles de bijouterie fantaisie et articles similaires"
+    },
+    {
+      "code": "32.20Y",
+      "label": "Fabrication d’instruments de musique"
+    },
+    {
+      "code": "32.30Y",
+      "label": "Fabrication d’articles de sport"
+    },
+    {
+      "code": "32.40Y",
+      "label": "Fabrication de jeux et jouets"
+    },
+    {
+      "code": "32.50Y",
+      "label": "Fabrication d’instruments et de fournitures à usage médical et dentaire"
+    },
+    {
+      "code": "32.91Y",
+      "label": "Fabrication d’articles de brosserie"
+    },
+    {
+      "code": "32.99Y",
+      "label": "Autres activités manufacturières n.c.a."
+    },
+    {
+      "code": "33.11Y",
+      "label": "Réparation et entretien d’ouvrages en métaux"
+    },
+    {
+      "code": "33.12Y",
+      "label": "Réparation et entretien de machines"
+    },
+    {
+      "code": "33.13Y",
+      "label": "Réparation et entretien de matériels électroniques et optiques"
+    },
+    {
+      "code": "33.14Y",
+      "label": "Réparation et entretien d’équipements électriques"
+    },
+    {
+      "code": "33.15Y",
+      "label": "Réparation et entretien de bateaux et navires civils"
+    },
+    {
+      "code": "33.16Y",
+      "label": "Réparation et entretien d’aéronefs et d’engins spatiaux civils"
+    },
+    {
+      "code": "33.17Y",
+      "label": "Réparation et entretien d’autres équipements de transport civils"
+    },
+    {
+      "code": "33.18G",
+      "label": "Réparation et entretien d’aéronefs et d’engins spatiaux militaires"
+    },
+    {
+      "code": "33.18H",
+      "label": "Réparation et entretien de véhicules de combat, de navires et de bateaux militaires"
+    },
+    {
+      "code": "33.19Y",
+      "label": "Réparation et entretien d’autres équipements"
+    },
+    {
+      "code": "33.20Y",
+      "label": "Installation de machines et d’équipements industriels"
+    },
+    {
+      "code": "35.11Y",
+      "label": "Production d’électricité à partir de sources non renouvelables"
+    },
+    {
+      "code": "35.12Y",
+      "label": "Production d’électricité à partir de sources renouvelables"
+    },
+    {
+      "code": "35.13Y",
+      "label": "Transport d’électricité"
+    },
+    {
+      "code": "35.14Y",
+      "label": "Distribution d’électricité"
+    },
+    {
+      "code": "35.15G",
+      "label": "Exploitation d'installations de recharge pour véhicules électriques"
+    },
+    {
+      "code": "35.15H",
+      "label": "Autre commerce d’électricité"
+    },
+    {
+      "code": "35.16Y",
+      "label": "Stockage de l’électricité"
+    },
+    {
+      "code": "35.21Y",
+      "label": "Production de gaz"
+    },
+    {
+      "code": "35.22Y",
+      "label": "Distribution de combustibles gazeux par conduites"
+    },
+    {
+      "code": "35.23Y",
+      "label": "Commerce de combustibles gazeux par conduites"
+    },
+    {
+      "code": "35.24Y",
+      "label": "Stockage de gaz dans le cadre de services d’approvisionnement en réseau"
+    },
+    {
+      "code": "35.30Y",
+      "label": "Production et distribution de vapeur et d’air conditionné"
+    },
+    {
+      "code": "35.40Y",
+      "label": "Activités des courtiers et agents pour l’électricité et le gaz naturel"
+    },
+    {
+      "code": "36.00Y",
+      "label": "Captage, traitement et distribution d’eau"
+    },
+    {
+      "code": "37.00Y",
+      "label": "Collecte et traitement des eaux usées"
+    },
+    {
+      "code": "38.11Y",
+      "label": "Collecte des déchets non dangereux"
+    },
+    {
+      "code": "38.12Y",
+      "label": "Collecte des déchets dangereux"
+    },
+    {
+      "code": "38.21Y",
+      "label": "Récupération de matériaux"
+    },
+    {
+      "code": "38.22Y",
+      "label": "Valorisation énergétique"
+    },
+    {
+      "code": "38.23Y",
+      "label": "Autre valorisation des déchets"
+    },
+    {
+      "code": "38.31Y",
+      "label": "Incinération sans récupération d’énergie"
+    },
+    {
+      "code": "38.32Y",
+      "label": "Mise en décharge ou stockage permanent"
+    },
+    {
+      "code": "38.33Y",
+      "label": "Autre élimination des déchets"
+    },
+    {
+      "code": "39.00Y",
+      "label": "Activités de dépollution et autres activités de service de gestion des déchets"
+    },
+    {
+      "code": "41.00G",
+      "label": "Construction de maisons individuelles"
+    },
+    {
+      "code": "41.00H",
+      "label": "Construction d'autres bâtiments"
+    },
+    {
+      "code": "42.11Y",
+      "label": "Construction de routes et autoroutes"
+    },
+    {
+      "code": "42.12Y",
+      "label": "Construction de voies ferrées de surface et souterraines"
+    },
+    {
+      "code": "42.13G",
+      "label": "Construction de ponts et de viaducs"
+    },
+    {
+      "code": "42.13H",
+      "label": "Construction de tunnels"
+    },
+    {
+      "code": "42.21Y",
+      "label": "Construction de réseaux pour fluides"
+    },
+    {
+      "code": "42.22Y",
+      "label": "Construction de réseaux électriques et de télécommunications"
+    },
+    {
+      "code": "42.91Y",
+      "label": "Construction d’ouvrages maritimes et fluviaux"
+    },
+    {
+      "code": "42.99Y",
+      "label": "Construction d’autres ouvrages de génie civil n.c.a."
+    },
+    {
+      "code": "43.11Y",
+      "label": "Démolition"
+    },
+    {
+      "code": "43.12G",
+      "label": "Travaux de terrassement courants et travaux préparatoires"
+    },
+    {
+      "code": "43.12H",
+      "label": "Travaux de terrassement spécialisés ou de grande masse"
+    },
+    {
+      "code": "43.13Y",
+      "label": "Forages et sondages"
+    },
+    {
+      "code": "43.21G",
+      "label": "Travaux d'installation électrique dans tous locaux"
+    },
+    {
+      "code": "43.21H",
+      "label": "Travaux d'installation électrique sur la voie"
+    },
+    {
+      "code": "43.22G",
+      "label": "Travaux d'installation d'eau et de gaz en tous locaux"
+    },
+    {
+      "code": "43.22H",
+      "label": "Travaux d'installation d'équipements thermiques et de climatisation"
+    },
+    {
+      "code": "43.23Y",
+      "label": "Mise en place de l’isolation"
+    },
+    {
+      "code": "43.24Y",
+      "label": "Autres travaux d’installation"
+    },
+    {
+      "code": "43.31Y",
+      "label": "Travaux de plâtrerie"
+    },
+    {
+      "code": "43.32G",
+      "label": "Travaux de menuiserie bois et PVC"
+    },
+    {
+      "code": "43.32H",
+      "label": "Travaux de menuiserie métallique"
+    },
+    {
+      "code": "43.33Y",
+      "label": "Travaux de revêtement des sols et des murs"
+    },
+    {
+      "code": "43.34G",
+      "label": "Travaux de peinture"
+    },
+    {
+      "code": "43.34H",
+      "label": "Travaux de vitrerie"
+    },
+    {
+      "code": "43.35Y",
+      "label": "Autres travaux de finition"
+    },
+    {
+      "code": "43.41G",
+      "label": "Travaux de charpente"
+    },
+    {
+      "code": "43.41H",
+      "label": "Travaux de couverture par éléments"
+    },
+    {
+      "code": "43.41J",
+      "label": "Travaux d'étanchéification pour la toiture"
+    },
+    {
+      "code": "43.42G",
+      "label": "Travaux de montage d’éléments de construction préfabriqués pour bâtiments, en acier"
+    },
+    {
+      "code": "43.42H",
+      "label": "Travaux de montage d’éléments de construction préfabriqués pour bâtiments, en bois"
+    },
+    {
+      "code": "43.42J",
+      "label": "Autres travaux de construction spécialisés dans la construction de bâtiments n.c.a."
+    },
+    {
+      "code": "43.50Y",
+      "label": "Travaux de construction spécialisés en génie civil"
+    },
+    {
+      "code": "43.60Y",
+      "label": "Activités de service d’intermédiation pour des travaux de construction spécialisés"
+    },
+    {
+      "code": "43.91Y",
+      "label": "Travaux de maçonnerie et de pose de briques"
+    },
+    {
+      "code": "43.99G",
+      "label": "Location avec opérateur d’équipement de construction"
+    },
+    {
+      "code": "43.99H",
+      "label": "Tous les autres travaux de construction spécialisés n.c.a."
+    },
+    {
+      "code": "46.11Y",
+      "label": "Activités d’intermédiaire du commerce de gros en matières premières agricoles, animaux vivants, matières premières textiles et produits semi-finis"
+    },
+    {
+      "code": "46.12Y",
+      "label": "Activités d’intermédiaire du commerce de gros en combustibles, minerais, métaux et produits chimiques"
+    },
+    {
+      "code": "46.13Y",
+      "label": "Activités d’intermédiaire du commerce de gros en bois et matériaux de construction"
+    },
+    {
+      "code": "46.14Y",
+      "label": "Activités d’intermédiaire du commerce de gros en machines, équipements industriels, navires et avions"
+    },
+    {
+      "code": "46.15Y",
+      "label": "Activités d’intermédiaire du commerce de gros en meubles, biens domestiques et quincaillerie"
+    },
+    {
+      "code": "46.16Y",
+      "label": "Activités d’intermédiaire du commerce de gros en textiles, habillement, fourrures, chaussures et articles en cuir"
+    },
+    {
+      "code": "46.17G",
+      "label": "Activités d’intermédiation des centrales d’achat alimentaires"
+    },
+    {
+      "code": "46.17H",
+      "label": "Autres activités d'intermédiaire du commerce de gros en denrées, boissons et tabac"
+    },
+    {
+      "code": "46.18Y",
+      "label": "Activités d’intermédiaire spécialisé dans le commerce de gros d’autres produits spécifiques"
+    },
+    {
+      "code": "46.19G",
+      "label": "Activités d’intermédiation des centrales d’achat non spécialisées"
+    },
+    {
+      "code": "46.19H",
+      "label": "Autres activités d'intermédiaire non spécialisé du commerce de gros"
+    },
+    {
+      "code": "46.21Y",
+      "label": "Commerce de gros de céréales, de tabac non manufacturé, de semences et d’aliments pour animaux"
+    },
+    {
+      "code": "46.22Y",
+      "label": "Commerce de gros de fleurs et de plantes"
+    },
+    {
+      "code": "46.23Y",
+      "label": "Commerce de gros d’animaux vivants"
+    },
+    {
+      "code": "46.24Y",
+      "label": "Commerce de gros de cuirs et de peaux"
+    },
+    {
+      "code": "46.31Y",
+      "label": "Commerce de gros de fruits et légumes"
+    },
+    {
+      "code": "46.32G",
+      "label": "Commerce de gros de viandes et de produits à base de viande"
+    },
+    {
+      "code": "46.32H",
+      "label": "Commerce de gros de poissons, crustacés et mollusques et de produits à base de poisson"
+    },
+    {
+      "code": "46.33Y",
+      "label": "Commerce de gros de produits laitiers, œufs, huiles et matières grasses comestibles"
+    },
+    {
+      "code": "46.34Y",
+      "label": "Commerce de gros de boissons"
+    },
+    {
+      "code": "46.35Y",
+      "label": "Commerce de gros de produits à base de tabac"
+    },
+    {
+      "code": "46.36Y",
+      "label": "Commerce de gros de sucre, chocolat et confiserie"
+    },
+    {
+      "code": "46.37Y",
+      "label": "Commerce de gros de café, thé, cacao et épices"
+    },
+    {
+      "code": "46.38Y",
+      "label": "Commerce de gros d’autres denrées alimentaires"
+    },
+    {
+      "code": "46.39Y",
+      "label": "Commerce de gros non spécialisé de denrées, boissons et tabac"
+    },
+    {
+      "code": "46.41Y",
+      "label": "Commerce de gros de textiles"
+    },
+    {
+      "code": "46.42Y",
+      "label": "Commerce de gros d’habillement et de chaussures"
+    },
+    {
+      "code": "46.43G",
+      "label": "Commerce de gros d’appareils de génie climatique"
+    },
+    {
+      "code": "46.43H",
+      "label": "Commerce de gros d’autres appareils électroménagers"
+    },
+    {
+      "code": "46.44Y",
+      "label": "Commerce de gros de vaisselle, verrerie et produits d’entretien"
+    },
+    {
+      "code": "46.45Y",
+      "label": "Commerce de gros de parfumerie et de produits de beauté"
+    },
+    {
+      "code": "46.46Y",
+      "label": "Commerce de gros de produits pharmaceutiques et médicaux"
+    },
+    {
+      "code": "46.47Y",
+      "label": "Commerce de gros de meubles à usage domestique, de bureau et de magasin, de tapis et d’appareils d’éclairage"
+    },
+    {
+      "code": "46.48Y",
+      "label": "Commerce de gros d’articles d’horlogerie et de bijouterie"
+    },
+    {
+      "code": "46.49Y",
+      "label": "Commerce de gros d’autres biens domestiques"
+    },
+    {
+      "code": "46.50Y",
+      "label": "Commerce de gros d’équipements de l’information et de la communication"
+    },
+    {
+      "code": "46.61Y",
+      "label": "Commerce de gros de matériel agricole"
+    },
+    {
+      "code": "46.62Y",
+      "label": "Commerce de gros de machines-outils"
+    },
+    {
+      "code": "46.63Y",
+      "label": "Commerce de gros de machines pour l’extraction, la construction et le génie civil"
+    },
+    {
+      "code": "46.64G",
+      "label": "Commerce de gros d’autre matériel électrique"
+    },
+    {
+      "code": "46.64H",
+      "label": "Commerce de gros de matériels de manutention et de levage"
+    },
+    {
+      "code": "46.64J",
+      "label": "Commerce de gros d’autres machines et équipements pour l’industrie et le transport"
+    },
+    {
+      "code": "46.64K",
+      "label": "Commerce de gros d’autres machines et équipements pour le commerce et les services"
+    },
+    {
+      "code": "46.71G",
+      "label": "Commerce de gros de véhicules automobiles légers (moins de 3,5 tonnes)"
+    },
+    {
+      "code": "46.71H",
+      "label": "Commerce de gros d’autres véhicules automobiles"
+    },
+    {
+      "code": "46.72Y",
+      "label": "Commerce de gros de pièces et accessoires de véhicules automobiles"
+    },
+    {
+      "code": "46.73Y",
+      "label": "Commerce de gros de motocycles et de pièces et accessoires pour motocycles"
+    },
+    {
+      "code": "46.81Y",
+      "label": "Commerce de gros de combustibles solides, liquides et gazeux et de produits annexes"
+    },
+    {
+      "code": "46.82Y",
+      "label": "Commerce de gros de minerais et de métaux"
+    },
+    {
+      "code": "46.83G",
+      "label": "Commerce de gros de bois et matériaux de construction"
+    },
+    {
+      "code": "46.83H",
+      "label": "Commerce de gros d’appareils sanitaires"
+    },
+    {
+      "code": "46.83J",
+      "label": "Commerce de gros de matériaux de décoration"
+    },
+    {
+      "code": "46.84G",
+      "label": "Commerce de gros de quincaillerie et de matériel de bricolage"
+    },
+    {
+      "code": "46.84H",
+      "label": "Commerce de gros de fournitures pour plomberie et chauffage"
+    },
+    {
+      "code": "46.85Y",
+      "label": "Commerce de gros de produits chimiques"
+    },
+    {
+      "code": "46.86Y",
+      "label": "Commerce de gros d’autres produits intermédiaires"
+    },
+    {
+      "code": "46.87Y",
+      "label": "Commerce de gros de déchets et débris"
+    },
+    {
+      "code": "46.89Y",
+      "label": "Autre commerce de gros spécialisé n.c.a."
+    },
+    {
+      "code": "46.90Y",
+      "label": "Commerce de gros non spécialisé"
+    },
+    {
+      "code": "47.11G",
+      "label": "Commerce de détail non spécialisé à prédominance alimentaire en magasin de moins de 120 m²"
+    },
+    {
+      "code": "47.11H",
+      "label": "Commerce de détail non spécialisé à prédominance alimentaire en magasin de 120 à 400 m² (supérette)"
+    },
+    {
+      "code": "47.11J",
+      "label": "Commerce de détail non spécialisé à prédominance alimentaire en magasin de 400 à 2500 m² (supermarché)"
+    },
+    {
+      "code": "47.11K",
+      "label": "Commerce de détail non spécialisé à prédominance alimentaire en magasin de plus de 2500 m² (hypermarché)"
+    },
+    {
+      "code": "47.11L",
+      "label": "Commerce de détail non spécialisé à prédominance alimentaire hors magasin"
+    },
+    {
+      "code": "47.12G",
+      "label": "Autre commerce de détail non spécialisé en magasin de plus de 2500 m² (grand magasin)"
+    },
+    {
+      "code": "47.12H",
+      "label": "Autre commerce de détail non spécialisé en magasin de moins de 2500 m² ou hors magasin"
+    },
+    {
+      "code": "47.21Y",
+      "label": "Commerce de détail de fruits et légumes"
+    },
+    {
+      "code": "47.22Y",
+      "label": "Commerce de détail de viande et de produits à base de viande"
+    },
+    {
+      "code": "47.23Y",
+      "label": "Commerce de détail de poisson, de crustacés et de mollusques"
+    },
+    {
+      "code": "47.24Y",
+      "label": "Commerce de détail de pain, de pâtisserie et de confiserie"
+    },
+    {
+      "code": "47.25Y",
+      "label": "Commerce de détail de boissons"
+    },
+    {
+      "code": "47.26Y",
+      "label": "Commerce de détail de produits à base de tabac"
+    },
+    {
+      "code": "47.27G",
+      "label": "Commerce de détail de produits laitiers et d'œufs"
+    },
+    {
+      "code": "47.27H",
+      "label": "Commerce de détail spécialisé d’autres produits d’épicerie et d’autres produits alimentaires n.c.a."
+    },
+    {
+      "code": "47.30Y",
+      "label": "Commerce de détail de carburants"
+    },
+    {
+      "code": "47.40Y",
+      "label": "Commerce de détail d’équipements de l’information et de la communication"
+    },
+    {
+      "code": "47.51Y",
+      "label": "Commerce de détail de textiles"
+    },
+    {
+      "code": "47.52G",
+      "label": "Commerce de détail de quincaillerie, de matériaux de construction et de bricolage, de peinture et de verre en magasin de moins de 400 m²"
+    },
+    {
+      "code": "47.52H",
+      "label": "Commerce de détail de quincaillerie, de matériaux de construction et de bricolage, de peinture et de verre en magasin de plus de 400 m² ou hors magasin"
+    },
+    {
+      "code": "47.53Y",
+      "label": "Commerce de détail de tapis, moquettes et revêtements de murs et de sols"
+    },
+    {
+      "code": "47.54Y",
+      "label": "Commerce de détail d’appareils électroménagers"
+    },
+    {
+      "code": "47.55G",
+      "label": "Commerce de détail de meubles"
+    },
+    {
+      "code": "47.55H",
+      "label": "Commerce de détail d'appareils d’éclairage, de vaisselle et d’autres équipements du foyer"
+    },
+    {
+      "code": "47.61Y",
+      "label": "Commerce de détail de livres"
+    },
+    {
+      "code": "47.62Y",
+      "label": "Commerce de détail de journaux et autres publications périodiques et de papeterie"
+    },
+    {
+      "code": "47.63Y",
+      "label": "Commerce de détail d’articles de sport"
+    },
+    {
+      "code": "47.64Y",
+      "label": "Commerce de détail de jeux et jouets"
+    },
+    {
+      "code": "47.69Y",
+      "label": "Commerce de détail de biens culturels et de loisirs n.c.a."
+    },
+    {
+      "code": "47.71Y",
+      "label": "Commerce de détail d’habillement"
+    },
+    {
+      "code": "47.72G",
+      "label": "Commerce de détail de chaussures"
+    },
+    {
+      "code": "47.72H",
+      "label": "Commerce de détail de maroquinerie et d'articles de voyage"
+    },
+    {
+      "code": "47.73Y",
+      "label": "Commerce de détail de produits pharmaceutiques"
+    },
+    {
+      "code": "47.74G",
+      "label": "Commerce de détail d'optique"
+    },
+    {
+      "code": "47.74H",
+      "label": "Commerce de détail d’autres articles médicaux et orthopédiques"
+    },
+    {
+      "code": "47.75Y",
+      "label": "Commerce de détail de parfumerie et de produits de beauté"
+    },
+    {
+      "code": "47.76Y",
+      "label": "Commerce de détail de fleurs, plantes, engrais, animaux de compagnie et aliments pour ces animaux"
+    },
+    {
+      "code": "47.77Y",
+      "label": "Commerce de détail d’articles d’horlogerie et de bijouterie"
+    },
+    {
+      "code": "47.78G",
+      "label": "Commerce de détail de charbons et combustibles"
+    },
+    {
+      "code": "47.78H",
+      "label": "Commerce de détail spécialisé d’autres biens neufs n.c.a."
+    },
+    {
+      "code": "47.79G",
+      "label": "Commerce de détail d’antiquités et livres anciens"
+    },
+    {
+      "code": "47.79H",
+      "label": "Commerce de détail d’autres biens d’occasion"
+    },
+    {
+      "code": "47.81Y",
+      "label": "Commerce de détail de véhicules automobiles"
+    },
+    {
+      "code": "47.82Y",
+      "label": "Commerce de détail de pièces et accessoires de véhicules automobiles"
+    },
+    {
+      "code": "47.83Y",
+      "label": "Commerce de détail de motocycles et de pièces et accessoires de motocycles"
+    },
+    {
+      "code": "47.91Y",
+      "label": "Activités de service d’intermédiation pour le commerce de détail non spécialisé"
+    },
+    {
+      "code": "47.92G",
+      "label": "Activités de service d’intermédiation pour le commerce de détail de véhicules automobiles"
+    },
+    {
+      "code": "47.92H",
+      "label": "Activités de service d’intermédiation pour le commerce de détail de journaux et de produits à base de tabac"
+    },
+    {
+      "code": "47.92J",
+      "label": "Activités de service d'intermédiation pour le commerce de détail spécialisé d’autres biens"
+    },
+    {
+      "code": "49.11Y",
+      "label": "Transport ferroviaire lourd de voyageurs"
+    },
+    {
+      "code": "49.12Y",
+      "label": "Autre transport ferroviaire de voyageurs"
+    },
+    {
+      "code": "49.20Y",
+      "label": "Transport ferroviaire de fret"
+    },
+    {
+      "code": "49.31G",
+      "label": "Transport régulier urbain et suburbain de voyageurs par route"
+    },
+    {
+      "code": "49.31H",
+      "label": "Autre transport régulier de voyageurs par route"
+    },
+    {
+      "code": "49.32Y",
+      "label": "Transport non régulier de voyageurs par route"
+    },
+    {
+      "code": "49.33G",
+      "label": "Transport de personnes par taxi"
+    },
+    {
+      "code": "49.33H",
+      "label": "Autre transport de personnes sur demande par véhicule avec chauffeur"
+    },
+    {
+      "code": "49.34Y",
+      "label": "Transport de voyageurs par téléphériques et remontées mécaniques"
+    },
+    {
+      "code": "49.39Y",
+      "label": "Autre transport terrestre de voyageurs n.c.a."
+    },
+    {
+      "code": "49.41G",
+      "label": "Transport routier de fret longue distance"
+    },
+    {
+      "code": "49.41H",
+      "label": "Transport routier de fret régional et de proximité"
+    },
+    {
+      "code": "49.41J",
+      "label": "Location de camions avec chauffeur"
+    },
+    {
+      "code": "49.42Y",
+      "label": "Services de déménagement"
+    },
+    {
+      "code": "49.50Y",
+      "label": "Transport par conduites"
+    },
+    {
+      "code": "50.10Y",
+      "label": "Transports maritimes et côtiers de passagers"
+    },
+    {
+      "code": "50.20Y",
+      "label": "Transports maritimes et côtiers de fret"
+    },
+    {
+      "code": "50.30Y",
+      "label": "Transports fluviaux de passagers"
+    },
+    {
+      "code": "50.40Y",
+      "label": "Transports fluviaux de fret"
+    },
+    {
+      "code": "51.10Y",
+      "label": "Transports aériens de passagers"
+    },
+    {
+      "code": "51.21Y",
+      "label": "Transports aériens de fret"
+    },
+    {
+      "code": "51.22Y",
+      "label": "Transports spatiaux"
+    },
+    {
+      "code": "52.10G",
+      "label": "Entreposage et stockage frigorifique"
+    },
+    {
+      "code": "52.10H",
+      "label": "Entreposage et stockage non frigorifique"
+    },
+    {
+      "code": "52.21Y",
+      "label": "Services auxiliaires des transports terrestres"
+    },
+    {
+      "code": "52.22Y",
+      "label": "Services auxiliaires des transports par eau"
+    },
+    {
+      "code": "52.23Y",
+      "label": "Services auxiliaires des transports aériens"
+    },
+    {
+      "code": "52.24G",
+      "label": "Manutention portuaire"
+    },
+    {
+      "code": "52.24H",
+      "label": "Manutention non portuaire"
+    },
+    {
+      "code": "52.25Y",
+      "label": "Activités de service logistique"
+    },
+    {
+      "code": "52.26Y",
+      "label": "Autres activités de soutien pour les transports"
+    },
+    {
+      "code": "52.31Y",
+      "label": "Activités de service d’intermédiation pour le transport de fret"
+    },
+    {
+      "code": "52.32Y",
+      "label": "Activités de service d’intermédiation pour le transport de passagers"
+    },
+    {
+      "code": "53.10Y",
+      "label": "Activités de poste dans le cadre d’une obligation de service universel"
+    },
+    {
+      "code": "53.20G",
+      "label": "Livraison de colis"
+    },
+    {
+      "code": "53.20H",
+      "label": "Livraison à domicile de repas et autres activités de poste et de courrier n.c.a."
+    },
+    {
+      "code": "53.30Y",
+      "label": "Activités de service d’intermédiation pour des activités de poste et de courrier"
+    },
+    {
+      "code": "55.10Y",
+      "label": "Hôtels et hébergement similaire"
+    },
+    {
+      "code": "55.20Y",
+      "label": "Hébergement touristique et autre hébergement de courte durée"
+    },
+    {
+      "code": "55.30Y",
+      "label": "Terrains de camping et parcs pour caravanes ou véhicules de loisirs"
+    },
+    {
+      "code": "55.40Y",
+      "label": "Activités de service d’intermédiation pour l’hébergement"
+    },
+    {
+      "code": "55.90Y",
+      "label": "Autres hébergements"
+    },
+    {
+      "code": "56.11G",
+      "label": "Restauration traditionnelle"
+    },
+    {
+      "code": "56.11H",
+      "label": "Cafétérias et autres libres services"
+    },
+    {
+      "code": "56.11J",
+      "label": "Restauration de type rapide"
+    },
+    {
+      "code": "56.12Y",
+      "label": "Activités de service de restauration mobile"
+    },
+    {
+      "code": "56.21Y",
+      "label": "Activités de traiteur événementiel"
+    },
+    {
+      "code": "56.22Y",
+      "label": "Activités de service contractuel de restauration et autres activités de service de restauration"
+    },
+    {
+      "code": "56.30Y",
+      "label": "Activités de débit de boissons"
+    },
+    {
+      "code": "56.40Y",
+      "label": "Activités de service d’intermédiation pour des activités de service de restauration"
+    },
+    {
+      "code": "58.11Y",
+      "label": "Édition de livres"
+    },
+    {
+      "code": "58.12Y",
+      "label": "Édition de journaux"
+    },
+    {
+      "code": "58.13Y",
+      "label": "Édition de revues et de périodiques"
+    },
+    {
+      "code": "58.19Y",
+      "label": "Autres activités d’édition, à l’exception de l’édition de logiciels"
+    },
+    {
+      "code": "58.21Y",
+      "label": "Édition de jeux vidéo"
+    },
+    {
+      "code": "58.29Y",
+      "label": "Édition d’autres logiciels"
+    },
+    {
+      "code": "59.11G",
+      "label": "Production de films et programmes audiovisuels"
+    },
+    {
+      "code": "59.11H",
+      "label": "Production de films institutionnels et publicitaires"
+    },
+    {
+      "code": "59.11J",
+      "label": "Production de films pour le cinéma"
+    },
+    {
+      "code": "59.11K",
+      "label": "Production de films et programmes d'animation"
+    },
+    {
+      "code": "59.12Y",
+      "label": "Post-production de films cinématographiques, de vidéos et de programmes de télévision"
+    },
+    {
+      "code": "59.13Y",
+      "label": "Distribution de films cinématographiques et de vidéos"
+    },
+    {
+      "code": "59.14Y",
+      "label": "Projection de films cinématographiques"
+    },
+    {
+      "code": "59.20Y",
+      "label": "Enregistrement sonore et édition musicale"
+    },
+    {
+      "code": "60.10Y",
+      "label": "Radiodiffusion et activités de distribution de contenu audio"
+    },
+    {
+      "code": "60.20G",
+      "label": "Programmation de télévision et télédiffusion"
+    },
+    {
+      "code": "60.20H",
+      "label": "Édition de services de médias à la demande"
+    },
+    {
+      "code": "60.31Y",
+      "label": "Activités d’agence de presse"
+    },
+    {
+      "code": "60.39Y",
+      "label": "Autres activités de distribution de contenu"
+    },
+    {
+      "code": "61.10Y",
+      "label": "Activités de télécommunications filaires, sans fil et satellitaires"
+    },
+    {
+      "code": "61.20Y",
+      "label": "Activités de revente de télécommunications et activités de service d’intermédiation pour les télécommunications"
+    },
+    {
+      "code": "61.90Y",
+      "label": "Autres activités de télécommunications"
+    },
+    {
+      "code": "62.10Y",
+      "label": "Activités de programmation informatique"
+    },
+    {
+      "code": "62.20G",
+      "label": "Conseil en systèmes et logiciels informatiques"
+    },
+    {
+      "code": "62.20H",
+      "label": "Gestion d'installations informatiques et maintenance de systèmes et d’applications informatiques"
+    },
+    {
+      "code": "62.90Y",
+      "label": "Autres activités de service informatique"
+    },
+    {
+      "code": "63.10Y",
+      "label": "Infrastructure informatique, traitement de données, hébergement et activités connexes"
+    },
+    {
+      "code": "63.91Y",
+      "label": "Activités de portail de recherche sur le web"
+    },
+    {
+      "code": "63.92Y",
+      "label": "Autres activités de service d’information"
+    },
+    {
+      "code": "64.11Y",
+      "label": "Activités de banque centrale"
+    },
+    {
+      "code": "64.19Y",
+      "label": "Autre intermédiation monétaire"
+    },
+    {
+      "code": "64.21Y",
+      "label": "Activités de société holding"
+    },
+    {
+      "code": "64.22Y",
+      "label": "Activités de conduit de financement"
+    },
+    {
+      "code": "64.31Y",
+      "label": "Activités de fonds d’investissement sur le marché monétaire ou non monétaire"
+    },
+    {
+      "code": "64.32Y",
+      "label": "Activités de fiducie, comptes de patrimoine et d’agence"
+    },
+    {
+      "code": "64.91Y",
+      "label": "Crédit-bail"
+    },
+    {
+      "code": "64.92Y",
+      "label": "Autre distribution de crédit"
+    },
+    {
+      "code": "64.99Y",
+      "label": "Autres activités des services financiers, hors assurance et fonds de pension, n.c.a."
+    },
+    {
+      "code": "65.11Y",
+      "label": "Assurance vie"
+    },
+    {
+      "code": "65.12Y",
+      "label": "Assurances non-vie"
+    },
+    {
+      "code": "65.20Y",
+      "label": "Réassurance"
+    },
+    {
+      "code": "65.30Y",
+      "label": "Fonds de pension"
+    },
+    {
+      "code": "66.11Y",
+      "label": "Administration de marchés financiers"
+    },
+    {
+      "code": "66.12Y",
+      "label": "Courtage de valeurs mobilières et de matières premières"
+    },
+    {
+      "code": "66.19G",
+      "label": "Activités des unités non productives support de patrimoine mobilier"
+    },
+    {
+      "code": "66.19H",
+      "label": "Autres activités auxiliaires de services financiers, hors assurance et caisses de retraite, n.c.a."
+    },
+    {
+      "code": "66.21Y",
+      "label": "Évaluation des risques et dommages"
+    },
+    {
+      "code": "66.22Y",
+      "label": "Activités des agents et courtiers d’assurances"
+    },
+    {
+      "code": "66.29Y",
+      "label": "Activités auxiliaires d’assurance et de fonds de pension n.c.a."
+    },
+    {
+      "code": "66.30Y",
+      "label": "Activités de gestion de fonds"
+    },
+    {
+      "code": "68.11Y",
+      "label": "Achat et vente de biens propres"
+    },
+    {
+      "code": "68.12Y",
+      "label": "Promotion immobilière"
+    },
+    {
+      "code": "68.20G",
+      "label": "Location de logements"
+    },
+    {
+      "code": "68.20H",
+      "label": "Location et exploitation d'autres biens immobiliers propres ou loués"
+    },
+    {
+      "code": "68.31Y",
+      "label": "Activités de service d’intermédiation pour les activités immobilières"
+    },
+    {
+      "code": "68.32G",
+      "label": "Activités des unités non productives support de patrimoine immobilier"
+    },
+    {
+      "code": "68.32H",
+      "label": "Autres activités immobilières pour compte de tiers n.c.a."
+    },
+    {
+      "code": "69.10Y",
+      "label": "Activités juridiques"
+    },
+    {
+      "code": "69.20Y",
+      "label": "Activités de comptabilité, de tenue de comptes et d’audit ; conseil fiscal"
+    },
+    {
+      "code": "70.10Y",
+      "label": "Activités des sièges sociaux"
+    },
+    {
+      "code": "70.20Y",
+      "label": "Activités de conseil pour les affaires et autre conseil de gestion"
+    },
+    {
+      "code": "71.11Y",
+      "label": "Activités d’architecture"
+    },
+    {
+      "code": "71.12Y",
+      "label": "Activités d’ingénierie et de conseil technique connexe"
+    },
+    {
+      "code": "71.20G",
+      "label": "Contrôle technique des véhicules"
+    },
+    {
+      "code": "71.20H",
+      "label": "Analyses, essais et inspections techniques"
+    },
+    {
+      "code": "72.10G",
+      "label": "Recherche et développement en biotechnologies"
+    },
+    {
+      "code": "72.10H",
+      "label": "Recherche et développement en autres sciences physiques et naturelles"
+    },
+    {
+      "code": "72.20Y",
+      "label": "Recherche et développement en sciences humaines et sociales"
+    },
+    {
+      "code": "73.11Y",
+      "label": "Activités d’agence de publicité"
+    },
+    {
+      "code": "73.12Y",
+      "label": "Régie publicitaire de médias"
+    },
+    {
+      "code": "73.20Y",
+      "label": "Études de marché et sondages"
+    },
+    {
+      "code": "73.30Y",
+      "label": "Activités de relations publiques et de communication"
+    },
+    {
+      "code": "74.11Y",
+      "label": "Activités de design pour la création de mode ou les produits industriels"
+    },
+    {
+      "code": "74.12Y",
+      "label": "Activités de design graphique et de communication visuelle"
+    },
+    {
+      "code": "74.13Y",
+      "label": "Activités de design d’intérieur"
+    },
+    {
+      "code": "74.14Y",
+      "label": "Autres activités spécialisées de design"
+    },
+    {
+      "code": "74.20Y",
+      "label": "Activités photographiques"
+    },
+    {
+      "code": "74.30Y",
+      "label": "Activités de traduction et d’interprétation"
+    },
+    {
+      "code": "74.91Y",
+      "label": "Activités de courtage et de marketing de brevets"
+    },
+    {
+      "code": "74.99Y",
+      "label": "Toutes les autres activités spécialisées, scientifiques et techniques n.c.a."
+    },
+    {
+      "code": "75.00Y",
+      "label": "Activités vétérinaires"
+    },
+    {
+      "code": "77.11Y",
+      "label": "Location et location-bail de voitures et véhicules automobiles légers"
+    },
+    {
+      "code": "77.12Y",
+      "label": "Location et location-bail de camions"
+    },
+    {
+      "code": "77.21Y",
+      "label": "Location et location-bail d’articles de loisirs et de sport"
+    },
+    {
+      "code": "77.22Y",
+      "label": "Location et location-bail d’autres biens personnels et domestiques"
+    },
+    {
+      "code": "77.31Y",
+      "label": "Location et location-bail de matériel agricole"
+    },
+    {
+      "code": "77.32Y",
+      "label": "Location et location-bail de machines et équipements pour la construction et le génie civil"
+    },
+    {
+      "code": "77.33Y",
+      "label": "Location et location-bail de machines et équipements de bureau et d’ordinateurs"
+    },
+    {
+      "code": "77.34Y",
+      "label": "Location et location-bail de matériels de transport par eau"
+    },
+    {
+      "code": "77.35Y",
+      "label": "Location et location-bail de matériels de transport aérien"
+    },
+    {
+      "code": "77.39Y",
+      "label": "Location et location-bail d’autres machines, équipements et biens n.c.a."
+    },
+    {
+      "code": "77.40G",
+      "label": "Services de franchise ou de licence de marques"
+    },
+    {
+      "code": "77.40H",
+      "label": "Autre location-bail de propriété intellectuelle et de produits similaires, à l'exception des œuvres soumises à copyright"
+    },
+    {
+      "code": "77.51Y",
+      "label": "Activités de service d’intermédiation pour la location et la location-bail de voitures, camping-cars et caravanes"
+    },
+    {
+      "code": "77.52Y",
+      "label": "Activités de service d’intermédiation pour la location et la location-bail d’autres biens corporels et d’immobilisations incorporelles non financières"
+    },
+    {
+      "code": "78.10Y",
+      "label": "Activités des agences de placement de main-d’œuvre"
+    },
+    {
+      "code": "78.20G",
+      "label": "Activités d’agence de travail temporaire"
+    },
+    {
+      "code": "78.20H",
+      "label": "Autre mise à disposition de ressources humaines"
+    },
+    {
+      "code": "79.11Y",
+      "label": "Activités d’agence de voyage"
+    },
+    {
+      "code": "79.12Y",
+      "label": "Activités de voyagiste"
+    },
+    {
+      "code": "79.90Y",
+      "label": "Autres activités de service de réservation et activités connexes"
+    },
+    {
+      "code": "80.01Y",
+      "label": "Activités d’investigation et de sécurité privée"
+    },
+    {
+      "code": "80.09Y",
+      "label": "Activités de sécurité n.c.a."
+    },
+    {
+      "code": "81.10Y",
+      "label": "Activités de soutien combinées pour les installations"
+    },
+    {
+      "code": "81.21Y",
+      "label": "Nettoyage courant des bâtiments"
+    },
+    {
+      "code": "81.22Y",
+      "label": "Autres activités de nettoyage des bâtiments et nettoyage industriel"
+    },
+    {
+      "code": "81.23G",
+      "label": "Désinfection, désinsectisation, dératisation"
+    },
+    {
+      "code": "81.23H",
+      "label": "Autres activités de nettoyage n.c.a."
+    },
+    {
+      "code": "81.30Y",
+      "label": "Activités de service d’aménagement paysager"
+    },
+    {
+      "code": "82.10Y",
+      "label": "Activités de service de bureau et de soutien administratif"
+    },
+    {
+      "code": "82.20Y",
+      "label": "Activités de centre d’appels"
+    },
+    {
+      "code": "82.30Y",
+      "label": "Organisation de salons professionnels et congrès"
+    },
+    {
+      "code": "82.40Y",
+      "label": "Activités de service d’intermédiation pour des services de soutien aux entreprises n.c.a."
+    },
+    {
+      "code": "82.91Y",
+      "label": "Activités d’agence de recouvrement et de bureau de crédit"
+    },
+    {
+      "code": "82.92Y",
+      "label": "Activités de conditionnement"
+    },
+    {
+      "code": "82.99Y",
+      "label": "Autres activités de service de soutien aux entreprises n.c.a."
+    },
+    {
+      "code": "84.11Y",
+      "label": "Activités d’administration publique générale"
+    },
+    {
+      "code": "84.12Y",
+      "label": "Réglementation des soins de santé, de l’enseignement, des services culturels et des autres services sociaux"
+    },
+    {
+      "code": "84.13Y",
+      "label": "Réglementation et contribution à l’amélioration de l’efficacité des activités économiques"
+    },
+    {
+      "code": "84.21Y",
+      "label": "Affaires étrangères"
+    },
+    {
+      "code": "84.22Y",
+      "label": "Défense"
+    },
+    {
+      "code": "84.23Y",
+      "label": "Justice"
+    },
+    {
+      "code": "84.24Y",
+      "label": "Activités d’ordre public et de sécurité civile"
+    },
+    {
+      "code": "84.25Y",
+      "label": "Activités de service d’incendie et de secours"
+    },
+    {
+      "code": "84.30G",
+      "label": "Activités générales de sécurité sociale"
+    },
+    {
+      "code": "84.30H",
+      "label": "Gestion des retraites complémentaires"
+    },
+    {
+      "code": "84.30J",
+      "label": "Distribution sociale de revenus"
+    },
+    {
+      "code": "85.10Y",
+      "label": "Enseignement pré-primaire"
+    },
+    {
+      "code": "85.20Y",
+      "label": "Enseignement primaire"
+    },
+    {
+      "code": "85.31Y",
+      "label": "Enseignement secondaire général"
+    },
+    {
+      "code": "85.32Y",
+      "label": "Enseignement secondaire professionnel"
+    },
+    {
+      "code": "85.33Y",
+      "label": "Enseignement post-secondaire non supérieur"
+    },
+    {
+      "code": "85.40Y",
+      "label": "Enseignement supérieur"
+    },
+    {
+      "code": "85.51Y",
+      "label": "Enseignement de disciplines sportives et d’activités de loisirs"
+    },
+    {
+      "code": "85.52Y",
+      "label": "Enseignement culturel"
+    },
+    {
+      "code": "85.53Y",
+      "label": "Enseignement de la conduite"
+    },
+    {
+      "code": "85.59G",
+      "label": "Formation continue d'adultes"
+    },
+    {
+      "code": "85.59H",
+      "label": "Tous les autres enseignements n.c.a."
+    },
+    {
+      "code": "85.61Y",
+      "label": "Activités de service d’intermédiation dans le domaine de l’appui scolaire et du tutorat"
+    },
+    {
+      "code": "85.69Y",
+      "label": "Activités de soutien à l’enseignement n.c.a."
+    },
+    {
+      "code": "86.10Y",
+      "label": "Activités hospitalières"
+    },
+    {
+      "code": "86.21Y",
+      "label": "Activités de médecine générale"
+    },
+    {
+      "code": "86.22Y",
+      "label": "Activités de médecine spécialisée"
+    },
+    {
+      "code": "86.23Y",
+      "label": "Activités de soins dentaires"
+    },
+    {
+      "code": "86.91Y",
+      "label": "Activités d’imagerie médicale et de laboratoire d’analyse médicale"
+    },
+    {
+      "code": "86.92Y",
+      "label": "Transport de patients par ambulance"
+    },
+    {
+      "code": "86.93Y",
+      "label": "Activités des psychologues et psychothérapeutes, à l’exception des médecins"
+    },
+    {
+      "code": "86.94G",
+      "label": "Activités de soins infirmiers"
+    },
+    {
+      "code": "86.94H",
+      "label": "Activités de maïeutique"
+    },
+    {
+      "code": "86.95Y",
+      "label": "Activités de physiothérapie"
+    },
+    {
+      "code": "86.96Y",
+      "label": "Activités de médecine traditionnelle, complémentaire et alternative"
+    },
+    {
+      "code": "86.97Y",
+      "label": "Activités de service d’intermédiation pour les services médicaux, dentaires et autres services pour la santé humaine"
+    },
+    {
+      "code": "86.99Y",
+      "label": "Autres activités pour la santé humaine n.c.a."
+    },
+    {
+      "code": "87.10G",
+      "label": "Activités d’hébergement médicalisé pour personnes âgées"
+    },
+    {
+      "code": "87.10H",
+      "label": "Activités d’hébergement médicalisé pour enfants en situation de handicap"
+    },
+    {
+      "code": "87.10J",
+      "label": "Activités d’hébergement médicalisé pour adultes en situation de handicap et autres activités d’hébergement médicalisé"
+    },
+    {
+      "code": "87.20G",
+      "label": "Activités d’hébergement social pour personnes souffrant de maladie mentale"
+    },
+    {
+      "code": "87.20H",
+      "label": "Activités d’hébergement social pour personnes souffrant de toxicomanie"
+    },
+    {
+      "code": "87.30G",
+      "label": "Activités d’hébergement social pour personnes âgées"
+    },
+    {
+      "code": "87.30H",
+      "label": "Activités d’hébergement social pour personnes en situation de handicap physique"
+    },
+    {
+      "code": "87.91Y",
+      "label": "Activités de service d’intermédiation pour des activités de soins en établissement résidentiel"
+    },
+    {
+      "code": "87.99G",
+      "label": "Activités d’hébergement social pour enfants en difficulté"
+    },
+    {
+      "code": "87.99H",
+      "label": "Activités d’hébergement social pour adultes et familles en difficulté et autres activités d’hébergement social n.c.a."
+    },
+    {
+      "code": "88.10G",
+      "label": "Activités d’action sociale à domicile"
+    },
+    {
+      "code": "88.10H",
+      "label": "Activités d’accueil ou d’accompagnement sans hébergement d’adultes en situation de handicap ou de personnes âgées"
+    },
+    {
+      "code": "88.10J",
+      "label": "Activités de réadaptation professionnelle et réinsertion, aide par le travail"
+    },
+    {
+      "code": "88.91G",
+      "label": "Accueil de jeunes enfants en structure collective"
+    },
+    {
+      "code": "88.91H",
+      "label": "Accueil de jeunes enfants à domicile"
+    },
+    {
+      "code": "88.91J",
+      "label": "Accueil ou accompagnement sans hébergement d’enfants en situation de handicap"
+    },
+    {
+      "code": "88.99G",
+      "label": "Autre accueil ou accompagnement sans hébergement d’enfants et d’adolescents"
+    },
+    {
+      "code": "88.99H",
+      "label": "Toutes les autres activités d’action sociale sans hébergement n.c.a."
+    },
+    {
+      "code": "90.11Y",
+      "label": "Activités de création littéraire et de composition musicale"
+    },
+    {
+      "code": "90.12Y",
+      "label": "Activités de création en arts visuels"
+    },
+    {
+      "code": "90.13Y",
+      "label": "Autres activités de création artistique"
+    },
+    {
+      "code": "90.20Y",
+      "label": "Activités de spectacle"
+    },
+    {
+      "code": "90.31G",
+      "label": "Gestion d’installations et de lieux de production et de diffusion des arts visuels"
+    },
+    {
+      "code": "90.31H",
+      "label": "Gestion de salles de spectacle vivant"
+    },
+    {
+      "code": "90.39G",
+      "label": "Activités de production et organisation d'évènements culturels"
+    },
+    {
+      "code": "90.39H",
+      "label": "Activités de soutien technique aux spectacles et aux événements culturels"
+    },
+    {
+      "code": "91.11Y",
+      "label": "Activités des bibliothèques"
+    },
+    {
+      "code": "91.12Y",
+      "label": "Activités des centres d’archives"
+    },
+    {
+      "code": "91.21Y",
+      "label": "Activités des musées et collections"
+    },
+    {
+      "code": "91.22Y",
+      "label": "Activité des monuments et sites historiques"
+    },
+    {
+      "code": "91.30Y",
+      "label": "Conservation, restauration et autres activités de soutien pour la préservation du patrimoine culturel"
+    },
+    {
+      "code": "91.41Y",
+      "label": "Activités de gestion de jardins botaniques et zoologiques"
+    },
+    {
+      "code": "91.42Y",
+      "label": "Activités de gestion de réserves naturelles"
+    },
+    {
+      "code": "92.00Y",
+      "label": "Activités de jeux d’argent et de paris"
+    },
+    {
+      "code": "93.11Y",
+      "label": "Gestion d’installations sportives"
+    },
+    {
+      "code": "93.12Y",
+      "label": "Activités des clubs de sports"
+    },
+    {
+      "code": "93.13Y",
+      "label": "Activités des centres de fitness"
+    },
+    {
+      "code": "93.19Y",
+      "label": "Autres activités sportives n.c.a."
+    },
+    {
+      "code": "93.21Y",
+      "label": "Activités des parcs d’attractions et parcs à thème"
+    },
+    {
+      "code": "93.29Y",
+      "label": "Activités récréatives et de loisirs n.c.a."
+    },
+    {
+      "code": "94.11Y",
+      "label": "Activités des organisations patronales et des chambres représentatives"
+    },
+    {
+      "code": "94.12Y",
+      "label": "Activités des organisations professionnelles"
+    },
+    {
+      "code": "94.20Y",
+      "label": "Activités des syndicats de salariés"
+    },
+    {
+      "code": "94.91Y",
+      "label": "Activités des organisations religieuses"
+    },
+    {
+      "code": "94.92Y",
+      "label": "Activités des organisations politiques"
+    },
+    {
+      "code": "94.99Y",
+      "label": "Activités des organisations associatives n.c.a."
+    },
+    {
+      "code": "95.10Y",
+      "label": "Réparation et entretien d’ordinateurs et d’équipements de communication"
+    },
+    {
+      "code": "95.21Y",
+      "label": "Réparation et entretien de produits électroniques grand public"
+    },
+    {
+      "code": "95.22Y",
+      "label": "Réparation et entretien d’appareils électroménagers et d’équipements pour la maison et le jardin"
+    },
+    {
+      "code": "95.23Y",
+      "label": "Réparation et entretien de chaussures et d’articles en cuir"
+    },
+    {
+      "code": "95.24Y",
+      "label": "Réparation et entretien de meubles et d’équipements du foyer"
+    },
+    {
+      "code": "95.25Y",
+      "label": "Réparation et entretien d’articles d’horlogerie et de bijouterie"
+    },
+    {
+      "code": "95.29G",
+      "label": "Réparation et entretien de cycles et autres engins de la mobilité douce"
+    },
+    {
+      "code": "95.29H",
+      "label": "Réparation et entretien de tous les autres biens personnels ou domestiques n.c.a."
+    },
+    {
+      "code": "95.31G",
+      "label": "Réparation et entretien de véhicules automobiles légers (moins de 3,5 tonnes)"
+    },
+    {
+      "code": "95.31H",
+      "label": "Réparation et entretien d'autres véhicules automobiles"
+    },
+    {
+      "code": "95.32Y",
+      "label": "Réparation et entretien de motocycles"
+    },
+    {
+      "code": "95.40Y",
+      "label": "Activités de service d’intermédiation pour la réparation et l’entretien d’ordinateurs, de biens personnels et domestiques et d’automobiles et motocycles"
+    },
+    {
+      "code": "96.10G",
+      "label": "Blanchisserie-teinturerie de gros"
+    },
+    {
+      "code": "96.10H",
+      "label": "Blanchisserie-teinturerie de détail"
+    },
+    {
+      "code": "96.21G",
+      "label": "Coiffure et activités de barbier en salon"
+    },
+    {
+      "code": "96.21H",
+      "label": "Coiffure et activités de barbier hors salon"
+    },
+    {
+      "code": "96.22Y",
+      "label": "Soins de beauté et autres activités de traitement esthétique"
+    },
+    {
+      "code": "96.23Y",
+      "label": "Activités de spa, de sauna et de bain de vapeur"
+    },
+    {
+      "code": "96.30Y",
+      "label": "Services funéraires et activités connexes"
+    },
+    {
+      "code": "96.40Y",
+      "label": "Activités de service d’intermédiation pour des services aux personnes"
+    },
+    {
+      "code": "96.91Y",
+      "label": "Activités d’offre de services domestiques aux personnes"
+    },
+    {
+      "code": "96.99G",
+      "label": "Services pour animaux de compagnie"
+    },
+    {
+      "code": "96.99H",
+      "label": "Toutes les autres activités de service aux personnes n.c.a."
+    },
+    {
+      "code": "97.00Y",
+      "label": "Activités des ménages en tant qu’employeurs de personnel domestique"
+    },
+    {
+      "code": "98.10Y",
+      "label": "Activités indifférenciées des ménages en tant que producteurs de biens pour usage propre"
+    },
+    {
+      "code": "98.20Y",
+      "label": "Activités indifférenciées des ménages en tant que producteurs de services pour usage propre"
+    },
+    {
+      "code": "99.00Y",
+      "label": "Activités des organisations et organismes extraterritoriaux"
+    }
+  ]
+}

@@ -27,6 +27,16 @@ export * from './shared/ConsoleExportLogger';
 export * from './shared/StatutMapper';
 export * from './shared/TypeAideMapper';
 
+// NAF : NAF 2025 nomenclature, NAF rév. 2 → NAF 2025 conversion (upstream) and change report
+export * from './naf/naf-data.types';
+export * from './naf/Naf2025Nomenclature';
+export * from './naf/NafRev2Nomenclature';
+export * from './naf/NafRev2ToNaf2025Converter';
+export * from './naf/NafChangeAnalyzer';
+export * from './naf/report/NafChangeReport';
+export * from './naf/report/NafChangeReportCsv';
+export * from './naf/report/NafChangeReportMarkdown';
+
 // AGIR triple export (index + détail R2DA + pivot ADEME)
 export * from './agir/agir-liste.types';
 export * from './agir/agir-detail.types';
