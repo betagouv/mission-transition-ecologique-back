@@ -39,6 +39,7 @@ import type { TeeProject } from '../src/tee/tee-project.schema'
 import { TeeProjectRecords, type RejectedTeeProject } from '../src/tee/TeeProjectRecords'
 import { UpstreamFallbackSettings } from '../src/tee/UpstreamFallbackSettings'
 import { UpstreamJsonSource } from '../src/tee/UpstreamJsonSource'
+import { UpstreamNafSettings } from '../src/naf/UpstreamNafSettings'
 
 const REMOTE = process.argv.includes('--remote')
 const ALLOW_MASS_REMOVAL = process.argv.includes('--allow-mass-removal')
@@ -115,7 +116,7 @@ async function main(): Promise<void> {
   const service = new CanonicalProjectService(repository)
 
   // Phase 1: map every upstream record to a canonical input.
-  const importer = new TeeProjectImporter()
+  const importer = new TeeProjectImporter({ upstreamNaf: UpstreamNafSettings.fromEnv() })
   const inputs = importer.importMany(records, new Date().toISOString())
   const inputsBySlug = new Map(inputs.map((input) => [input.slug, input]))
 

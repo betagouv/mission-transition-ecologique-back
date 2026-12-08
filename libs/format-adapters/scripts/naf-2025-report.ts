@@ -9,6 +9,7 @@ import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { NafRev2Nomenclature } from '../src/naf/NafRev2Nomenclature'
+import { UpstreamNafSettings } from '../src/naf/UpstreamNafSettings'
 import { NafChangeReport, type NafChangeSubject } from '../src/naf/report/NafChangeReport'
 import { NafChangeReportCsv } from '../src/naf/report/NafChangeReportCsv'
 import { NafChangeReportMarkdown } from '../src/naf/report/NafChangeReportMarkdown'
@@ -85,6 +86,9 @@ function subjects(programs: UpstreamProgram[], projects: UpstreamProject[]): Naf
 }
 
 async function main(): Promise<void> {
+  if (!UpstreamNafSettings.fromEnv().convertsFromNafRev2()) {
+    throw new Error("l'amont est déclaré en NAF 2025 (TEE_UPSTREAM_NAF_NOMENCLATURE) : il n'y a plus rien à convertir")
+  }
   const { programs, projects, source } = await load()
   const report = NafChangeReport.build(subjects(programs, projects), source, new Date().toISOString().slice(0, 10))
   mkdirSync(OUT_DIR, { recursive: true })

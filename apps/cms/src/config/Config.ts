@@ -1,4 +1,4 @@
-import { UpstreamFallbackSettings } from '@tee-backoffice/format-adapters'
+import { UpstreamFallbackSettings, UpstreamNafSettings } from '@tee-backoffice/format-adapters'
 import { DeployDatabaseResetSettings } from './DeployDatabaseResetSettings'
 
 export interface ObjectStorageSettings {
@@ -52,6 +52,11 @@ export class Config {
   /** Local copy of the upstream files as a fallback: opt-in (TEE_UPSTREAM_LOCAL_FALLBACK), refused on Scalingo. */
   static upstreamFallback(): UpstreamFallbackSettings {
     return UpstreamFallbackSettings.fromEnv(process.env)
+  }
+
+  /** Nomenclature of the upstream NAF codes (TEE_UPSTREAM_NAF_NOMENCLATURE): NAF rév. 2 by default, converted at import. */
+  static upstreamNaf(): UpstreamNafSettings {
+    return UpstreamNafSettings.fromEnv(process.env)
   }
 
   /** Database wipe and reseed at deploy time (preprod only, see the settings class). */

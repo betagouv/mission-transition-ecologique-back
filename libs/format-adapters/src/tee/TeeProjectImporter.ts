@@ -4,6 +4,7 @@ import { SlugCanonicalId } from './SlugCanonicalId'
 import type { TeeProject } from './tee-project.schema'
 import { UpstreamAssetSource } from './UpstreamAssetSource'
 import { NafRev2ToNaf2025Converter } from '../naf/NafRev2ToNaf2025Converter'
+import { UpstreamNafSettings } from '../naf/UpstreamNafSettings'
 import { NafSectorPriorityConverter } from '../naf/NafSectorPriorityConverter'
 
 type ImageInput = NonNullable<CanonicalProjectInput['image']>
@@ -16,6 +17,8 @@ type SeoInput = NonNullable<CanonicalProjectInput['seo']>
 export interface TeeProjectImporterOptions {
   /** Base URL of the upstream front's public folder. Defaults to the one of `UpstreamAssetSource`. */
   assetsBaseUrl?: string
+  /** Nomenclature of the upstream NAF codes (ADR 0017). Default: NAF rév. 2, converted to NAF 2025. */
+  upstreamNaf?: UpstreamNafSettings
 }
 
 /**
@@ -25,7 +28,8 @@ export interface TeeProjectImporterOptions {
  *
  * Pure transformation, no validation (that is the role of
  * `CanonicalProjectValidator`). Upstream NAF codes (sectors, priority keys) are
- * NAF rév. 2 and converted to NAF 2025 here (ADR 0017). An optional block with nothing in it is left
+ * NAF rév. 2, converted to NAF 2025 here, unless upstream is declared NAF 2025
+ * (`UpstreamNafSettings`, ADR 0017). An optional block with nothing in it is left
  * out, since the canonical schema would accept it empty. What cannot be carried
  * over is reported through {@link warnings}, never dropped silently.
  */
@@ -34,8 +38,11 @@ export class TeeProjectImporter {
   private collected: string[] = []
   private unusableImages = new Map<string, string>()
 
+  private readonly upstreamNaf: UpstreamNafSettings
+
   constructor(options: TeeProjectImporterOptions = {}) {
     this.assets = new UpstreamAssetSource({ baseUrl: options.assetsBaseUrl })
+    this.upstreamNaf = options.upstreamNaf ?? UpstreamNafSettings.nafRev2()
   }
 
   /** Warnings of the last {@link importMany} run. */
@@ -149,15 +156,21 @@ export class TeeProjectImporter {
   }
 
   /**
-   * NAF rév. 2 sections → NAF 2025 (majority rule, ADR 0017). An unknown letter
-   * is kept as is, for the validation to refuse it rather than lose it silently.
+   * NAF rév. 2 sections → NAF 2025 (majority rule, ADR 0017), or taken as is
+   * from an upstream declared NAF 2025. An unknown letter is kept as is, for
+   * the validation to refuse it rather than lose it silently.
    */
   private sectors(sectors: readonly string[]): string[] {
-    return NafRev2ToNaf2025Converter.convertCodes(sectors)
+    return this.upstreamNaf.convertsFromNafRev2() ? NafRev2ToNaf2025Converter.convertCodes(sectors) : [...new Set(sectors)]
   }
 
   /** Priority keys are NAF rév. 2 sections or codes, converted by {@link NafSectorPriorityConverter}. */
   private sectorPriorities(project: TeeProject, bySector: Record<string, number>): { code_naf: string; priorite: number }[] {
+    if (!this.upstreamNaf.convertsFromNafRev2()) {
+      return Object.keys(bySector)
+        .sort()
+        .map((code) => ({ code_naf: code, priorite: bySector[code] ?? 0 }))
+    }
     const { priorities, notes } = NafSectorPriorityConverter.convert(
       Object.entries(bySector).map(([code, priority]) => ({ code, priority })),
     )

@@ -4,14 +4,16 @@ import { ThemeMapper } from '../shared/ThemeMapper'
 import { TypeAideMapper } from '../shared/TypeAideMapper'
 import { UpstreamAmountLabels } from './UpstreamAmountLabels'
 import { NafRev2ToNaf2025Converter } from '../naf/NafRev2ToNaf2025Converter'
+import { UpstreamNafSettings } from '../naf/UpstreamNafSettings'
 
 export interface TeeImporterOptions {
   /**
-   * Converts the upstream NAF rév. 2 sections to NAF 2025. Default: true. Off
-   * only to re-read a file the back-office wrote itself (`TeeExporter`
-   * self-check), already in NAF 2025.
+   * Nomenclature of the NAF sections read (ADR 0017). Default: NAF rév. 2,
+   * converted to NAF 2025. NAF 2025 is read as is: upstream once it has
+   * switched (`TEE_UPSTREAM_NAF_NOMENCLATURE`), or a file the back-office wrote
+   * itself (`TeeExporter` self-check).
    */
-  convertNafRev2?: boolean
+  upstreamNaf?: UpstreamNafSettings
 }
 
 type EligibiliteInput = NonNullable<CanonicalProgramInput['eligibilite']>
@@ -50,14 +52,15 @@ interface SourceCompany {
  * `date_mise_a_jour`) are filled with placeholders: they are never re-emitted on
  * export, so they don't affect the round-trip.
  *
- * Upstream NAF sections are NAF rév. 2: they are converted to NAF 2025 here, the
- * only place where they enter the back-office (ADR 0017).
+ * Upstream NAF sections are NAF rév. 2 unless declared NAF 2025
+ * (`UpstreamNafSettings`): they are converted to NAF 2025 here, the only place
+ * where they enter the back-office (ADR 0017).
  */
 export class TeeImporter {
-  private readonly convertNafRev2: boolean
+  private readonly upstreamNaf: UpstreamNafSettings
 
   constructor(options: TeeImporterOptions = {}) {
-    this.convertNafRev2 = options.convertNafRev2 ?? true
+    this.upstreamNaf = options.upstreamNaf ?? UpstreamNafSettings.nafRev2()
   }
 
   // A real cuid2 (round-trip-safe placeholder): `id` is never re-emitted by the
@@ -98,7 +101,7 @@ export class TeeImporter {
    * as is, for the pivot validation to refuse it rather than lose it silently.
    */
   private nafSections(sections: readonly string[]): string[] {
-    return this.convertNafRev2 ? NafRev2ToNaf2025Converter.convertCodes(sections) : [...sections]
+    return this.upstreamNaf.convertsFromNafRev2() ? NafRev2ToNaf2025Converter.convertCodes(sections) : [...new Set(sections)]
   }
 
   import(record: TeeRecord): CanonicalProgramInput {

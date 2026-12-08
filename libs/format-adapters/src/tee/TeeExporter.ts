@@ -16,6 +16,7 @@ import { NafSectionResolver } from '../shared/NafSectionResolver'
 import { TerritoryNameResolver } from '../shared/TerritoryNameResolver'
 import { ThemeMapper } from '../shared/ThemeMapper'
 import { TypeAideMapper } from '../shared/TypeAideMapper'
+import { UpstreamNafSettings } from '../naf/UpstreamNafSettings'
 import { TeeImporter } from './TeeImporter'
 import type {
   TeeChampConditionnel,
@@ -65,7 +66,7 @@ export class TeeExporter {
     this.logger = options.logger ?? new ConsoleExportLogger()
     this.selfCheck = options.selfCheck ?? true
     // The export writes NAF 2025 sections (no NAF rév. 2 reconversion, ADR 0017).
-    this.importer = options.importer ?? new TeeImporter({ convertNafRev2: false })
+    this.importer = options.importer ?? new TeeImporter({ upstreamNaf: UpstreamNafSettings.naf2025() })
     this.validator = options.validator ?? new CanonicalProgramValidator()
   }
 

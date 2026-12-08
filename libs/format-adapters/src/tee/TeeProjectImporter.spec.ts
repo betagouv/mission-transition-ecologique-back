@@ -1,3 +1,4 @@
+import { UpstreamNafSettings } from '../naf/UpstreamNafSettings'
 import { CanonicalProjectValidator } from '@tee-backoffice/canonical'
 import projectsFixture from '../../static/input/projects-tests.json'
 import { LocalJsonSnapshot } from './LocalJsonSnapshot'
@@ -208,6 +209,17 @@ describe('TeeProjectImporter', () => {
 
   it('convertit les secteurs NAF rév. 2 amont en NAF 2025 selon la règle majoritaire', () => {
     expect(importOne(makeProject({ sectors: ['A', 'J', 'Q', 'U'] })).secteurs).toEqual(['A', 'J', 'K', 'R', 'V'])
+  })
+
+  it('reprend tels quels les codes d’un amont déclaré en NAF 2025 : pas de double conversion', () => {
+    const naf2025 = new TeeProjectImporter({ assetsBaseUrl: ASSETS, upstreamNaf: UpstreamNafSettings.naf2025() })
+    const [input] = naf2025.importMany([makeProject({ sectors: ['K', 'V'], priority: { R: 1, '95.31G': 2 } })], NOW)
+    expect(input?.secteurs).toEqual(['K', 'V'])
+    expect(input?.priorite?.par_secteur).toEqual([
+      { code_naf: '95.31G', priorite: 2 },
+      { code_naf: 'R', priorite: 1 },
+    ])
+    expect(naf2025.warnings).toEqual([])
   })
 
   it('dérive les identifiants des dispositifs de leur slug, dans l’ordre amont', () => {

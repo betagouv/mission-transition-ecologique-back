@@ -1,6 +1,8 @@
 import type { Payload } from 'payload'
 import { readFileSync } from 'fs'
 import type { CanonicalProjectInput } from '@tee-backoffice/canonical'
+import type { UpstreamNafSettings } from '@tee-backoffice/format-adapters'
+import { Config } from '@/config/Config'
 import {
   ProjectRedirects,
   ProjectTombstoneBuilder,
@@ -23,6 +25,8 @@ export interface ProjectsSyncOptions {
   redirects?: ProjectRedirects
   /** Canonical ids the store holds (see `ProjectImporter`). */
   storedCanonicalIds?: ReadonlySet<string>
+  /** Nomenclature of the upstream NAF codes; `Config.upstreamNaf()` by default. */
+  upstreamNaf?: UpstreamNafSettings
 }
 
 export interface ProjectsSyncResult extends ImportResult {
@@ -57,7 +61,7 @@ export class ProjectsSync {
   async run(): Promise<ProjectsSyncResult> {
     process.stdout.write(`Found ${this.projects.length.toString()} projects in source.\n`)
 
-    const reader = new TeeProjectImporter()
+    const reader = new TeeProjectImporter({ upstreamNaf: this.options.upstreamNaf ?? Config.upstreamNaf() })
     const projects = reader.importMany(this.projects, new Date().toISOString())
 
     const redirects = this.options.redirects ?? new ProjectRedirects(undefined)

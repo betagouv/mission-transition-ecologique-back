@@ -15,6 +15,7 @@ export * from './tee/UpstreamFile';
 export * from './tee/LocalJsonSnapshot';
 export * from './tee/UpstreamFetchError';
 export * from './tee/UpstreamFallbackSettings';
+export * from './naf/UpstreamNafSettings';
 export * from './tee/UpstreamJsonSource';
 export * from './tee/tee-operator.schema';
 export * from './tee/tee-ademe-theme.schema';

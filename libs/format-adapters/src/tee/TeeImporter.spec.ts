@@ -1,3 +1,4 @@
+import { UpstreamNafSettings } from '../naf/UpstreamNafSettings'
 import { TeeImporter } from './TeeImporter'
 import type { TeeRecord } from './TeeImporter'
 
@@ -35,8 +36,9 @@ describe('TeeImporter', () => {
       expect(sections(['C', 'Z'])).toEqual(['C', 'Z'])
     })
 
-    it('ne convertit pas un fichier déjà en NAF 2025 (relecture de l’export)', () => {
-      expect(sections(['K', 'V'], new TeeImporter({ convertNafRev2: false }))).toEqual(['K', 'V'])
+    it('reprend tel quel un amont déclaré en NAF 2025 : pas de double conversion', () => {
+      const naf2025 = new TeeImporter({ upstreamNaf: UpstreamNafSettings.naf2025() })
+      expect(sections(['K', 'V', 'K'], naf2025)).toEqual(['K', 'V'])
     })
   })
 
