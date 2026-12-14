@@ -29,13 +29,13 @@ Règles communes aux routes des dispositifs (celles des projets sont dans la sec
   **et** qui ne sont pas **exclus** (`AgirExclusionPolicy`, ADR 0016).
 - **Exclusion** : les aides de l'**ADEME** (opérateur de contact
   `operateurs.contact.nom`, comparé sans casse, accents ni espaces autour à
-  `ademe` ; co-financeurs ignorés) dont `types_aides` contient **`financement`**
-  (« Financement » et « Financement-étude », celui-ci porté par
-  `['financement', 'etude']`) ne sont **jamais** transmises, actives ou
-  archivées : absentes de l'index, `404` en détail/pivot, absentes des
-  dispositifs d'un projet. Elles restent dans le store. Les autres aides de
-  l'ADEME (étude classique, formation...) et celles des autres opérateurs sont
-  transmises.
+  `ademe` ; co-financeurs ignorés) ne sont **jamais** transmises, quel que
+  soit leur type d'aide (financement, financement-étude, étude, formation...),
+  actives ou archivées : absentes de l'index, `404` en détail/pivot, absentes
+  des dispositifs d'un projet. Elles restent dans le store. Les aides des
+  autres opérateurs sont transmises, y compris celles que l'ADEME co-finance.
+  Jusqu'au 2026-12-14, seules les aides de l'ADEME de type financement ou
+  financement-étude étaient exclues (ADR 0016, révision).
 - Seul `inconnu` (et l'`abandonne` éditorial) est par ailleurs **absent** de
   l'index. Un dispositif **archivé continue d'être transmis** (porté par
   `date_cloture` = date de fin, pas de statut dédié ; archivé à la sync quand sa

@@ -2,19 +2,14 @@ import type { CanonicalProgram } from '@tee-backoffice/canonical'
 import { AgirVocabulary } from './AgirVocabulary'
 
 /**
- * Aids never sent to AGIR (ADR 0016): ADEME financing aids, active or archived.
- * The contact operator must be ADEME (co-funders are ignored) and `types_aides`
- * must contain `financement`, which covers both « Financement » and
- * « Financement-étude ». Other ADEME aids (studies, trainings) and every other
- * operator's aids are sent. Matching is on the name, the pivot carrying no
- * reliable SIREN.
+ * Aids never sent to AGIR (ADR 0016, revised 2026-12-14): every aid whose
+ * contact operator is ADEME, whatever its aid type, active or archived.
+ * Co-funders are ignored: another operator's aid co-funded by ADEME is sent.
+ * Matching is on the name, the pivot carrying no reliable SIREN.
  */
 export class AgirExclusionPolicy {
   static isExcluded(program: CanonicalProgram): boolean {
-    return (
-      AgirExclusionPolicy.normalize(program.operateurContact.nom) === AgirVocabulary.OPERATEUR_EXCLU &&
-      program.data.types_aides.includes('financement')
-    )
+    return AgirExclusionPolicy.normalize(program.operateurContact.nom) === AgirVocabulary.OPERATEUR_EXCLU
   }
 
   private static normalize(name: string): string {

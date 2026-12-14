@@ -11,21 +11,16 @@ const duree = { type: 'Durée', valeur: '3 jours' }
 const bpifrance = { contact: { nom: 'Bpifrance' } }
 
 describe('AgirExclusionPolicy', () => {
-  it('exclut un financement de l’ADEME', () => {
+  it('exclut une aide de l’ADEME quel que soit son type', () => {
     expect(AgirExclusionPolicy.isExcluded(program({ types_aides: ['financement'] }))).toBe(true)
-  })
-
-  it('exclut un financement-étude de l’ADEME', () => {
     expect(AgirExclusionPolicy.isExcluded(program({ types_aides: ['financement', 'etude'] }))).toBe(true)
+    expect(AgirExclusionPolicy.isExcluded(program({ types_aides: ['etude'] }))).toBe(true)
+    expect(AgirExclusionPolicy.isExcluded(program({ types_aides: ['formation'], duree }))).toBe(true)
   })
 
-  it('garde une étude classique ou une formation de l’ADEME', () => {
-    expect(AgirExclusionPolicy.isExcluded(program({ types_aides: ['etude'] }))).toBe(false)
-    expect(AgirExclusionPolicy.isExcluded(program({ types_aides: ['formation'], duree }))).toBe(false)
-  })
-
-  it('garde le financement d’un autre opérateur', () => {
+  it('garde l’aide d’un autre opérateur, quel que soit son type', () => {
     expect(AgirExclusionPolicy.isExcluded(program({ operateurs: bpifrance }))).toBe(false)
+    expect(AgirExclusionPolicy.isExcluded(program({ operateurs: bpifrance, types_aides: ['etude'] }))).toBe(false)
   })
 
   it('garde un dispositif où l’ADEME n’est que co-financeur', () => {
@@ -43,7 +38,7 @@ describe('AgirExclusionPolicy', () => {
 })
 
 describe('AgirExportPolicy', () => {
-  it('n’envoie jamais un financement ADEME, actif ou archivé', () => {
+  it('n’envoie jamais une aide de l’ADEME, active ou archivée', () => {
     expect(AgirExportPolicy.isExportable(program({ statut_dispositif: 'valide' }))).toBe(false)
     expect(AgirExportPolicy.isExportable(program({ statut_dispositif: 'archive', date_cloture: '2024-12-31' }))).toBe(
       false,
@@ -55,8 +50,9 @@ describe('AgirExportPolicy', () => {
     expect(AgirExportPolicy.isExportable(expired)).toBe(true)
   })
 
-  it('envoie une étude ADEME archivée', () => {
-    expect(AgirExportPolicy.isExportable(program({ types_aides: ['etude'], statut_dispositif: 'archive' }))).toBe(true)
+  it('n’envoie pas non plus une étude ou une formation de l’ADEME', () => {
+    expect(AgirExportPolicy.isExportable(program({ types_aides: ['etude'], statut_dispositif: 'archive' }))).toBe(false)
+    expect(AgirExportPolicy.isExportable(program({ types_aides: ['formation'], duree }))).toBe(false)
   })
 
   it('envoie une aide valide, indisponible ou remplacée d’un autre opérateur', () => {

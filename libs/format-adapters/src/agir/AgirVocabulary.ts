@@ -30,7 +30,7 @@ export class AgirVocabulary {
     archive: 'en_prod',
   } as const
 
-  /** Normalized name of the contact operator whose financing aids AGIR never receives (ADR 0016). */
+  /** Normalized name of the contact operator whose aids AGIR never receives (ADR 0016). */
   static readonly OPERATEUR_EXCLU = 'ademe'
 
   /**

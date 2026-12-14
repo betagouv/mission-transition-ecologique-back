@@ -1,6 +1,6 @@
 # ADR 0016 : Aides de l'ADEME exclues de l'export AGIR et dispositifs « Financement-étude »
 
-**Date :** 2026-11-30, révisé le 2026-12-01
+**Date :** 2026-11-30, révisé le 2026-12-01 et le 2026-12-14
 **Statut :** Accepté
 **Décideurs :** Yohann, JB (Baserow / produit)
 **Complète :** [ADR 0007](0007-canonical-pivot-format.md) (format pivot), [ADR 0012](0012-production-persistence-postgres.md) (sync quotidienne, amont maître)
@@ -15,12 +15,12 @@ Règle validée par JB puis par Yohann le 2026-12-01 : **AGIR ne doit jamais rec
 
 Une première version de cet ADR (2026-11-30) faisait l'inverse : elle restreignait AGIR aux seules aides de financement de l'ADEME, archivés exclus. Elle n'a pas été déployée.
 
-Deux constats sur les données amont (snapshot `libs/format-adapters/static/upstream/`, 2026-11-30) :
+Deux constats sur les données amont (copie versionnée `libs/format-adapters/static/upstream/programs.json`, commitée le 2026-11-24 et analysée le 2026-11-30 ; c'est la même copie qui sert aux comptes de la révision du §4) :
 
 - **« Financement-étude » n'existe pas dans `programs.json`.** Baserow porte deux natures, « Étude » et « Financement-étude », pour afficher des informations financières différentes. Le script du front (dépôt TEE, `libs/data/src/program/programDto/programDto.ts`) les fusionne en `nature de l'aide: étude` ; un « Financement-étude » s'y reconnaît à sa clé `montant du financement` (ni coût ni durée de l'accompagnement). Origine : commit front `65d83ee1` du 2024-07-31, PR #928 (issue #224), déplacé tel quel par `a456dfdb` (PR #1091). L'export open data du front (PR #2221) le retraduit en `[Financement, Etude]`. Chez nous, `TeeImporter` en faisait une simple `etude` et `CanonicalToPayloadMapper` **abandonnait le montant** avec un avertissement : 53 fiches concernées, dont 31 de l'ADEME. Sans les reconnaître, l'exclusion laisserait passer ces 31 financements-études.
 - **L'amont ne marquait pas les archivés.** Une fiche archivée dans Baserow qui a déjà été en ligne reste dans `programs.json` (`ProgramUtils.hasBeenInProd` côté front), sans marqueur. Seule la date de fin le dit, et `ProgramExpiry` archive déjà à la sync les dispositifs dont la date est passée (PR #74). Le front publie désormais `aide archivée: oui` sur ces fiches, sur le modèle de `aide temporairement indisponible: oui` (dépôt TEE, livré séparément).
 
-Ordre de grandeur sur le snapshot : 95 dispositifs ADEME (opérateur de contact), dont 50 financements, 31 financements-études, 7 études et 7 formations. 81 dispositifs sont donc exclus d'AGIR, environ 200 restent transmis.
+Ordre de grandeur sur cette copie, compté sur les **282 dispositifs que le validateur pivot accepte** (283 fiches brutes) : 94 dispositifs ADEME (opérateur de contact), dont 49 financements, 31 financements-études, 7 études et 7 formations. 80 dispositifs sont donc exclus d'AGIR et 202 restent transmis. Compté sur les fiches brutes, on trouve 95 dispositifs ADEME, 50 financements et 81 exclus : l'écart d'une unité est `decarb-flash-artisan`, un financement de l'ADEME refusé par le validateur (lien d'étape invalide), qui n'atteint jamais le store ni AGIR.
 
 ## Décision
 
@@ -49,8 +49,20 @@ Une aide exclue est absente de l'index, répond 404 sur `detail` et `pivot`, et 
 
 Un garde-fou (`AgirExclusionSnapshot.spec.ts`) vérifie sur le snapshot amont versionné que l'exclusion reconnaît toujours au moins un financement et un financement-étude de l'ADEME : un changement de libellé amont (opérateur, nature, clé de montant) ne doit pas renvoyer ces aides à AGIR en silence.
 
+### 4. Révision du 2026-12-14 : toutes les aides de l'ADEME
+
+Décision de Yohann : **AGIR ne reçoit plus aucune aide dont l'opérateur de contact est l'ADEME, quel que soit son type d'aide**, active ou archivée. La condition « `financement` dans `types_aides` » du §3 est retirée ; le reste du §3 est inchangé : l'opérateur retenu est toujours l'opérateur de contact (confirmé par Yohann), comparé par son nom normalisé, et les co-financeurs sont toujours ignorés (une aide d'un autre opérateur co-financée par l'ADEME reste transmise).
+
+Seul compte l'**opérateur de contact général du dispositif** (`operateurs.contact`). Un opérateur de contact posé par une variante (modification `operateurs` d'une variante, ADR 0011) n'est pas regardé : une aide d'un autre opérateur dont une variante désignerait l'ADEME reste transmise, et une aide de l'ADEME dont une variante désignerait un autre opérateur reste exclue. C'est le cas le plus simple, décidé par Yohann ; aucun dispositif ne le rencontre aujourd'hui.
+
+Le filtre reste `AgirExportPolicy.isExportable`, donc l'exclusion vaut pour les trois exports des dispositifs (index, `detail`, `pivot`, 404 pour une aide exclue) et pour les dispositifs cités par un projet (`AgirProjetReferences`).
+
+Effet sur la même copie amont (`static/upstream/programs.json` du 2026-11-24), compté comme au §Contexte sur les 282 dispositifs valides : **94 aides exclues au lieu de 80**. Les 14 nouvelles exclusions sont les 7 études et les 7 formations de l'ADEME ; les 49 financements et 31 financements-études l'étaient déjà. 188 aides restent transmises au lieu de 202, dont 24 aides d'autres opérateurs qui citent l'ADEME parmi leurs co-financeurs. Le garde-fou `AgirExclusionSnapshot.spec.ts` vérifie désormais que l'exclusion reconnaît des aides de l'ADEME de chaque type (financement, financement-étude, étude, formation) et qu'au moins une aide co-financée par l'ADEME reste transmise.
+
+La lecture des financements-études (§1) et des archivés (§2) est conservée : elle ne sert plus à l'exclusion, mais reste utile au pivot (`types_aides`, `montant`) et au statut transmis.
+
 ## Conséquences
 
 - La première sync après déploiement réécrit les 53 financements-études (montant ajouté, `types_aides` changé) : `date_mise_a_jour` change pour les 22 qui ne sont pas de l'ADEME.
-- Les aides de financement de l'ADEME disparaissent de l'index AGIR sans autre signal. AGIR doit traiter l'absence d'un identifiant comme un retrait (point à confirmer avec l'ADEME).
+- Les aides de l'ADEME disparaissent de l'index AGIR sans autre signal (les financements depuis le 2026-12-01, toutes depuis la révision du 2026-12-14). AGIR doit traiter l'absence d'un identifiant comme un retrait (point à confirmer avec l'ADEME).
 - Un dispositif `remplace` dont la cible est exclue (ou l'inverse) reste un point ouvert, non traité ici.
