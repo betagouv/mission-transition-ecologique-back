@@ -1,8 +1,5 @@
-import correspondence from './data/nafrev2-naf2025.json'
-import type { NafCorrespondenceData } from './naf-data.types'
+import { NAF_REV2_TO_NAF_2025 as DATA } from './data/nafrev2-naf2025'
 import { Naf2025Nomenclature } from './Naf2025Nomenclature'
-
-const DATA: NafCorrespondenceData = correspondence as NafCorrespondenceData
 
 /**
  * Converts upstream NAF rév. 2 codes to NAF 2025 at a coarse grain (ADR 0017):

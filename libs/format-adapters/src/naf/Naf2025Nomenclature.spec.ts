@@ -2,8 +2,8 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import naf2025 from './data/naf2025.json'
-import correspondence from './data/nafrev2-naf2025.json'
+import { NAF_2025 as naf2025 } from './data/naf2025'
+import { NAF_REV2_TO_NAF_2025 as correspondence } from './data/nafrev2-naf2025'
 import { Naf2025Nomenclature } from './Naf2025Nomenclature'
 
 // A table regenerated from another xlsx than the committed one would fail here.

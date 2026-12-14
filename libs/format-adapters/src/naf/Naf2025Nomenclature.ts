@@ -1,11 +1,8 @@
-import naf2025 from './data/naf2025.json'
-import type { Naf2025Data } from './naf-data.types'
-
-const DATA: Naf2025Data = naf2025
+import { NAF_2025 as DATA } from './data/naf2025'
 
 /**
  * NAF 2025 (NACE rév. 2.1), the nomenclature the back-office uses everywhere.
- * Backed by the versioned INSEE structure (`data/naf2025.json`, `pnpm data:naf`).
+ * Backed by the versioned INSEE structure (`data/naf2025.ts`, `pnpm data:naf`).
  * Codes are written as INSEE does: `K`, `62`, `62.1`, `62.10`, `62.10Y`.
  */
 export class Naf2025Nomenclature {

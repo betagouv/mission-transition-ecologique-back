@@ -1,8 +1,9 @@
 # Tableurs INSEE de la NAF 2025
 
 Copie versionnée des deux classeurs publiés par l'INSEE, dont `pnpm data:naf`
-tire les tables de `libs/format-adapters/src/naf/data/` (ADR 0017), sans accès
-réseau :
+tire, sans accès réseau, les tables de `libs/format-adapters/src/naf/data/`
+(ADR 0017) : deux modules TypeScript générés, `naf2025.ts` et
+`nafrev2-naf2025.ts`, à ne pas modifier à la main.
 
 | Fichier | Contenu | Taille |
 |---|---|---|
@@ -13,7 +14,7 @@ Source : Insee, page « Vers une nouvelle nomenclature : la NAF 2025 »,
 <https://www.insee.fr/fr/information/8181066>. Fichiers diffusés sous la
 [Licence Ouverte / Open Licence version 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence)
 (Etalab), qui demande de citer la source et la date de dernière mise à jour :
-chaque JSON généré les porte dans son bloc `source` (`file`, `url`, `sha256`,
+chaque table générée les porte dans son bloc `source` (`file`, `url`, `sha256`,
 `modifiedAt`, date de dernière modification inscrite par l'INSEE dans le classeur).
 
 ## Mettre à jour
@@ -26,6 +27,6 @@ chaque JSON généré les porte dans son bloc `source` (`file`, `url`, `sha256`,
 3. Lancer `pnpm data:naf` depuis la racine du dépôt.
 4. Relire le diff de `src/naf/data/` (l'empreinte `sha256` et `modifiedAt`
    disent quel fichier a changé), lancer `pnpm test:libs`, mettre à jour le
-   tableau ci-dessus, commiter le xlsx et les JSON ensemble.
+   tableau ci-dessus, commiter le xlsx et les modules ensemble.
 
 Relancer `pnpm data:naf` sans changer de classeur ne modifie aucun fichier.

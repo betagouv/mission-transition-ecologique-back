@@ -1,4 +1,4 @@
-import correspondence from './data/nafrev2-naf2025.json'
+import { NAF_REV2_TO_NAF_2025 as correspondence } from './data/nafrev2-naf2025'
 import { Naf2025Nomenclature } from './Naf2025Nomenclature'
 import { NafRev2ToNaf2025Converter } from './NafRev2ToNaf2025Converter'
 
