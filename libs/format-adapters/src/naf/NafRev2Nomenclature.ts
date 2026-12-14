@@ -1,12 +1,9 @@
-import correspondence from './data/nafrev2-naf2025.json'
-import type { NafCorrespondenceData, NafEntry } from './naf-data.types'
-
-const DATA: NafCorrespondenceData = correspondence as NafCorrespondenceData
+import type { NafEntry } from './naf-data.types'
 
 /**
  * NAF rév. 2, the nomenclature the upstream files are written in. Read only at
- * the upstream boundary (import) and by the change report: nothing else in the
- * back-office holds NAF rév. 2 codes.
+ * the upstream boundary (import): nothing else in the back-office holds NAF
+ * rév. 2 codes.
  */
 export class NafRev2Nomenclature {
   private static readonly SECTIONS: ReadonlyArray<NafEntry & { from: number; to: number }> = [
@@ -33,15 +30,9 @@ export class NafRev2Nomenclature {
     { code: 'U', label: 'Activités extra-territoriales', from: 99, to: 99 },
   ]
 
-  private static readonly subclassLabels = new Map(DATA.rows.map((row) => [row.from, row.fromLabel]))
-
   /** The 21 sections, A to U. */
   static sections(): readonly NafEntry[] {
     return NafRev2Nomenclature.SECTIONS.map(({ code, label }) => ({ code, label }))
-  }
-
-  static subclasses(): string[] {
-    return [...NafRev2Nomenclature.subclassLabels.keys()]
   }
 
   static isSection(code: string): boolean {
@@ -54,12 +45,5 @@ export class NafRev2Nomenclature {
     const division = Number.parseInt(code.slice(0, 2), 10)
     if (Number.isNaN(division)) return undefined
     return NafRev2Nomenclature.SECTIONS.find((section) => division >= section.from && division <= section.to)?.code
-  }
-
-  static label(code: string): string | undefined {
-    return (
-      NafRev2Nomenclature.SECTIONS.find((section) => section.code === code)?.label ??
-      NafRev2Nomenclature.subclassLabels.get(code)
-    )
   }
 }

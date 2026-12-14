@@ -172,33 +172,28 @@ describe('TeeProjectImporter', () => {
       })
     })
 
-    it('donne la priorité d’un code NAF rév. 2 éclaté à chacune de ses cibles NAF 2025, en le signalant', () => {
-      const input = importOne(makeProject({ priority: { '45.20A': 2 } }))
+    it('donne la priorité de J à J et K', () => {
+      const input = importOne(makeProject({ priority: { J: 2 } }))
       expect(input.priorite?.par_secteur).toEqual([
-        { code_naf: '95.31G', priorite: 2 },
-        { code_naf: '95.40Y', priorite: 2 },
+        { code_naf: 'J', priorite: 2 },
+        { code_naf: 'K', priorite: 2 },
       ])
-      expect(importer.warnings).toEqual(['projet-test : priorité « 45.20A » : code NAF rév. 2 éclaté en 95.31G, 95.40Y (NAF 2025)'])
+      expect(importer.warnings).toEqual([])
     })
 
-    it('garde la plus haute priorité quand deux codes NAF rév. 2 tombent sur le même code NAF 2025', () => {
-      const input = importOne(makeProject({ priority: { '45.20A': 2, '45.20B': 5 } }))
-      expect(input.priorite?.par_secteur).toContainEqual({ code_naf: '95.40Y', priorite: 5 })
-      expect(importer.warnings).toContain(
-        'projet-test : priorité « 95.40Y » (NAF 2025) reçue de plusieurs codes NAF rév. 2, la plus haute est gardée',
-      )
+    it('signale et ignore un code dont les activités changent de code, sans le convertir finement', () => {
+      const input = importOne(makeProject({ priority: { '45.20A': 2, I: 3 } }))
+      expect(input.priorite?.par_secteur).toEqual([{ code_naf: 'I', priorite: 3 }])
+      expect(importer.warnings).toEqual(['projet-test : priorité « 45.20A » : code NAF rév. 2 sans équivalent à la section ou au code près en NAF 2025, ignorée'])
     })
 
-    it('signale et ignore un code inconnu de la NAF rév. 2', () => {
-      const input = importOne(makeProject({ priority: { '04': 1, I: 2 } }))
-      expect(input.priorite?.par_secteur).toEqual([{ code_naf: 'I', priorite: 2 }])
-      expect(importer.warnings).toEqual(['projet-test : priorité « 04 » : code absent de la NAF rév. 2, ignorée'])
-    })
-
-    it('signale sans la convertir une clé qui n’est pas un code NAF, au lieu de l’éclater sur tout un préfixe', () => {
-      const input = importOne(makeProject({ priority: { '6': 3, default: 40 } }))
+    it('signale et ignore une clé qui n’est pas un code NAF rév. 2, au lieu de la lire comme un préfixe', () => {
+      const input = importOne(makeProject({ priority: { '6': 3, '04': 1, default: 40 } }))
       expect(input.priorite).toEqual({ defaut: 40 })
-      expect(importer.warnings).toEqual(['projet-test : priorité « 6 » : code absent de la NAF rév. 2, ignorée'])
+      expect(importer.warnings).toEqual([
+        'projet-test : priorité « 6 » : code NAF rév. 2 sans équivalent à la section ou au code près en NAF 2025, ignorée',
+        'projet-test : priorité « 04 » : code NAF rév. 2 sans équivalent à la section ou au code près en NAF 2025, ignorée',
+      ])
     })
 
     it("n'écrit que ce qui existe", () => {

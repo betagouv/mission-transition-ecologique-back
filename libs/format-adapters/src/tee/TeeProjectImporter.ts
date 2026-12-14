@@ -165,8 +165,8 @@ export class TeeProjectImporter {
   }
 
   /**
-   * Priority keys are NAF rév. 2 sections or codes, converted by {@link
-   * NafSectorPriorityConverter}. A key that is no NAF rév. 2 code (`04`, `6`)
+   * Priority keys are NAF rév. 2 sections or codes, converted at a coarse grain
+   * by {@link NafSectorPriorityConverter}. A key with no equivalent (`6`, `45`)
    * is reported and left out: kept, it would get the whole project refused by
    * the validator for one priority.
    */
@@ -176,23 +176,13 @@ export class TeeProjectImporter {
         .sort()
         .map((code) => ({ code_naf: code, priorite: bySector[code] ?? 0 }))
     }
-    const { priorities, notes } = NafSectorPriorityConverter.convert(
+    const { priorities, unconverted } = NafSectorPriorityConverter.convert(
       Object.entries(bySector).map(([code, priority]) => ({ code, priority })),
     )
-    const unknown = new Set<string>()
-    for (const note of notes) {
-      if (note.kind === 'unknown') {
-        unknown.add(note.source)
-        this.warn(project, `priorité « ${note.source} » : code absent de la NAF rév. 2, ignorée`)
-      }
-      if (note.kind === 'split') {
-        this.warn(project, `priorité « ${note.source} » : code NAF rév. 2 éclaté en ${note.codes.join(', ')} (NAF 2025)`)
-      }
-      if (note.kind === 'collision') {
-        this.warn(project, `priorité « ${note.code} » (NAF 2025) reçue de plusieurs codes NAF rév. 2, la plus haute est gardée`)
-      }
+    for (const code of unconverted) {
+      this.warn(project, `priorité « ${code} » : code NAF rév. 2 sans équivalent à la section ou au code près en NAF 2025, ignorée`)
     }
-    return priorities.filter(({ code }) => !unknown.has(code)).map(({ code, priority }) => ({ code_naf: code, priorite: priority }))
+    return priorities.map(({ code, priority }) => ({ code_naf: code, priorite: priority }))
   }
 
   private highlightPriority(project: TeeProject): number | undefined {

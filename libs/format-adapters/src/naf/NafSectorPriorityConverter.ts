@@ -5,39 +5,25 @@ export interface NafSectorPriority {
   priority: number
 }
 
-/** What the conversion of a priority list could not do one to one. */
-export type NafSectorPriorityNote =
-  | { kind: 'unknown'; source: string }
-  | { kind: 'split'; source: string; codes: string[] }
-  | { kind: 'collision'; code: string }
-
 /**
  * Converts sector priorities keyed by NAF rév. 2 sections or codes to NAF 2025
- * (ADR 0017), for the upstream import and for the one-off database migration:
- * a code split in several NAF 2025 codes gives its priority to each, two codes
- * landing on the same NAF 2025 code keep the highest priority, an unknown code
- * is kept as is for the validation to refuse it. Sorted by code.
+ * at a coarse grain (ADR 0017): J gives its priority to J and K, the other keys
+ * are renamed or kept. A key with no coarse-grained equivalent is left out and
+ * returned in `unconverted`, for the import to report it. Sorted by code.
  */
 export class NafSectorPriorityConverter {
-  static convert(priorities: readonly NafSectorPriority[]): { priorities: NafSectorPriority[]; notes: NafSectorPriorityNote[] } {
+  static convert(priorities: readonly NafSectorPriority[]): { priorities: NafSectorPriority[]; unconverted: string[] } {
     const byCode = new Map<string, number>()
-    const notes: NafSectorPriorityNote[] = []
+    const unconverted: string[] = []
     for (const { code: source, priority } of priorities) {
-      const conversion = NafRev2ToNaf2025Converter.convert(source)
-      if (conversion.kind === 'unknown') notes.push({ kind: 'unknown', source })
-      // A section split (J → J + K) is the expected majority rule, not worth a note.
-      if (conversion.kind === 'split' && !/^[A-Z]$/.test(source)) {
-        notes.push({ kind: 'split', source, codes: conversion.codes })
-      }
-      for (const code of conversion.kind === 'unknown' ? [source] : conversion.codes) {
-        const current = byCode.get(code)
-        if (current !== undefined && current !== priority) notes.push({ kind: 'collision', code })
-        byCode.set(code, Math.max(current ?? priority, priority))
-      }
+      const codes = NafRev2ToNaf2025Converter.convert(source)
+      if (!codes) unconverted.push(source)
+      // The majority rule is one to one but for J → J + K: two keys never land on the same code.
+      for (const code of codes ?? []) byCode.set(code, priority)
     }
     return {
       priorities: [...byCode.keys()].sort().map((code) => ({ code, priority: byCode.get(code) ?? 0 })),
-      notes,
+      unconverted,
     }
   }
 }

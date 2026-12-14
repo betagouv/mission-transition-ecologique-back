@@ -14,30 +14,27 @@ describe('NafSectorPriorityConverter', () => {
         { code: 'C', priority: 2 },
         { code: 'R', priority: 3 },
       ],
-      notes: [],
+      unconverted: [],
     })
   })
 
-  it('donne la priorité de J à J et K sans le signaler', () => {
+  it('donne la priorité de J à J et K', () => {
     expect(NafSectorPriorityConverter.convert([{ code: 'J', priority: 4 }])).toEqual({
       priorities: [
         { code: 'J', priority: 4 },
         { code: 'K', priority: 4 },
       ],
-      notes: [],
+      unconverted: [],
     })
   })
 
-  it('signale un code éclaté, une collision et un code inconnu', () => {
-    const { priorities, notes } = NafSectorPriorityConverter.convert([
-      { code: '45.20A', priority: 2 },
-      { code: '45.20B', priority: 5 },
-      { code: '04', priority: 1 },
-    ])
-    expect(priorities).toContainEqual({ code: '95.40Y', priority: 5 })
-    expect(priorities).toContainEqual({ code: '04', priority: 1 })
-    expect(notes).toContainEqual({ kind: 'split', source: '45.20A', codes: ['95.31G', '95.40Y'] })
-    expect(notes).toContainEqual({ kind: 'collision', code: '95.40Y' })
-    expect(notes).toContainEqual({ kind: 'unknown', source: '04' })
+  it('écarte une clé sans équivalent à grosse maille', () => {
+    expect(
+      NafSectorPriorityConverter.convert([
+        { code: '45.20A', priority: 2 },
+        { code: '6', priority: 1 },
+        { code: 'I', priority: 5 },
+      ]),
+    ).toEqual({ priorities: [{ code: 'I', priority: 5 }], unconverted: ['45.20A', '6'] })
   })
 })

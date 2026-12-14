@@ -72,7 +72,7 @@ Référence consolidée du format **pivot interne** implémenté dans `libs/cano
 | `anciennete` | `string[]` | — |
 | `autres_criteres` | `string[]` | — |
 
-`NafCode` est un code **NAF 2025** (ADR 0017) : section `A` à `V`, division `62`, groupe `62.1`, classe `62.10`, sous-classe `62.10Y` (suffixe `G` à `Y`). Une sous-classe NAF rév. 2 (`01.11Z`) est refusée. Le pivot ne porte pas de marqueur de nomenclature : l'amont, encore en NAF rév. 2, est converti par `TeeImporter`, et les données déjà en base l'ont été une fois par la migration `naf_2025_data`.
+`NafCode` est un code **NAF 2025** (ADR 0017) : section `A` à `V`, division `62`, groupe `62.1`, classe `62.10`, sous-classe `62.10Y` (suffixe `G` à `Y`). Une sous-classe NAF rév. 2 (`01.11Z`) est refusée. Le pivot ne porte pas de marqueur de nomenclature : l'amont, encore en NAF rév. 2, est converti à grosse maille par `TeeImporter` (décalage des lettres de section).
 
 Sémantique : exclusions prioritaires sur inclusions. Codes COG **préfixés par niveau** : tout le monde dans le projet utilise les mêmes préfixes — dictionnaire unique `COG_NIVEAUX` (`libs/canonical/src/shared/cog.ts`), jamais redéfini ailleurs. Le préfixe est le discriminateur : il lève l'ambiguïté entre niveaux (`53` = région Bretagne **ou** département Mayenne), car le code seul n'est pas une clé — c'est le couple `(niveau, code)`, comme dans les fichiers INSEE et geo.api.gouv.fr.
 

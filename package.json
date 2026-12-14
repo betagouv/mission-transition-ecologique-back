@@ -26,7 +26,6 @@
     "export:tee": "nx run @tee-backoffice/format-adapters:export:tee",
     "data:snapshot": "tsx libs/format-adapters/scripts/snapshot-upstream.ts",
     "data:naf": "tsx libs/format-adapters/scripts/snapshot-naf.ts",
-    "naf:report": "nx run @tee-backoffice/format-adapters:report:naf",
     "import:projects": "nx run @tee-backoffice/format-adapters:import:projects",
     "data:sync": "cd apps/cms && tsx src/scripts/sync/run.ts",
     "data:grist": "tsx libs/format-adapters/scripts/grist-setup.ts && tsx libs/format-adapters/scripts/export-grist.ts --push",

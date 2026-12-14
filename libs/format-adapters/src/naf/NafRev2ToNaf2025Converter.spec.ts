@@ -32,82 +32,33 @@ describe('NafRev2ToNaf2025Converter', () => {
       }
     })
 
-    it('renvoie une liste vide pour une lettre inconnue', () => {
-      expect(NafRev2ToNaf2025Converter.convert('W')).toEqual({ source: 'W', codes: [], kind: 'unknown' })
+    it('ne convertit pas une lettre inconnue', () => {
+      expect(NafRev2ToNaf2025Converter.convert('W')).toBeUndefined()
     })
   })
 
   describe('codes', () => {
-    it('garde un code dont tout le contenu reste sous le même code', () => {
-      expect(NafRev2ToNaf2025Converter.convert('55')).toEqual({ source: '55', codes: ['55'], kind: 'unchanged' })
-      expect(NafRev2ToNaf2025Converter.convert('55.3')).toMatchObject({ codes: ['55.3'], kind: 'unchanged' })
-      expect(NafRev2ToNaf2025Converter.convert('86.1')).toMatchObject({ codes: ['86.1'], kind: 'unchanged' })
+    it('garde un code dont toutes les activités restent sous le même code', () => {
+      expect(NafRev2ToNaf2025Converter.convert('55')).toEqual(['55'])
+      expect(NafRev2ToNaf2025Converter.convert('55.3')).toEqual(['55.3'])
+      expect(NafRev2ToNaf2025Converter.convert('56')).toEqual(['56'])
+      expect(NafRev2ToNaf2025Converter.convert('86.1')).toEqual(['86.1'])
     })
 
-    it('renomme une sous-classe en correspondance unique', () => {
-      expect(NafRev2ToNaf2025Converter.convert('01.11Z')).toEqual({ source: '01.11Z', codes: ['01.11Y'], kind: 'renamed' })
+    it('ne convertit pas finement un code dont les activités changent de code', () => {
+      expect(NafRev2ToNaf2025Converter.convert('45')).toBeUndefined()
+      expect(NafRev2ToNaf2025Converter.convert('45.20A')).toBeUndefined()
+      expect(NafRev2ToNaf2025Converter.convert('01.11Z')).toBeUndefined()
     })
 
-    it('éclate une sous-classe en correspondance multiple', () => {
-      expect(NafRev2ToNaf2025Converter.convert('45.20A')).toEqual({
-        source: '45.20A',
-        codes: ['95.31G', '95.40Y'],
-        kind: 'split',
-      })
-    })
-
-    it('éclate une division disparue en sous-classes exactes plutôt qu’en divisions entières', () => {
-      const conversion = NafRev2ToNaf2025Converter.convert('45')
-      expect(conversion.kind).toBe('split')
-      expect(conversion.codes).not.toContain('46')
-      expect(conversion.codes.every((code) => /^\d{2}\.\d{2}[A-Z]$/.test(code))).toBe(true)
-      expect(conversion.codes).toContain('95.31G')
-    })
-
-    it('ne connaît pas un code absent de la NAF rév. 2', () => {
-      expect(NafRev2ToNaf2025Converter.convert('04')).toMatchObject({ codes: [], kind: 'unknown' })
-      expect(NafRev2ToNaf2025Converter.isRev2Code('01.11Y')).toBe(false)
-      expect(NafRev2ToNaf2025Converter.isRev2Code('01.11Z')).toBe(true)
-    })
-
-    it('ne lit pas comme un préfixe une chaîne qui n’est pas un code NAF', () => {
-      for (const code of ['6', '55.', '553', '55.3Z', '55.30z']) {
-        expect(NafRev2ToNaf2025Converter.convert(code)).toEqual({ source: code, codes: [], kind: 'unknown' })
-        expect(NafRev2ToNaf2025Converter.isRev2Code(code)).toBe(false)
+    it('ne lit pas comme un préfixe une chaîne qui n’est pas un code NAF rév. 2', () => {
+      for (const code of ['6', '04', '55.', '553', '55.3Z', '55.30z']) {
+        expect(NafRev2ToNaf2025Converter.convert(code)).toBeUndefined()
       }
-      expect(NafRev2ToNaf2025Converter.convertCodes(['6'])).toEqual(['6'])
     })
   })
 
-  describe('champ à code unique', () => {
-    it('garde la cible quand elle est seule', () => {
-      expect(NafRev2ToNaf2025Converter.convertToSingle('01.11Z')).toEqual({ code: '01.11Y', exact: true })
-    })
-
-    it('élargit au plus petit code qui couvre toutes les cibles', () => {
-      expect(NafRev2ToNaf2025Converter.convertToSingle('45.20A')).toEqual({ code: '95', exact: false })
-    })
-
-    it('garde une section quand les cibles en couvrent plusieurs divisions', () => {
-      expect(NafRev2ToNaf2025Converter.convertToSingle('J')).toEqual({ code: 'J', exact: false })
-    })
-
-    it('renvoie undefined pour un code inconnu', () => {
-      expect(NafRev2ToNaf2025Converter.convertToSingle('04')).toBeUndefined()
-    })
-  })
-})
-
-describe('NafRev2ToNaf2025Converter.convertCodes', () => {
-  it('convertit une liste mêlée : sections dans l’ordre, puis codes triés, inconnus gardés', () => {
-    expect(NafRev2ToNaf2025Converter.convertCodes(['U', '55', 'J', 'Z', '45.20A'])).toEqual([
-      'J',
-      'K',
-      'V',
-      'Z',
-      '55',
-      '95.31G',
-      '95.40Y',
-    ])
+  it('convertit une liste mêlée : sections dans l’ordre, puis codes triés, inconvertibles gardés pour la validation', () => {
+    expect(NafRev2ToNaf2025Converter.convertCodes(['U', '55', 'J', 'Z', '45'])).toEqual(['J', 'K', 'V', 'Z', '45', '55'])
   })
 })

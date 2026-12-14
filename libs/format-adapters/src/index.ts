@@ -34,10 +34,6 @@ export * from './naf/Naf2025Nomenclature';
 export * from './naf/NafRev2Nomenclature';
 export * from './naf/NafRev2ToNaf2025Converter';
 export * from './naf/NafSectorPriorityConverter';
-export * from './naf/NafChangeAnalyzer';
-export * from './naf/report/NafChangeReport';
-export * from './naf/report/NafChangeReportCsv';
-export * from './naf/report/NafChangeReportMarkdown';
 
 // AGIR triple export (index + détail R2DA + pivot ADEME)
 export * from './agir/agir-liste.types';

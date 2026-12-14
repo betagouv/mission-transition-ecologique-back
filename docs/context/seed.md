@@ -106,7 +106,7 @@ Chaque champ Payload est écrit à chaque seed, un champ absent en amont étant 
 
 **Écriture sur différence** : l'empreinte d'un projet couvre ses données Payload, son image et ses projets liés tels que le CMS les résout. Inchangée, et projet présent dans le store : ni la passe 1 ni la passe 2 n'écrivent. Un projet lié n'est à jour qu'après la passe 2, qui pose l'empreinte.
 
-**Avertissements** affichés en fin de seed (préfixés par le slug du projet), sans code de sortie non nul : thème secondaire inconnu, priorité de mise en avant non numérique, question de FAQ sans texte ou sans réponse, chemin d'image invalide, projet lié inconnu en amont ou introuvable dans le CMS, dispositif introuvable dans le CMS, secteur hors sections NAF, clé de priorité inconnue de la NAF rév. 2 (ignorée), code NAF rév. 2 éclaté ou collision de priorités à la conversion vers la NAF 2025. **Erreurs** (code de sortie 1) : enregistrement amont écarté pour sa forme, projet refusé par Payload, thème principal inconnu, échec d'une mise à jour de la passe 2.
+**Avertissements** affichés en fin de seed (préfixés par le slug du projet), sans code de sortie non nul : thème secondaire inconnu, priorité de mise en avant non numérique, question de FAQ sans texte ou sans réponse, chemin d'image invalide, projet lié inconnu en amont ou introuvable dans le CMS, dispositif introuvable dans le CMS, secteur hors sections NAF, clé de priorité sans équivalent NAF 2025 à grosse maille (ignorée). **Erreurs** (code de sortie 1) : enregistrement amont écarté pour sa forme, projet refusé par Payload, thème principal inconnu, échec d'une mise à jour de la passe 2.
 
 ### Disparus de l'amont et rapprochement
 
