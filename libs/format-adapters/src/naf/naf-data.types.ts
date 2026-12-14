@@ -1,8 +1,13 @@
-/** Where a versioned INSEE table comes from, to compare it with a newer publication. */
+/**
+ * The INSEE spreadsheet a versioned table was read from (`static/naf/`): stable
+ * fields only, so rerunning `pnpm data:naf` on the same file changes nothing.
+ */
 export interface NafDataSource {
+  file: string
   url: string
   sha256: string
-  retrievedAt: string
+  /** Last modification date INSEE wrote in the workbook (`docProps/core.xml`). */
+  modifiedAt: string
 }
 
 export interface NafEntry {

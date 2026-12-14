@@ -18,6 +18,12 @@ export class XlsxReader {
     this.sheetPaths = this.readSheetPaths()
   }
 
+  /** `YYYY-MM-DD` of `dcterms:modified`, the date the publisher last saved the workbook. */
+  modifiedAt(): string | undefined {
+    if (!this.files['docProps/core.xml']) return undefined
+    return /<dcterms:modified\b[^>]*>(\d{4}-\d{2}-\d{2})/.exec(this.text('docProps/core.xml'))?.[1]
+  }
+
   sheetNames(): string[] {
     return [...this.sheetPaths.keys()]
   }

@@ -1,8 +1,9 @@
 {
   "source": {
+    "file": "Structure NAF 2025 Maj 2026-10.xlsx",
     "url": "https://www.insee.fr/fr/statistiques/fichier/8181066/Structure%20NAF%202025%20Maj%202026-10.xlsx",
     "sha256": "35a470a436ffc16dedcb4c983a6cbe2362408bfc65add8637d993554bd440c2b",
-    "retrievedAt": "2026-12-08"
+    "modifiedAt": "2026-10-27"
   },
   "sections": [
     {

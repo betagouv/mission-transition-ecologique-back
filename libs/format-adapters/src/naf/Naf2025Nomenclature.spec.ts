@@ -1,5 +1,13 @@
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
+import { dirname, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import naf2025 from './data/naf2025.json'
+import correspondence from './data/nafrev2-naf2025.json'
 import { Naf2025Nomenclature } from './Naf2025Nomenclature'
+
+// A table regenerated from another xlsx than the committed one would fail here.
+const STATIC_NAF = resolve(dirname(fileURLToPath(import.meta.url)), '../../static/naf')
 
 describe('Naf2025Nomenclature', () => {
   it('compte 22 sections, de A à V', () => {
@@ -33,8 +41,11 @@ describe('Naf2025Nomenclature', () => {
     expect(Naf2025Nomenclature.sortSections(['V', 'K', 'A', 'K'])).toEqual(['A', 'K', 'V'])
   })
 
-  it('garde la trace du fichier INSEE source', () => {
-    expect(naf2025.source.url).toContain('insee.fr')
-    expect(naf2025.source.sha256).toMatch(/^[0-9a-f]{64}$/)
+  it('garde la trace du classeur INSEE versionné dont les tables sont tirées', () => {
+    for (const { source } of [naf2025, correspondence]) {
+      expect(source.url).toContain('insee.fr')
+      const bytes = readFileSync(resolve(STATIC_NAF, source.file))
+      expect(createHash('sha256').update(bytes).digest('hex')).toBe(source.sha256)
+    }
   })
 })

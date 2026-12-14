@@ -1,8 +1,9 @@
 {
   "source": {
+    "file": "Correspondances_NAFrev2-NAF2025.xlsx",
     "url": "https://www.insee.fr/fr/statistiques/fichier/8181066/Correspondances_NAFrev2-NAF2025.xlsx",
     "sha256": "5b94a8644ea1c610ce05b4bce70522649cb9f461a15e234f41b6cae76e876605",
-    "retrievedAt": "2026-12-08"
+    "modifiedAt": "2026-12-07"
   },
   "rows": [
     {
