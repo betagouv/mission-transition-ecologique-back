@@ -318,7 +318,12 @@ describe('ProjectsSync', () => {
   it('links the programs by slug and reports the one the CMS does not have', async () => {
     const project = await projectBySlug(PLAN, 1)
     const slugs = (project.programs ?? []).map((program) => (typeof program === 'object' ? program.slug : program))
-    expect(slugs).toEqual(['baisse-les-watts', 'booster-eco-energie-tertiaire', 'fixture-broken-step-link'])
+    expect(slugs).toEqual([
+        'baisse-les-watts',
+        'booster-eco-energie-tertiaire',
+        'fixture-broken-step-link',
+        'diag-ecoconception',
+      ])
     expect(seed.warnings).toContain(`${PLAN} : dispositif introuvable dans le CMS : fixture-dispositif-absent`)
   })
 
@@ -342,7 +347,12 @@ describe('ProjectsSync', () => {
     expect(plan?.projets_lies?.projets).toEqual([SlugCanonicalId.forProject(AUDIT)])
     expect(audit?.projets_lies?.projets).toEqual([SlugCanonicalId.forProject(PLAN)])
     expect(plan?.dispositifs).toEqual(
-      ['baisse-les-watts', 'booster-eco-energie-tertiaire', 'fixture-broken-step-link'].map((slug) =>
+      [
+        'baisse-les-watts',
+        'booster-eco-energie-tertiaire',
+        'fixture-broken-step-link',
+        'diag-ecoconception',
+      ].map((slug) =>
         SlugCanonicalId.from(slug),
       ),
     )

@@ -94,10 +94,10 @@ describe('AGIR project endpoints', () => {
 
     expect(response.status).toBe(200)
     expect(body).toMatchObject({ id: PLAN, statut: 'en_prod', theme_principal: 'energie' })
-    // `fixture-broken-step-link` stays a draft in the CMS and `booster-eco-energie-tertiaire`
-    // is an ADEME financing aid, never sent to AGIR (ADR 0016): the programs API does not
-    // serve them, so the project must not point at them.
-    expect(body.dispositifs).toEqual(['baisse-les-watts'])
+    // `fixture-broken-step-link` stays a draft in the CMS, and `baisse-les-watts` (study) and
+    // `booster-eco-energie-tertiaire` (financing) are ADEME aids, never sent to AGIR (ADR 0016):
+    // the programs API does not serve them, so the project must not point at them.
+    expect(body.dispositifs).toEqual(['diag-ecoconception'])
     expect(body.projets_lies?.projets).toEqual([AUDIT])
     expect(body.faq?.questions).toHaveLength(2)
     expect(body.priorite).toMatchObject({ defaut: 40, mise_en_avant: 5 })

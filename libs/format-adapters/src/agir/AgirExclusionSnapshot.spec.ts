@@ -5,8 +5,10 @@ import { TeeImporter } from '../tee/TeeImporter'
 import type { TeeRecord } from '../tee/TeeImporter'
 import { AgirExclusionPolicy } from './AgirExclusionPolicy'
 
-// Guards the AGIR exclusion against an upstream wording change (operator name,
-// aid nature, amount label) that would silently send ADEME financing aids to AGIR.
+// Guards the AGIR exclusion against an upstream wording change (operator name)
+// that would silently send ADEME aids to AGIR. On the snapshot of 2026-11-24:
+// 94 ADEME aids excluded out of 282 (49 financing, 31 financed studies, 7
+// studies, 7 trainings), against 80 when only financing aids were excluded.
 describe('exclusion AGIR sur le snapshot amont', () => {
   const importer = new TeeImporter()
   const validator = new CanonicalProgramValidator()
@@ -14,17 +16,23 @@ describe('exclusion AGIR sur le snapshot amont', () => {
     .map((record) => validator.validate(importer.import(record)))
     .flatMap((result) => (result.success ? [result.program] : []))
   const excluded = programs.filter((program) => AgirExclusionPolicy.isExcluded(program))
-  const isFinancedStudy = (program: CanonicalProgram) => program.data.types_aides.includes('etude')
+  const sent = programs.filter((program) => !AgirExclusionPolicy.isExcluded(program))
+  const hasType = (type: string) => (program: CanonicalProgram) =>
+    (program.data.types_aides as readonly string[]).includes(type)
 
-  it('reconnaît des financements de l’ADEME', () => {
-    expect(excluded.filter((program) => !isFinancedStudy(program)).length).toBeGreaterThan(0)
+  it('reconnaît des aides de l’ADEME de chaque type', () => {
+    expect(excluded.filter((program) => !hasType('etude')(program) && hasType('financement')(program)).length).toBeGreaterThan(0)
+    expect(excluded.filter((program) => hasType('etude')(program) && hasType('financement')(program)).length).toBeGreaterThan(0)
+    expect(excluded.filter((program) => hasType('etude')(program) && !hasType('financement')(program)).length).toBeGreaterThan(0)
+    expect(excluded.filter(hasType('formation')).length).toBeGreaterThan(0)
   })
 
-  it('reconnaît des financements-études de l’ADEME', () => {
-    expect(excluded.filter(isFinancedStudy).length).toBeGreaterThan(0)
+  it('transmet les aides d’autres opérateurs que l’ADEME co-finance', () => {
+    const coFunded = sent.filter((program) => program.data.operateurs.autres?.some((operator) => /ademe/i.test(operator.nom)))
+    expect(coFunded.length).toBeGreaterThan(0)
   })
 
   it('laisse partir les aides des autres opérateurs', () => {
-    expect(programs.length - excluded.length).toBeGreaterThan(excluded.length)
+    expect(sent.length).toBeGreaterThan(excluded.length)
   })
 })

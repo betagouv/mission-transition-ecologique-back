@@ -61,7 +61,7 @@ describe('canonical sync hooks', () => {
     const archived = await canonical.findBySlug(program.slug!)
     expect(archived?.statutEdition).toBe('pret_prod')
     expect(archived?.statutDispositif).toBe('archive')
-    // Kept in the store and sent to AGIR unless it is an ADEME financing aid (ADR 0016), out of the Grist open data export.
+    // Kept in the store and sent to AGIR unless it is an ADEME aid (ADR 0016), out of the Grist open data export.
     expect(AgirExportPolicy.isExportable(archived!)).toBe(!AgirExclusionPolicy.isExcluded(archived!))
     expect(SchemaExportPolicy.isExportable(archived!)).toBe(false)
 
@@ -79,7 +79,7 @@ describe('canonical sync hooks', () => {
     const stored = await canonical.findBySlug(program.slug!)
     expect(stored?.statutDispositif).toBe('remplace')
     expect(stored?.toJSON().remplace_par).toBe(replacement.canonicalId)
-    // The replaced status keeps a program in the AGIR export, unless it is an ADEME financing aid.
+    // The replaced status keeps a program in the AGIR export, unless it is an ADEME aid.
     expect(AgirExportPolicy.isExportable(stored!)).toBe(!AgirExclusionPolicy.isExcluded(stored!))
   })
 

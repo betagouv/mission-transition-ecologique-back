@@ -60,7 +60,7 @@ describe('AgirListeExporter', () => {
   })
 
   describe('filtrage', () => {
-    // ADEME financing aids never reach AGIR (ADR 0016): the status cases use another operator.
+    // ADEME aids never reach AGIR (ADR 0016): the status cases use another operator.
     const otherOperator = (program: CanonicalProgram) =>
       new CanonicalProgramValidator().parse({ ...program.toJSON(), operateurs: { contact: { nom: 'Région Bretagne' } } })
     const liste = exporter.exportMany([
@@ -73,7 +73,7 @@ describe('AgirListeExporter', () => {
       minimalProgram,
     ])
 
-    it('exclut les non-publiés et les financements ADEME, transmet valide/indisponible/archivé/remplacé', () => {
+    it('exclut les non-publiés et les aides de l’ADEME, transmet valide/indisponible/archivé/remplacé', () => {
       const slugs = liste.map((entry) => entry.idFonctionnel)
       expect(slugs).toEqual([
         'aide-decarbonation-industrie',
@@ -84,8 +84,9 @@ describe('AgirListeExporter', () => {
       ])
     })
 
-    it('n’envoie pas un financement ADEME', () => {
-      expect(exporter.exportMany([minimalProgram, archivedProgram])).toEqual([])
+    it('n’envoie aucune aide de l’ADEME, financement, étude ou formation', () => {
+      const ademeStudy = new CanonicalProgramValidator().parse({ ...minimalProgram.toJSON(), types_aides: ['etude'] })
+      expect(exporter.exportMany([minimalProgram, archivedProgram, ademeStudy])).toEqual([])
     })
 
     it('mappe etatDispositif pour chaque statut transmis', () => {

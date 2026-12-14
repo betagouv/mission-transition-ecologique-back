@@ -19,10 +19,12 @@ const fixtures = JSON.parse(
 const ADEME_FINANCING = 'booster-eco-energie-tertiaire'
 const ADEME_FINANCED_STUDY = 'audit-energetique-en-industrie'
 const ADEME_ARCHIVED_FINANCING = 'agir-financement-archive'
-// Both past their end date on 2026-11-24: the study is archived by the sync, the other
-// operator's aid stays published because it is temporarily unavailable.
+// Both past their end date on 2026-11-24: the ADEME study is archived by the sync, the
+// other operator's aid stays published because it is temporarily unavailable.
 const EXPIRED_OTHER_OPERATOR = 'accelerateur-decarbonation'
 const EXPIRED_ADEME_STUDY = 'baisse-les-watts'
+// Financing, financed study and study: excluded whatever their type (ADR 0016, revised 2026-12-14).
+const ADEME_AIDS = [ADEME_FINANCING, ADEME_FINANCED_STUDY, ADEME_ARCHIVED_FINANCING, EXPIRED_ADEME_STUDY]
 
 let payload: Payload
 let canonical: CanonicalProgramRepository
@@ -40,7 +42,7 @@ const index = async () => (await (await call('/agir/programs')).json()) as Liste
 const detail = (slug: string) => call('/agir/programs/:slug/detail', { slug })
 const pivot = (slug: string) => call('/agir/programs/:slug/pivot', { slug })
 
-describe('AGIR program endpoints: ADEME financing aids excluded', () => {
+describe('AGIR program endpoints: ADEME aids excluded', () => {
   beforeAll(async () => {
     payload = await getPayload({ config: await config })
     const booster = fixtures.find((record) => record.id === ADEME_FINANCING)
@@ -57,33 +59,34 @@ describe('AGIR program endpoints: ADEME financing aids excluded', () => {
     canonical = await getCanonicalProgramRepository(payload.logger)
   }, 120_000)
 
-  it('never lists an ADEME financing aid, active or archived', async () => {
+  it('never lists an ADEME aid, whatever its type, active or archived', async () => {
     const slugs = (await index()).map((entry) => entry.idDispositif)
 
-    for (const slug of [ADEME_FINANCING, ADEME_FINANCED_STUDY, ADEME_ARCHIVED_FINANCING]) {
+    for (const slug of ADEME_AIDS) {
       expect(slugs).not.toContain(slug)
     }
   })
 
-  it('answers 404 on detail and pivot for an ADEME financing aid', async () => {
-    for (const slug of [ADEME_FINANCING, ADEME_FINANCED_STUDY, ADEME_ARCHIVED_FINANCING]) {
+  it('answers 404 on detail and pivot for an ADEME aid', async () => {
+    for (const slug of ADEME_AIDS) {
       expect((await detail(slug)).status).toBe(404)
       expect((await pivot(slug)).status).toBe(404)
     }
   })
 
-  it('sends an expired aid of another operator, and an expired ADEME study', async () => {
+  it('sends an expired aid of another operator', async () => {
     const slugs = (await index()).map((entry) => entry.idDispositif)
-    expect(slugs).toEqual(expect.arrayContaining([EXPIRED_OTHER_OPERATOR, EXPIRED_ADEME_STUDY]))
+    expect(slugs).toContain(EXPIRED_OTHER_OPERATOR)
 
     const response = await pivot(EXPIRED_OTHER_OPERATOR)
     const body = (await response.json()) as AdemePivot
     expect(response.status).toBe(200)
     expect(body.date_cloture).toBe('2025-12-31')
     expect((await detail(EXPIRED_OTHER_OPERATOR)).status).toBe(200)
+  })
 
-    const study = (await (await pivot(EXPIRED_ADEME_STUDY)).json()) as AdemePivot
-    expect(study.statut).toBe('en_prod')
+  it('archives the expired ADEME study, kept in the store but not sent', async () => {
+    expect((await canonical.findBySlug(EXPIRED_ADEME_STUDY))?.statutDispositif).toBe('archive')
   })
 
   it('stores a financed study with its funding amount', async () => {
