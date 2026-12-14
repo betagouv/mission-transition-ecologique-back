@@ -1,8 +1,10 @@
+import naf2025 from './data/naf2025.json'
 import { Naf2025Nomenclature } from './Naf2025Nomenclature'
 
 describe('Naf2025Nomenclature', () => {
   it('compte 22 sections, de A à V', () => {
-    expect(Naf2025Nomenclature.sections().map((section) => section.code).join('')).toBe('ABCDEFGHIJKLMNOPQRSTUV')
+    expect(Naf2025Nomenclature.sortSections([...'VUTSRQPONMLKJIHGFEDCBA']).join('')).toBe('ABCDEFGHIJKLMNOPQRSTUV')
+    expect(naf2025.sections.map((section) => section.code).join('')).toBe('ABCDEFGHIJKLMNOPQRSTUV')
   })
 
   it('connaît les codes de tous les niveaux', () => {
@@ -32,7 +34,7 @@ describe('Naf2025Nomenclature', () => {
   })
 
   it('garde la trace du fichier INSEE source', () => {
-    expect(Naf2025Nomenclature.source().url).toContain('insee.fr')
-    expect(Naf2025Nomenclature.source().sha256).toMatch(/^[0-9a-f]{64}$/)
+    expect(naf2025.source.url).toContain('insee.fr')
+    expect(naf2025.source.sha256).toMatch(/^[0-9a-f]{64}$/)
   })
 })

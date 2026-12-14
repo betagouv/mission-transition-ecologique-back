@@ -1,5 +1,5 @@
 import naf2025 from './data/naf2025.json'
-import type { NafDataSource, NafEntry, Naf2025Data } from './naf-data.types'
+import type { Naf2025Data } from './naf-data.types'
 
 const DATA: Naf2025Data = naf2025
 
@@ -9,33 +9,13 @@ const DATA: Naf2025Data = naf2025
  * Codes are written as INSEE does: `K`, `62`, `62.1`, `62.10`, `62.10Y`.
  */
 export class Naf2025Nomenclature {
-  private static readonly labels = new Map<string, string>(
-    [...DATA.sections, ...DATA.divisions, ...DATA.groups, ...DATA.classes, ...DATA.subclasses].map((entry) => [
-      entry.code,
-      entry.label,
-    ]),
+  private static readonly codes = new Set(
+    [...DATA.sections, ...DATA.divisions, ...DATA.groups, ...DATA.classes, ...DATA.subclasses].map((entry) => entry.code),
   )
   private static readonly sectionByDivision = new Map(DATA.divisions.map((division) => [division.code, division.section]))
 
-  static source(): NafDataSource {
-    return DATA.source
-  }
-
-  /** The 22 sections, A to V, in nomenclature order. */
-  static sections(): readonly NafEntry[] {
-    return DATA.sections
-  }
-
-  static subclasses(): readonly NafEntry[] {
-    return DATA.subclasses
-  }
-
   static exists(code: string): boolean {
-    return Naf2025Nomenclature.labels.has(code)
-  }
-
-  static label(code: string): string | undefined {
-    return Naf2025Nomenclature.labels.get(code)
+    return Naf2025Nomenclature.codes.has(code)
   }
 
   /** Section of a code at any level, or `undefined` for a code outside NAF 2025. */

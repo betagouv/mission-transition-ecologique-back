@@ -301,8 +301,8 @@ Toutes les pertes notables sont en P1 (le pivot ne perd rien d'essentiel).
    tranché.
 6. **Format des codes** : `listeSecteurActivite` = codes NAF 2025 bruts (`C`,
    `33.20`, ADR 0017 : depuis la bascule, `K` désigne les télécommunications et
-   l'informatique, `L` la finance… ; AGIR est prévenu par Yohann après la mise
-   en production) ; `listeRegion` = codes COG bruts (`REG-53`), vide pour un dispositif national.
+   l'informatique, `L` la finance… ; AGIR est prévenu par Yohann à la mise en
+   production) ; `listeRegion` = codes COG bruts (`REG-53`), vide pour un dispositif national.
    `TerritoryNameResolver` (codes → noms) existe dans `shared/` mais **n'est
    pas utilisé**. Depuis le 29/09/2026, un dispositif national porte
    `typeSecteur` = `National` (avec `PAYS-99100`, puis une liste vide depuis le

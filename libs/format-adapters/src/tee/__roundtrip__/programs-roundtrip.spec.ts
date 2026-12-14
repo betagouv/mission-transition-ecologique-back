@@ -55,7 +55,7 @@ const withNaf2025Sections = (record: Record<string, unknown>): Record<string, un
     ...record,
     eligibilityData: {
       ...eligibilityData,
-      company: { ...eligibilityData.company, allowedNafSections: NafRev2ToNaf2025Converter.convertSections(sections) },
+      company: { ...eligibilityData.company, allowedNafSections: NafRev2ToNaf2025Converter.convertCodes(sections) },
     },
   }
 }

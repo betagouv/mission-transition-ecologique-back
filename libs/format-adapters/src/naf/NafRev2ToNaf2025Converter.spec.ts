@@ -1,27 +1,37 @@
+import correspondence from './data/nafrev2-naf2025.json'
 import { Naf2025Nomenclature } from './Naf2025Nomenclature'
-import { NafRev2Nomenclature } from './NafRev2Nomenclature'
 import { NafRev2ToNaf2025Converter } from './NafRev2ToNaf2025Converter'
+
+/** NAF rév. 2 sections by division range, the test oracle of the majority rule. */
+const REV2_SECTION_RANGES: ReadonlyArray<[string, number, number]> = [
+  ['A', 1, 3], ['B', 5, 9], ['C', 10, 33], ['D', 35, 35], ['E', 36, 39], ['F', 41, 43], ['G', 45, 47],
+  ['H', 49, 53], ['I', 55, 56], ['J', 58, 63], ['K', 64, 66], ['L', 68, 68], ['M', 69, 75], ['N', 77, 82],
+  ['O', 84, 84], ['P', 85, 85], ['Q', 86, 88], ['R', 90, 93], ['S', 94, 96], ['T', 97, 98], ['U', 99, 99],
+]
+const rev2SectionOf = (subclass: string): string | undefined => {
+  const division = Number.parseInt(subclass.slice(0, 2), 10)
+  return REV2_SECTION_RANGES.find(([, from, to]) => division >= from && division <= to)?.[0]
+}
 
 describe('NafRev2ToNaf2025Converter', () => {
   describe('sections', () => {
     it('suit la règle majoritaire : J éclatée en J + K, lettres suivantes décalées', () => {
-      expect(NafRev2ToNaf2025Converter.convertSections(['A', 'I'])).toEqual(['A', 'I'])
-      expect(NafRev2ToNaf2025Converter.convertSections(['J'])).toEqual(['J', 'K'])
-      expect(NafRev2ToNaf2025Converter.convertSections(['K', 'L', 'U'])).toEqual(['L', 'M', 'V'])
+      expect(NafRev2ToNaf2025Converter.convertCodes(['A', 'I'])).toEqual(['A', 'I'])
+      expect(NafRev2ToNaf2025Converter.convertCodes(['J'])).toEqual(['J', 'K'])
+      expect(NafRev2ToNaf2025Converter.convertCodes(['K', 'L', 'U'])).toEqual(['L', 'M', 'V'])
     })
 
     it('convertit les 21 sections NAF rév. 2 en 22 sections NAF 2025', () => {
-      const all = NafRev2Nomenclature.sections().map((section) => section.code)
-      expect(NafRev2ToNaf2025Converter.convertSections(all)).toEqual(
-        Naf2025Nomenclature.sections().map((section) => section.code),
-      )
+      const all = REV2_SECTION_RANGES.map(([section]) => section)
+      expect(Object.keys(NafRev2ToNaf2025Converter.SECTION_MAP)).toEqual(all)
+      expect(NafRev2ToNaf2025Converter.convertCodes(all).join('')).toBe('ABCDEFGHIJKLMNOPQRSTUV')
     })
 
     it('reprend pour chaque section NAF 2025 la section NAF rév. 2 qui lui donne le plus de sous-classes', () => {
       const origins = new Map<string, Map<string, number>>()
-      for (const row of NafRev2ToNaf2025Converter.rows()) {
+      for (const row of correspondence.rows) {
         const target = Naf2025Nomenclature.sectionOf(row.to) ?? ''
-        const origin = NafRev2Nomenclature.sectionOf(row.from) ?? ''
+        const origin = rev2SectionOf(row.from) ?? ''
         const counts = origins.get(target) ?? new Map<string, number>()
         counts.set(origin, (counts.get(origin) ?? 0) + 1)
         origins.set(target, counts)

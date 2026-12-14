@@ -21,17 +21,10 @@ export interface Naf2025Data {
   subclasses: NafEntry[]
 }
 
-export type NafCorrespondenceKind = 'unique' | 'multiple'
-
 /** One line of the INSEE table NAF rév. 2 → NAF 2025, between two subclasses. */
 export interface NafCorrespondence {
   from: string
-  fromLabel: string
   to: string
-  toLabel: string
-  kind: NafCorrespondenceKind
-  /** Part of the NAF rév. 2 subclass that goes to the target, as INSEE words it. */
-  content: string
 }
 
 export interface NafCorrespondenceData {

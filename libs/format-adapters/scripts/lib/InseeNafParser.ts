@@ -39,20 +39,13 @@ export class InseeNafParser {
     if (!sheet) throw new Error('Classeur de correspondance vide')
     const rows: NafCorrespondence[] = []
     for (const row of reader.rows(sheet).slice(1)) {
-      const [from, fromLabel, content, to, toLabel, kind] = row.map((cell) => cell?.trim())
+      const [from, , , to, , kind] = row.map((cell) => cell?.trim())
       if (!from) continue
       if (!/^\d{2}\.\d{2}[A-Z]$/.test(from) || !to || !/^\d{2}\.\d{2}[A-Z]$/.test(to)) {
         throw new Error(`Ligne de correspondance illisible : ${row.join(' | ')}`)
       }
       if (kind !== 'Unique' && kind !== 'Multiple') throw new Error(`Type de correspondance inconnu : ${kind ?? ''}`)
-      rows.push({
-        from,
-        fromLabel: fromLabel ?? '',
-        to,
-        toLabel: toLabel ?? '',
-        kind: kind === 'Unique' ? 'unique' : 'multiple',
-        content: content ?? '',
-      })
+      rows.push({ from, to })
     }
     if (rows.length === 0) throw new Error('Aucune ligne de correspondance lue')
     return { source, rows }

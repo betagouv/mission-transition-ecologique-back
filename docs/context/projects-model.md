@@ -181,7 +181,7 @@ Le JSON amont n'est plus lu par le seed lui-même : il passe par le format pivot
 | `sectors` | `secteurs` | `sectors` | Sections NAF, converties de la NAF rév. 2 amont vers la NAF 2025 ; un code hors section n'a pas d'équivalent Payload (écarté et signalé) |
 | `highlightPriority` | `priorite.mise_en_avant` | `highlightPriority` | Chaîne → nombre ; valeur non numérique ignorée et signalée |
 | `priority.default` | `priorite.defaut` | `defaultPriority` | aucune |
-| `priority.<section ou code NAF>` | `priorite.par_secteur[]` | `sectorPriorities[]` | Une ligne `{ nafCode, priority }` par clé, triées ; clé convertie en NAF 2025 à grosse maille (`NafSectorPriorityConverter` : sections décalées, J donnant sa priorité à J et K, codes plus fins gardés s'ils ne changent pas ; une clé sans équivalent, comme `45` ou `6`, est signalée et ignorée) |
+| `priority.<section ou code NAF>` | `priorite.par_secteur[]` | `sectorPriorities[]` | Une ligne `{ nafCode, priority }` par clé, triées ; clé convertie en NAF 2025 à grosse maille (`NafSectorPriorityConverter` : sections décalées, J donnant sa priorité à J et K, codes plus fins gardés seulement si aucune de leurs activités ne sort de leur périmètre ; une clé sans équivalent, comme `45` ou `6`, est signalée et ignorée) |
 | `programs` | `dispositifs` | `programs` | Slug[] → identifiants pivot (`SlugCanonicalId.from`) → IDs Payload (`PayloadProjectRelations`) ; dispositif introuvable signalé |
 | `titleLinkedProjects` | `projets_lies.titre` | `titleLinkedProjects` | aucune |
 | `descriptionLinkedProjects` | `projets_lies.description` | `descriptionLinkedProjects` | aucune |

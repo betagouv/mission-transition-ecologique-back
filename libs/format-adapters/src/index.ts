@@ -28,10 +28,9 @@ export * from './shared/ConsoleExportLogger';
 export * from './shared/StatutMapper';
 export * from './shared/TypeAideMapper';
 
-// NAF : NAF 2025 nomenclature, NAF rév. 2 → NAF 2025 conversion (upstream) and change report
+// NAF : NAF 2025 nomenclature, NAF rév. 2 → NAF 2025 conversion (upstream)
 export * from './naf/naf-data.types';
 export * from './naf/Naf2025Nomenclature';
-export * from './naf/NafRev2Nomenclature';
 export * from './naf/NafRev2ToNaf2025Converter';
 export * from './naf/NafSectorPriorityConverter';
 
