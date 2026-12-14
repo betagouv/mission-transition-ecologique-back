@@ -15,6 +15,7 @@ export * from './tee/UpstreamFile';
 export * from './tee/LocalJsonSnapshot';
 export * from './tee/UpstreamFetchError';
 export * from './tee/UpstreamFallbackSettings';
+export * from './naf/UpstreamNafSettings';
 export * from './tee/UpstreamJsonSource';
 export * from './tee/tee-operator.schema';
 export * from './tee/tee-ademe-theme.schema';
@@ -26,6 +27,12 @@ export * from './shared/ExportLogger';
 export * from './shared/ConsoleExportLogger';
 export * from './shared/StatutMapper';
 export * from './shared/TypeAideMapper';
+
+// NAF : NAF 2025 nomenclature, NAF rév. 2 → NAF 2025 conversion (upstream)
+export * from './naf/naf-data.types';
+export * from './naf/Naf2025Nomenclature';
+export * from './naf/NafRev2ToNaf2025Converter';
+export * from './naf/NafSectorPriorityConverter';
 
 // AGIR triple export (index + détail R2DA + pivot ADEME)
 export * from './agir/agir-liste.types';

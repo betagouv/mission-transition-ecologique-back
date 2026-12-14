@@ -20,7 +20,8 @@ import { PayloadRichTextToMarkdown } from '@/services/canonical/rich-text/Payloa
 import { PayloadProgramRelations } from '@/services/canonical/to-payload/PayloadProgramRelations'
 import { SystemWorkflowContext } from '@/services/workflow/SystemWorkflowContext'
 
-const ALL_NAF_SECTIONS = 21
+// NAF 2025 (ADR 0017): the import converts the upstream NAF rév. 2 sections first.
+const ALL_NAF_SECTIONS = 22
 
 let payload: Payload
 let expected: CanonicalProgramInput[]

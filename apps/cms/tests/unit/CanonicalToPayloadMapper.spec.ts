@@ -179,10 +179,15 @@ describe('CanonicalToPayloadMapper', () => {
   })
 
   describe('activity sector', () => {
-    const ALL = 'ABCDEFGHIJKLMNOPQRSTU'.split('')
+    const ALL = 'ABCDEFGHIJKLMNOPQRSTUV'.split('')
 
-    it('reads every NAF section as all sectors', () => {
+    it('reads every NAF 2025 section as all sectors', () => {
       expect(map({ eligibilite: { secteur_activite: { structure: { inclusions: ALL } } } }).data.activitySector).toBe('all')
+    })
+
+    it('keeps the 21 first sections as a list: NAF 2025 has 22', () => {
+      const { data } = map({ eligibilite: { secteur_activite: { structure: { inclusions: ALL.slice(0, 21) } } } })
+      expect(data).toMatchObject({ activitySector: 'naf-sections', nafSections: ALL.slice(0, 21) })
     })
 
     it('keeps a partial list of NAF sections', () => {

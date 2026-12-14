@@ -59,13 +59,14 @@ export const sirenSchema = z
 export type Siren = z.infer<typeof sirenSchema>
 
 /**
- * NAF/APE code. Accepts a section (`A`), division (`01`), group (`01.1`) or
- * class/subclass (`01.11Z`). Deliberately permissive — tighten if the chosen
- * granularity firms up.
+ * NAF 2025 code (NACE rév. 2.1, ADR 0017): a section (`A` to `V`), division
+ * (`62`), group (`62.1`), class (`62.10`) or subclass (`62.10Y`). A NAF rév. 2
+ * subclass (suffix `Z`, `A` to `F`) is refused, so an unconverted upstream code
+ * cannot slip in; existence in the nomenclature is checked by the CMS.
  */
 export const nafCodeSchema = z
   .string()
-  .regex(/^([A-U]|\d{2}(\.\d{1,2}[A-Z]?)?)$/, 'code NAF invalide (ex: 01.11Z ou A)')
+  .regex(/^([A-V]|\d{2}(\.\d{1,2})?|\d{2}\.\d{2}[G-Y])$/, 'code NAF 2025 invalide (ex: 62.10Y, 62 ou K)')
   .brand<'NafCode'>()
 export type NafCode = z.infer<typeof nafCodeSchema>
 

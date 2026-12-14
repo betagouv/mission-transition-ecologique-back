@@ -1,3 +1,4 @@
+import { UpstreamNafSettings } from '../naf/UpstreamNafSettings'
 import { TeeImporter } from './TeeImporter'
 import type { TeeRecord } from './TeeImporter'
 
@@ -20,6 +21,25 @@ describe('TeeImporter', () => {
     expect(input.statut_dispositif).toBe('valide')
     expect(input.types_aides).toEqual(['financement'])
     expect(input.operateurs).toEqual({ contact: { nom: 'ADEME' } })
+  })
+
+  describe('secteur d’activité (NAF rév. 2 amont → NAF 2025)', () => {
+    const sections = (allowedNafSections: string[], importerUsed = importer) =>
+      importerUsed.import({ ...base, eligibilityData: { company: { allowedNafSections } } }).eligibilite?.secteur_activite
+        ?.structure?.inclusions
+
+    it('convertit les sections selon la règle majoritaire', () => {
+      expect(sections(['A', 'J', 'K', 'U'])).toEqual(['A', 'J', 'K', 'L', 'V'])
+    })
+
+    it('garde une lettre inconnue pour que la validation la refuse', () => {
+      expect(sections(['C', 'Z'])).toEqual(['C', 'Z'])
+    })
+
+    it('reprend tel quel un amont déclaré en NAF 2025 : pas de double conversion', () => {
+      const naf2025 = new TeeImporter({ upstreamNaf: UpstreamNafSettings.naf2025() })
+      expect(sections(['K', 'V', 'K'], naf2025)).toEqual(['K', 'V'])
+    })
   })
 
   describe('thématiques ADEME', () => {

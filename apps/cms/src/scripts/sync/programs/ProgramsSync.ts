@@ -1,6 +1,8 @@
 import type { Payload } from 'payload'
 import { readFileSync } from 'fs'
 import type { CanonicalProgramInput } from '@tee-backoffice/canonical'
+import type { UpstreamNafSettings } from '@tee-backoffice/format-adapters'
+import { Config } from '@/config/Config'
 import {
   ProgramRedirects,
   RedirectTombstoneBuilder,
@@ -35,6 +37,8 @@ export interface ProgramsSyncOptions {
   storedCanonicalIds?: ReadonlySet<string>
   /** Decides which programs are over; today by default (tests pin the day). */
   expiry?: ProgramExpiry
+  /** Nomenclature of the upstream NAF codes; `Config.upstreamNaf()` by default. */
+  upstreamNaf?: UpstreamNafSettings
 }
 
 export interface ProgramsSyncResult extends ImportResult {
@@ -67,7 +71,7 @@ export class ProgramsSync {
   async run(): Promise<ProgramsSyncResult> {
     process.stdout.write(`Found ${this.records.length.toString()} programs in source.\n`)
 
-    const importer = new TeeImporter()
+    const importer = new TeeImporter({ upstreamNaf: this.options.upstreamNaf ?? Config.upstreamNaf() })
     const programs = this.records.map((record) => {
       const input = importer.import(record)
       // Same id as the canonical import, so both writers address the same row.

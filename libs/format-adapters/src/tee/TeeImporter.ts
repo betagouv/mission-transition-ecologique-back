@@ -3,6 +3,18 @@ import { TerritoryNameResolver } from '../shared/TerritoryNameResolver'
 import { ThemeMapper } from '../shared/ThemeMapper'
 import { TypeAideMapper } from '../shared/TypeAideMapper'
 import { UpstreamAmountLabels } from './UpstreamAmountLabels'
+import { NafRev2ToNaf2025Converter } from '../naf/NafRev2ToNaf2025Converter'
+import { UpstreamNafSettings } from '../naf/UpstreamNafSettings'
+
+export interface TeeImporterOptions {
+  /**
+   * Nomenclature of the NAF sections read (ADR 0017). Default: NAF rév. 2,
+   * converted to NAF 2025. NAF 2025 is read as is: upstream once it has
+   * switched (`TEE_UPSTREAM_NAF_NOMENCLATURE`), or a file the back-office wrote
+   * itself (`TeeExporter` self-check).
+   */
+  upstreamNaf?: UpstreamNafSettings
+}
 
 type EligibiliteInput = NonNullable<CanonicalProgramInput['eligibilite']>
 type ContactQuestionInput = NonNullable<CanonicalProgramInput['contact_question']>
@@ -39,8 +51,18 @@ interface SourceCompany {
  * Pivot-only fields absent from programs.json (`id` cuid2, `source`,
  * `date_mise_a_jour`) are filled with placeholders: they are never re-emitted on
  * export, so they don't affect the round-trip.
+ *
+ * Upstream NAF sections are NAF rév. 2 unless declared NAF 2025
+ * (`UpstreamNafSettings`): they are converted to NAF 2025 here, the only place
+ * where they enter the back-office (ADR 0017).
  */
 export class TeeImporter {
+  private readonly upstreamNaf: UpstreamNafSettings
+
+  constructor(options: TeeImporterOptions = {}) {
+    this.upstreamNaf = options.upstreamNaf ?? UpstreamNafSettings.nafRev2()
+  }
+
   // A real cuid2 (round-trip-safe placeholder): `id` is never re-emitted by the
   // exporter, so a constant valid value is enough to pass validation.
   private static readonly PLACEHOLDER_ID = 'tz4a98xxat96iws9zmbrgj3a'
@@ -73,6 +95,14 @@ export class TeeImporter {
     'publicodes',
     'activable en autonomie',
   ])
+
+  /**
+   * NAF rév. 2 sections → NAF 2025 (majority rule). An unknown letter is kept
+   * as is, for the pivot validation to refuse it rather than lose it silently.
+   */
+  private nafSections(sections: readonly string[]): string[] {
+    return this.upstreamNaf.convertsFromNafRev2() ? NafRev2ToNaf2025Converter.convertCodes(sections) : [...new Set(sections)]
+  }
 
   import(record: TeeRecord): CanonicalProgramInput {
     const natureLabel = this.str(record["nature de l'aide"]) ?? ''
@@ -320,7 +350,7 @@ export class TeeImporter {
     if (categorieLegale) eligibilite.categorie_legale = categorieLegale
 
     const secteurActiviteTexte = this.strArray(conditions?.["secteur d'activité"])
-    const nafSections = company.allowedNafSections ?? []
+    const nafSections = this.nafSections(company.allowedNafSections ?? [])
     if (secteurActiviteTexte.length > 0 || nafSections.length > 0) {
       eligibilite.secteur_activite = {
         ...(secteurActiviteTexte.length > 0 ? { texte: secteurActiviteTexte } : {}),

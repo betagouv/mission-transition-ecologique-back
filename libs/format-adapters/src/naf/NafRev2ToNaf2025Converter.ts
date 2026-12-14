@@ -1,0 +1,81 @@
+import { NAF_REV2_TO_NAF_2025 as DATA } from './data/nafrev2-naf2025'
+import { Naf2025Nomenclature } from './Naf2025Nomenclature'
+
+/**
+ * Converts upstream NAF rév. 2 codes to NAF 2025 at a coarse grain (ADR 0017):
+ * sections follow the majority rule, a finer code is kept only when none of
+ * its activities leaves it in NAF 2025 (`55`, `55.3`, `86.1`; it may gain
+ * some). Any other code is not converted: activities moving between codes are
+ * not followed. Applied once, at the upstream boundary: a code already in NAF
+ * 2025 must never go through it again (`K` would become `L`).
+ */
+export class NafRev2ToNaf2025Converter {
+  /**
+   * Each NAF 2025 section comes from the NAF rév. 2 section that gives it the
+   * most subclasses: section J is cut in two, the following letters shift by one.
+   */
+  static readonly SECTION_MAP: Readonly<Record<string, readonly string[]>> = {
+    A: ['A'],
+    B: ['B'],
+    C: ['C'],
+    D: ['D'],
+    E: ['E'],
+    F: ['F'],
+    G: ['G'],
+    H: ['H'],
+    I: ['I'],
+    J: ['J', 'K'],
+    K: ['L'],
+    L: ['M'],
+    M: ['N'],
+    N: ['O'],
+    O: ['P'],
+    P: ['Q'],
+    Q: ['R'],
+    R: ['S'],
+    S: ['T'],
+    T: ['U'],
+    U: ['V'],
+  }
+
+  /** A division, group, class or subclass: `55`, `55.3`, `55.30`, `55.30Z`. */
+  private static readonly CODE_PATTERN = /^\d{2}(\.\d(\d[A-Z]?)?)?$/
+
+  /**
+   * The NAF 2025 codes of a NAF rév. 2 section or code, or `undefined` when it
+   * has no coarse-grained equivalent: an unknown section, a string that is not
+   * a NAF rév. 2 code (`6`, `04`), or a code whose activities do not all stay
+   * under the same NAF 2025 code (`45`, `01.11Z`).
+   */
+  static convert(code: string): string[] | undefined {
+    if (/^[A-Z]$/.test(code)) return Object.hasOwn(this.SECTION_MAP, code) ? [...(this.SECTION_MAP[code] ?? [])] : undefined
+    return this.isUnchanged(code) ? [code] : undefined
+  }
+
+  /**
+   * A list of codes, deduped: sections first in nomenclature order, then the
+   * other codes sorted. A code {@link convert} cannot handle is kept as is:
+   * the pivot refuses only a malformed code or a NAF rév. 2 subclass, so a
+   * well-formed one (`45`) goes through and the CMS sorts it out (project
+   * sector dropped with a warning, program code refused at publication by
+   * `NafCodeValidator` when it is not a NAF 2025 code). Upstream lists hold
+   * sections only.
+   */
+  static convertCodes(codes: readonly string[]): string[] {
+    const converted = new Set(codes.flatMap((code) => this.convert(code) ?? [code]))
+    const sections = [...converted].filter((code) => /^[A-Z]$/.test(code))
+    const known = Naf2025Nomenclature.sortSections(sections)
+    return [
+      ...known,
+      ...sections.filter((code) => !known.includes(code)),
+      ...[...converted].filter((code) => !/^[A-Z]$/.test(code)).sort(),
+    ]
+  }
+
+  /** No NAF rév. 2 subclass under the code leaves it in NAF 2025. */
+  private static isUnchanged(code: string): boolean {
+    if (!this.CODE_PATTERN.test(code) || !Naf2025Nomenclature.exists(code)) return false
+    const targets = DATA.rows.filter((row) => row.from.startsWith(code)).map((row) => row.to)
+    return targets.length > 0 && targets.every((target) => target.startsWith(code))
+  }
+}

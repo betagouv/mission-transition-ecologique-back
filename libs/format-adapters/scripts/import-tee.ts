@@ -35,6 +35,7 @@ import { TeeImporter } from '../src/tee/TeeImporter'
 import type { TeeRecord } from '../src/tee/TeeImporter'
 import { UpstreamFallbackSettings } from '../src/tee/UpstreamFallbackSettings'
 import { UpstreamJsonSource } from '../src/tee/UpstreamJsonSource'
+import { UpstreamNafSettings } from '../src/naf/UpstreamNafSettings'
 
 const REMOTE = process.argv.includes('--remote')
 const ALLOW_MASS_REMOVAL = process.argv.includes('--allow-mass-removal')
@@ -91,7 +92,7 @@ async function main(): Promise<void> {
   const repository = await createCanonicalProgramRepository()
   const service = new CanonicalProgramService(repository)
 
-  const importer = new TeeImporter()
+  const importer = new TeeImporter({ upstreamNaf: UpstreamNafSettings.fromEnv() })
   const now = new Date().toISOString()
 
   // Phase 1 — map every upstream record to a canonical input (id derived from

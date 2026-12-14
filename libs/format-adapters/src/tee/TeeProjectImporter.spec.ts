@@ -1,3 +1,4 @@
+import { UpstreamNafSettings } from '../naf/UpstreamNafSettings'
 import { CanonicalProjectValidator } from '@tee-backoffice/canonical'
 import projectsFixture from '../../static/input/projects-tests.json'
 import { LocalJsonSnapshot } from './LocalJsonSnapshot'
@@ -156,7 +157,7 @@ describe('TeeProjectImporter', () => {
   describe('priorité', () => {
     it('sépare la priorité par défaut, la mise en avant et les secteurs triés', () => {
       const input = importOne(
-        makeProject({ priority: { I: 2, default: 40, '56': 3, '55.3': 1, C: 2 }, highlightPriority: '5' }),
+        makeProject({ priority: { I: 2, default: 40, '56': 3, '55.3': 1, C: 2, Q: 4 }, highlightPriority: '5' }),
       )
       expect(input.priorite).toEqual({
         defaut: 40,
@@ -166,8 +167,33 @@ describe('TeeProjectImporter', () => {
           { code_naf: '56', priorite: 3 },
           { code_naf: 'C', priorite: 2 },
           { code_naf: 'I', priorite: 2 },
+          { code_naf: 'R', priorite: 4 },
         ],
       })
+    })
+
+    it('donne la priorité de J à J et K', () => {
+      const input = importOne(makeProject({ priority: { J: 2 } }))
+      expect(input.priorite?.par_secteur).toEqual([
+        { code_naf: 'J', priorite: 2 },
+        { code_naf: 'K', priorite: 2 },
+      ])
+      expect(importer.warnings).toEqual([])
+    })
+
+    it('signale et ignore un code dont les activités changent de code, sans le convertir finement', () => {
+      const input = importOne(makeProject({ priority: { '45.20A': 2, I: 3 } }))
+      expect(input.priorite?.par_secteur).toEqual([{ code_naf: 'I', priorite: 3 }])
+      expect(importer.warnings).toEqual(['projet-test : priorité « 45.20A » : code NAF rév. 2 sans équivalent à la section ou au code près en NAF 2025, ignorée'])
+    })
+
+    it('signale et ignore une clé qui n’est pas un code NAF rév. 2, au lieu de la lire comme un préfixe', () => {
+      const input = importOne(makeProject({ priority: { '6': 3, '04': 1, default: 40 } }))
+      expect(input.priorite).toEqual({ defaut: 40 })
+      expect(importer.warnings).toEqual([
+        'projet-test : priorité « 6 » : code NAF rév. 2 sans équivalent à la section ou au code près en NAF 2025, ignorée',
+        'projet-test : priorité « 04 » : code NAF rév. 2 sans équivalent à la section ou au code près en NAF 2025, ignorée',
+      ])
     })
 
     it("n'écrit que ce qui existe", () => {
@@ -180,6 +206,21 @@ describe('TeeProjectImporter', () => {
       expect(input).not.toHaveProperty('priorite')
       expect(importer.warnings).toEqual(['projet-test : priorité de mise en avant non numérique « haute », ignorée'])
     })
+  })
+
+  it('convertit les secteurs NAF rév. 2 amont en NAF 2025 selon la règle majoritaire', () => {
+    expect(importOne(makeProject({ sectors: ['A', 'J', 'Q', 'U'] })).secteurs).toEqual(['A', 'J', 'K', 'R', 'V'])
+  })
+
+  it('reprend tels quels les codes d’un amont déclaré en NAF 2025 : pas de double conversion', () => {
+    const naf2025 = new TeeProjectImporter({ assetsBaseUrl: ASSETS, upstreamNaf: UpstreamNafSettings.naf2025() })
+    const [input] = naf2025.importMany([makeProject({ sectors: ['K', 'V'], priority: { R: 1, '95.31G': 2 } })], NOW)
+    expect(input?.secteurs).toEqual(['K', 'V'])
+    expect(input?.priorite?.par_secteur).toEqual([
+      { code_naf: '95.31G', priorite: 2 },
+      { code_naf: 'R', priorite: 1 },
+    ])
+    expect(naf2025.warnings).toEqual([])
   })
 
   it('dérive les identifiants des dispositifs de leur slug, dans l’ordre amont', () => {

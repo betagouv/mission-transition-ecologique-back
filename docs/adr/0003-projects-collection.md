@@ -53,7 +53,7 @@ La classe `LinkedProjectsUpdater` prend en charge cette deuxième passe.
 
 ### 4. Thèmes et secteurs : select enum
 
-**Décision :** `mainTheme` (select) et `themes` (select hasMany) utilisent un enum fixe de 9 valeurs. `sectors` (select hasMany) utilise les sections NAF (A→U, 21 valeurs).
+**Décision :** `mainTheme` (select) et `themes` (select hasMany) utilisent un enum fixe de 9 valeurs. `sectors` (select hasMany) utilise les sections NAF (A→U, 21 valeurs ; NAF 2025 depuis l'ADR 0017 : A→V, 22 valeurs).
 
 **Justification :**
 Les valeurs sont stables dans le JSON source et connues à l'avance. Un `select` Payload offre un menu déroulant dans l'admin et permet le filtrage via l'API. Cohérent avec `aidType` dans Programs.

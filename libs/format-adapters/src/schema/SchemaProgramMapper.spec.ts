@@ -1,3 +1,4 @@
+import { CanonicalProgramValidator } from '@tee-backoffice/canonical'
 import type { ExportLogger } from '../shared/ExportLogger'
 import { fullProgram, minimalProgram } from '../__fixtures__/canonical-programs'
 import { EtalabSchemaValidator } from './EtalabSchemaValidator'
@@ -64,6 +65,19 @@ describe('SchemaProgramMapper', () => {
     it('produit une éligibilité non vide et valide contre les deux schémas', () => {
       expect(row.eligibilite).toBe('- Effectif éligible : Toutes tailles')
       expect(EtalabSchemaValidator.validate(row, SCHEMA_CORE)).toEqual([])
+      expect(EtalabSchemaValidator.validate(row, SCHEMA_ENTREPRISE)).toEqual([])
+    })
+  })
+
+  describe('section NAF 2025 V (provisoire, ADR 0017)', () => {
+    const withV = new CanonicalProgramValidator().parse({
+      ...fullProgram.data,
+      eligibilite: { ...fullProgram.data.eligibilite, secteur_activite: { structure: { inclusions: ['U', 'V'] } } },
+    })
+    const row = mapper.toRow(withV)
+
+    it('écarte V de ciblage_naf : la ligne reste conforme au schéma Etalab', () => {
+      expect(row.ciblage_naf).toBe('U')
       expect(EtalabSchemaValidator.validate(row, SCHEMA_ENTREPRISE)).toEqual([])
     })
   })
