@@ -60,12 +60,15 @@ describe('AgirListeExporter', () => {
   })
 
   describe('filtrage', () => {
-    // ADEME aids never reach AGIR (ADR 0016): the status cases use another operator.
+    // ADEME aids never reach AGIR (ADR 0016): the status cases use another operator and a financing.
     const otherOperator = (program: CanonicalProgram) =>
       new CanonicalProgramValidator().parse({ ...program.toJSON(), operateurs: { contact: { nom: 'Région Bretagne' } } })
+    // `fullProgram` is a financing combined with a training: trainings never reach AGIR either.
+    const fullFinancing = new CanonicalProgramValidator().parse({ ...fullProgram.toJSON(), types_aides: ['financement'] })
     const liste = exporter.exportMany([
       otherOperator(minimalProgram),
       fullProgram,
+      fullFinancing,
       otherOperator(draftProgram),
       otherOperator(indisponibleProgram),
       otherOperator(archivedProgram),
@@ -73,7 +76,7 @@ describe('AgirListeExporter', () => {
       minimalProgram,
     ])
 
-    it('exclut les non-publiés et les aides de l’ADEME, transmet valide/indisponible/archivé/remplacé', () => {
+    it('exclut les non-publiés, les aides de l’ADEME et les formations, transmet valide/indisponible/archivé/remplacé', () => {
       const slugs = liste.map((entry) => entry.idFonctionnel)
       expect(slugs).toEqual([
         'aide-decarbonation-industrie',
@@ -87,6 +90,15 @@ describe('AgirListeExporter', () => {
     it('n’envoie aucune aide de l’ADEME, financement, étude ou formation', () => {
       const ademeStudy = new CanonicalProgramValidator().parse({ ...minimalProgram.toJSON(), types_aides: ['etude'] })
       expect(exporter.exportMany([minimalProgram, archivedProgram, ademeStudy])).toEqual([])
+    })
+
+    it('n’envoie aucune formation, même d’un autre opérateur ou combinée à un autre type', () => {
+      const training = new CanonicalProgramValidator().parse({
+        ...otherOperator(minimalProgram).toJSON(),
+        types_aides: ['formation'],
+        duree: { type: 'Durée', valeur: '3 jours' },
+      })
+      expect(exporter.exportMany([training, fullProgram])).toEqual([])
     })
 
     it('mappe etatDispositif pour chaque statut transmis', () => {

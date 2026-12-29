@@ -33,9 +33,15 @@ Règles communes aux routes des dispositifs (celles des projets sont dans la sec
   soit leur type d'aide (financement, financement-étude, étude, formation...),
   actives ou archivées : absentes de l'index, `404` en détail/pivot, absentes
   des dispositifs d'un projet. Elles restent dans le store. Les aides des
-  autres opérateurs sont transmises, y compris celles que l'ADEME co-finance.
+  autres opérateurs, hors formations, sont transmises, y compris celles que
+  l'ADEME co-finance.
   Jusqu'au 2026-12-14, seules les aides de l'ADEME de type financement ou
   financement-étude étaient exclues (ADR 0016, révision).
+- **Exclusion des formations** (ADR 0016, révision du 2026-12-29) : toute aide
+  dont `types_aides` **contient** `formation` (`AgirVocabulary.TYPES_AIDES_EXCLUS`),
+  quel que soit son opérateur, seule ou combinée à un autre type, n'est
+  **jamais** transmise non plus, avec les mêmes effets (index, `404`,
+  dispositifs d'un projet) ; elle reste dans le store.
 - Seul `inconnu` (et l'`abandonne` éditorial) est par ailleurs **absent** de
   l'index. Un dispositif **archivé continue d'être transmis** (porté par
   `date_cloture` = date de fin, pas de statut dédié ; archivé à la sync quand sa
@@ -201,11 +207,10 @@ Deltas vs canonical :
    `replacedBy`), écrits par le seed et la sync quotidienne, que le hook pousse
    dans le store (voir `docs/context/schema-grist-export.md` §Pipeline quotidien).
 6. `montant` / `duree` : **objet `{ type, valeur }`** inchangé. `type` est le
-   libellé du champ Payload (« Montant du prêt », « Durée du prêt », « Durée de
-   la formation », « Durée du diagnostic ou de l'étude »), `valeur` le texte
-   saisi ou repris de l'amont. Une durée est transmise pour les formations, les
-   études et, depuis le 2026-11-24, les prêts (`Programs.loanDuration`,
-   alimenté par la clé amont `durée du prêt`) : exemple
+   libellé du champ Payload (« Montant du prêt », « Durée du prêt », « Durée du
+   diagnostic ou de l'étude »), `valeur` le texte saisi ou repris de l'amont.
+   Une durée est transmise pour les études et, depuis le 2026-11-24, les prêts
+   (`Programs.loanDuration`, alimenté par la clé amont `durée du prêt`) : exemple
    `pret-action-climat` → `{ "type": "Durée du prêt", "valeur": "modulable de 3,
    à 5 ou 7 ans dont une période de différé…" }`.
 7. `contact_question` : repris tel quel du canonical (aucune traduction de
@@ -286,8 +291,9 @@ Toutes les pertes notables sont en P1 (le pivot ne perd rien d'essentiel).
 2. **URL source du dispositif (`url_source`)** — ❌ le lien vers la page réelle
    de l'aide n'existe pas dans R2DA et n'est pas exporté. C'est probablement le
    champ **le plus utile** pour rediriger l'usager. → à ajouter.
-3. **Durée (`duree`)** — ❌ ex. « 8 jours de formation » : perdue (R2DA n'a que
-   `montantAide`). → ajouter un pendant `dureeAide`.
+3. **Durée (`duree`)** : ❌ perdue (R2DA n'a que `montantAide`), par exemple
+   la durée d'une étude ou d'un prêt (« modulable de 3, à 5 ou 7 ans »).
+   → ajouter un pendant `dureeAide`.
 4. **Variantes (`variantes`)** — ❌ montant / opérateur / éligibilité
    conditionnels (par région ou effectif) totalement absents. Le détail affiche
    **les valeurs de base**, qui peuvent être fausses pour un profil donné. R2DA

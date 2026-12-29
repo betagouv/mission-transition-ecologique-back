@@ -24,10 +24,13 @@ const otherOperatorProgram = new CanonicalProgramValidator().parse({
   operateurs: { contact: { nom: 'Région Bretagne' } },
 })
 
+// `fullProgram` is a financing combined with a training, never sent to AGIR: its financing-only twin is.
+const fullFinancing = new CanonicalProgramValidator().parse({ ...fullProgram.toJSON(), types_aides: ['financement'] })
+
 describe('AgirProjetPivotExporter', () => {
   const references = new AgirProjetReferences({
     projects: [minimalProject, fullProject, replacedProject],
-    programs: [otherOperatorProgram, fullProgram, draftProgram],
+    programs: [otherOperatorProgram, fullFinancing, draftProgram],
   })
   const exporter = new AgirProjetPivotExporter(references, { baseUrl: BASE_URL })
 
@@ -151,11 +154,24 @@ describe('AgirProjetPivotExporter', () => {
       const ademeStudy = new CanonicalProgramValidator().parse({ ...minimalProgram.toJSON(), types_aides: ['etude'] })
       for (const ademeProgram of [minimalProgram, ademeStudy]) {
         const ademe = new AgirProjetPivotExporter(
-          new AgirProjetReferences({ projects: [fullProject], programs: [ademeProgram, fullProgram] }),
+          new AgirProjetReferences({ projects: [fullProject], programs: [ademeProgram, fullFinancing] }),
           { baseUrl: BASE_URL },
         )
         expect(ademe.export(fullProject).dispositifs).toEqual(['diagnostic-energie-pme'])
       }
+    })
+
+    it('écarte une formation, même d’un autre opérateur ou combinée à un autre type', () => {
+      const training = new CanonicalProgramValidator().parse({
+        ...otherOperatorProgram.toJSON(),
+        types_aides: ['formation'],
+        duree: { type: 'Durée', valeur: '3 jours' },
+      })
+      const withTrainings = new AgirProjetPivotExporter(
+        new AgirProjetReferences({ projects: [fullProject], programs: [training, fullProgram] }),
+        { baseUrl: BASE_URL },
+      )
+      expect(withTrainings.export(fullProject).dispositifs).toEqual([])
     })
 
     it('garde une liste vide quand plus aucune référence n’est servie', () => {
