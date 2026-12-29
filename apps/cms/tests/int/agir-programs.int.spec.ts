@@ -25,6 +25,8 @@ const EXPIRED_OTHER_OPERATOR = 'accelerateur-decarbonation'
 const EXPIRED_ADEME_STUDY = 'baisse-les-watts'
 // Financing, financed study and study: excluded whatever their type (ADR 0016, revised 2026-12-14).
 const ADEME_AIDS = [ADEME_FINANCING, ADEME_FINANCED_STUDY, ADEME_ARCHIVED_FINANCING, EXPIRED_ADEME_STUDY]
+// A Bpifrance training: trainings are excluded whoever the operator (ADR 0016, revised 2026-12-29).
+const OTHER_OPERATOR_TRAINING = 'communaute-coq-vert'
 
 let payload: Payload
 let canonical: CanonicalProgramRepository
@@ -42,7 +44,7 @@ const index = async () => (await (await call('/agir/programs')).json()) as Liste
 const detail = (slug: string) => call('/agir/programs/:slug/detail', { slug })
 const pivot = (slug: string) => call('/agir/programs/:slug/pivot', { slug })
 
-describe('AGIR program endpoints: ADEME aids excluded', () => {
+describe('AGIR program endpoints: ADEME aids and trainings excluded', () => {
   beforeAll(async () => {
     payload = await getPayload({ config: await config })
     const booster = fixtures.find((record) => record.id === ADEME_FINANCING)
@@ -72,6 +74,16 @@ describe('AGIR program endpoints: ADEME aids excluded', () => {
       expect((await detail(slug)).status).toBe(404)
       expect((await pivot(slug)).status).toBe(404)
     }
+  })
+
+  it('neither lists nor serves a training of another operator, published and stored', async () => {
+    const stored = await canonical.findBySlug(OTHER_OPERATOR_TRAINING)
+    expect(stored?.statutEdition).toBe('pret_prod')
+    expect(stored?.data.types_aides).toEqual(['formation'])
+
+    expect((await index()).map((entry) => entry.idDispositif)).not.toContain(OTHER_OPERATOR_TRAINING)
+    expect((await detail(OTHER_OPERATOR_TRAINING)).status).toBe(404)
+    expect((await pivot(OTHER_OPERATOR_TRAINING)).status).toBe(404)
   })
 
   it('sends an expired aid of another operator', async () => {

@@ -1,4 +1,4 @@
-import type { Source, StatutProjet } from '@tee-backoffice/canonical'
+import type { Source, StatutProjet, TypeAide } from '@tee-backoffice/canonical'
 
 /**
  * Centralized AGIR vocabulary: the exact display strings the AGIR consumer
@@ -32,6 +32,9 @@ export class AgirVocabulary {
 
   /** Normalized name of the contact operator whose aids AGIR never receives (ADR 0016). */
   static readonly OPERATEUR_EXCLU = 'ademe'
+
+  /** Aid types AGIR never receives, whoever the operator, alone or combined with another type (ADR 0016). */
+  static readonly TYPES_AIDES_EXCLUS: readonly TypeAide[] = ['formation']
 
   /**
    * AGIR lifecycle status of a project, shared by the index (`etatProjet`) and

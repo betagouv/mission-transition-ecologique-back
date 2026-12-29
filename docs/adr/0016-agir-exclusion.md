@@ -1,6 +1,6 @@
-# ADR 0016 : Aides de l'ADEME exclues de l'export AGIR et dispositifs « Financement-étude »
+# ADR 0016 : Aides de l'ADEME et formations exclues de l'export AGIR, dispositifs « Financement-étude »
 
-**Date :** 2026-11-30, révisé le 2026-12-01 et le 2026-12-14
+**Date :** 2026-11-30, révisé le 2026-12-01, le 2026-12-14 et le 2026-12-29
 **Statut :** Accepté
 **Décideurs :** Yohann, JB (Baserow / produit)
 **Complète :** [ADR 0007](0007-canonical-pivot-format.md) (format pivot), [ADR 0012](0012-production-persistence-postgres.md) (sync quotidienne, amont maître)
@@ -61,8 +61,18 @@ Effet sur la même copie amont (`static/upstream/programs.json` du 2026-11-24), 
 
 La lecture des financements-études (§1) et des archivés (§2) est conservée : elle ne sert plus à l'exclusion, mais reste utile au pivot (`types_aides`, `montant`) et au statut transmis.
 
+### 5. Révision du 2026-12-29 : toutes les formations
+
+Décision de Yohann : **AGIR ne reçoit plus aucune aide dont `types_aides` contient `formation`, quel que soit son opérateur**, active ou archivée. La règle est « contient » et non « vaut » : une formation combinée à un autre type (par exemple `['financement', 'formation']`) est exclue aussi. Aucune aide ne porte aujourd'hui une telle combinaison (l'amont n'a qu'une nature par fiche, et le CMS ne produit deux types que pour un financement-étude), mais la règle la couvre si elle apparaît.
+
+Cette règle s'ajoute à celle du §4, qui reste telle quelle : `AgirExclusionPolicy.isExcluded` vaut « opérateur de contact ADEME **ou** `formation` dans `types_aides` ». Le type exclu est porté par `AgirVocabulary.TYPES_AIDES_EXCLUS`. Le filtre reste `AgirExportPolicy.isExportable` : une formation est absente de l'index, répond 404 sur `detail` et `pivot`, n'apparaît pas dans les dispositifs cités par un projet, et reste dans le store canonical et dans le CMS. L'export Grist ne change pas.
+
+Effet sur la même copie amont (`static/upstream/programs.json` du 2026-11-24), sur les 282 dispositifs valides : 27 formations, toutes de type « formation » seul. Les 7 de l'ADEME étaient déjà exclues ; **20 aides sont exclues en plus**, soit **114 aides exclues au lieu de 94** et 168 transmises au lieu de 188. Les 20 nouvelles exclusions viennent de 11 OPCO et organismes de formation (12 aides), de Bpifrance (2), des CCI (3), des CMA (1), du CNED (1) et de l'OFB (1). Une de ces formations cite l'ADEME parmi ses co-financeurs : 23 aides co-financées par l'ADEME restent transmises au lieu de 24.
+
+Le garde-fou `AgirExclusionSnapshot.spec.ts` vérifie en plus qu'aucune formation n'est transmise et que l'exclusion atteint des formations d'autres opérateurs que l'ADEME.
+
 ## Conséquences
 
 - La première sync après déploiement réécrit les 53 financements-études (montant ajouté, `types_aides` changé) : `date_mise_a_jour` change pour les 22 qui ne sont pas de l'ADEME.
-- Les aides de l'ADEME disparaissent de l'index AGIR sans autre signal (les financements depuis le 2026-12-01, toutes depuis la révision du 2026-12-14). AGIR doit traiter l'absence d'un identifiant comme un retrait (point à confirmer avec l'ADEME).
+- Les aides de l'ADEME disparaissent de l'index AGIR sans autre signal (les financements depuis le 2026-12-01, toutes depuis la révision du 2026-12-14), puis les formations de tous les opérateurs depuis la révision du 2026-12-29. AGIR doit traiter l'absence d'un identifiant comme un retrait (point à confirmer avec l'ADEME).
 - Un dispositif `remplace` dont la cible est exclue (ou l'inverse) reste un point ouvert, non traité ici.

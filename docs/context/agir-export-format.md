@@ -36,6 +36,11 @@ Règles communes aux routes des dispositifs (celles des projets sont dans la sec
   autres opérateurs sont transmises, y compris celles que l'ADEME co-finance.
   Jusqu'au 2026-12-14, seules les aides de l'ADEME de type financement ou
   financement-étude étaient exclues (ADR 0016, révision).
+- **Exclusion des formations** (ADR 0016, révision du 2026-12-29) : toute aide
+  dont `types_aides` **contient** `formation` (`AgirVocabulary.TYPES_AIDES_EXCLUS`),
+  quel que soit son opérateur, seule ou combinée à un autre type, n'est
+  **jamais** transmise non plus, avec les mêmes effets (index, `404`,
+  dispositifs d'un projet) ; elle reste dans le store.
 - Seul `inconnu` (et l'`abandonne` éditorial) est par ailleurs **absent** de
   l'index. Un dispositif **archivé continue d'être transmis** (porté par
   `date_cloture` = date de fin, pas de statut dédié ; archivé à la sync quand sa

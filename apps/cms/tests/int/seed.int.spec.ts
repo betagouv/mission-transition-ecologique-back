@@ -323,6 +323,7 @@ describe('ProjectsSync', () => {
         'booster-eco-energie-tertiaire',
         'fixture-broken-step-link',
         'diag-ecoconception',
+        'communaute-coq-vert',
       ])
     expect(seed.warnings).toContain(`${PLAN} : dispositif introuvable dans le CMS : fixture-dispositif-absent`)
   })
@@ -352,6 +353,7 @@ describe('ProjectsSync', () => {
         'booster-eco-energie-tertiaire',
         'fixture-broken-step-link',
         'diag-ecoconception',
+        'communaute-coq-vert',
       ].map((slug) =>
         SlugCanonicalId.from(slug),
       ),
